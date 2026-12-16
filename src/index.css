@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #102A43;
+  --color-on-primary: #FFFFFF;
+  --color-primary-soft: #E6EEF8;
+  --color-on-primary-soft: #102A43;
+  --color-secondary: #D9480F;
+  --color-on-secondary: #FFFFFF;
+  --color-tertiary: #FFF0E6;
+  --color-on-tertiary: #9C2B00;
+  --color-background: #FFFFFF;
+  --color-on-background: #0F172A;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #0F172A;
+  --color-surface-2: #F4F6F9;
+  --color-on-surface-2: #0F172A;
+  --color-ink: #0F172A;
+  --color-ink-2: #475569;
+  --color-line: #E2E8F0;
+  --color-inverse: #0F2147;
+  --color-on-inverse: #FFFFFF;
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+  --color-danger: #DC2626;
+  --color-on-danger: #FFFFFF;
+
+  --font-display: "Figtree", system-ui, -apple-system, sans-serif;
+  --font-headline: "Figtree", system-ui, -apple-system, sans-serif;
+  --font-title: "Figtree", system-ui, -apple-system, sans-serif;
+  --font-body: "Figtree", system-ui, -apple-system, sans-serif;
+  --font-label: "Figtree", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

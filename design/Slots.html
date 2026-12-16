@@ -1,0 +1,471 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIU Smart Canteen — Slots</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4668a6a3779008f6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#102A43',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#E6EEF8',
+        'on-primary-soft': '#102A43',
+        'secondary': '#D9480F',
+        'on-secondary': '#0D0D0D',
+        'tertiary': '#FFF0E6',
+        'on-tertiary': '#9C2B00',
+        'background': '#FFFFFF',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-2': '#F4F6F9',
+        'on-surface-2': '#0F172A',
+        'ink': '#0F172A',
+        'ink-2': '#475569',
+        'line': '#E2E8F0',
+        'inverse': '#0F2147',
+        'on-inverse': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-background flex flex-col">
+
+    <!-- Header: Large Bold Page Title -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-line px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <h1 class="font-display text-display-lg-mobile text-ink" data-design-text-token="display-lg-mobile">Slots</h1>
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-2 text-ink border border-line transition-colors duration-state-change hover:bg-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+        </button>
+        <a href="../queue/Queue.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Orders" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-2 text-ink border border-line transition-colors duration-state-change hover:bg-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Selected Pickup Time Summary Card -->
+      <section aria-labelledby="selected-slot-heading" data-component-id="card-status" data-component-type="card" data-component-variant="filled" class="bg-inverse text-on-inverse rounded-lg p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-tertiary" data-design-text-token="label-sm">TIU Smart Canteen · Sample Break Timings</span>
+            <h2 id="selected-slot-heading" class="font-headline text-headline-md text-on-inverse" data-design-text-token="headline-md">Your Pickup Slot</h2>
+          </div>
+          <span id="summary-booking-badge" class="px-3 py-1 rounded-full bg-secondary text-on-secondary font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+            Selected
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="bg-surface text-ink rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">Pickup Time</span>
+            <span id="summary-slot-time" class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">1:00–1:15 PM</span>
+          </div>
+          <div class="bg-surface text-ink rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">Remaining Spots</span>
+            <span id="summary-slot-capacity" class="font-headline text-headline-md text-ink tabular-nums" data-design-text-token="headline-md">12 / 15 left</span>
+          </div>
+        </div>
+
+        <p id="summary-helper-text" class="font-body text-body-sm text-line tabular-nums" data-design-text-token="body-sm">
+          Editable sample break timings · Full slots cannot be booked
+        </p>
+      </section>
+
+      <!-- Section 1: Day & Pickup Slot Selector -->
+      <section aria-labelledby="calendar-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 id="calendar-heading" class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Select Pickup Slot</h2>
+            <p class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">Wed, Dec 16 · Max 15 orders per slot</p>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-surface-2 text-ink-2 border border-line font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+            Editable Demo
+          </span>
+        </div>
+
+        <!-- 4 Day Preset Pills -->
+        <div class="flex items-center gap-gutter-sm overflow-x-auto" role="tablist" aria-label="Day presets">
+          <button type="button" role="tab" aria-selected="true" class="px-4 py-1.5 rounded-full bg-primary-soft text-on-primary-soft border border-primary font-label text-label-md shrink-0" data-design-text-token="label-md">Today</button>
+          <button type="button" role="tab" aria-selected="false" class="px-4 py-1.5 rounded-full bg-surface-2 text-ink border border-line font-label text-label-md shrink-0" data-design-text-token="label-md">Tomorrow</button>
+          <button type="button" role="tab" aria-selected="false" class="px-4 py-1.5 rounded-full bg-surface-2 text-ink border border-line font-label text-label-md shrink-0" data-design-text-token="label-md">Thursday</button>
+          <button type="button" role="tab" aria-selected="false" class="px-4 py-1.5 rounded-full bg-surface-2 text-ink border border-line font-label text-label-md shrink-0" data-design-text-token="label-md">Friday</button>
+        </div>
+
+        <!-- 6 Demo Pickup Time Slots -->
+        <div id="slots-list" class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Pickup time slots">
+
+          <!-- Slot 1: 10:30–10:45 AM (Available) -->
+          <button type="button" data-slot-id="slot-1" data-time="10:30–10:45 AM" data-capacity="15" data-remaining="8" class="slot-option text-left p-gutter-md rounded-lg bg-surface border border-line hover:border-primary flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">schedule</span>
+                <span class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">10:30–10:45 AM</span>
+              </div>
+              <span class="slot-cap-text font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">8 / 15 spots left</span>
+              <div class="w-full h-1.5 bg-surface-2 rounded-full overflow-hidden">
+                <div class="slot-cap-bar h-full bg-primary rounded-full" style="width: 47%;"></div>
+              </div>
+            </div>
+            <span class="slot-status-badge px-2.5 py-1 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm shrink-0" data-design-text-token="label-sm">Available</span>
+          </button>
+
+          <!-- Slot 2: 10:45–11:00 AM (Almost full) -->
+          <button type="button" data-slot-id="slot-2" data-time="10:45–11:00 AM" data-capacity="15" data-remaining="2" class="slot-option text-left p-gutter-md rounded-lg bg-surface border border-line hover:border-primary flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-secondary shrink-0" aria-hidden="true">schedule</span>
+                <span class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">10:45–11:00 AM</span>
+              </div>
+              <span class="slot-cap-text font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">2 / 15 spots left</span>
+              <div class="w-full h-1.5 bg-surface-2 rounded-full overflow-hidden">
+                <div class="slot-cap-bar h-full bg-warning rounded-full" style="width: 87%;"></div>
+              </div>
+            </div>
+            <span class="slot-status-badge px-2.5 py-1 rounded-full bg-warning text-on-warning font-label text-label-sm shrink-0" data-design-text-token="label-sm">Almost full</span>
+          </button>
+
+          <!-- Slot 3: 11:00–11:15 AM (Available) -->
+          <button type="button" data-slot-id="slot-3" data-time="11:00–11:15 AM" data-capacity="15" data-remaining="11" class="slot-option text-left p-gutter-md rounded-lg bg-surface border border-line hover:border-primary flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">schedule</span>
+                <span class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">11:00–11:15 AM</span>
+              </div>
+              <span class="slot-cap-text font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">11 / 15 spots left</span>
+              <div class="w-full h-1.5 bg-surface-2 rounded-full overflow-hidden">
+                <div class="slot-cap-bar h-full bg-primary rounded-full" style="width: 27%;"></div>
+              </div>
+            </div>
+            <span class="slot-status-badge px-2.5 py-1 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm shrink-0" data-design-text-token="label-sm">Available</span>
+          </button>
+
+          <!-- Slot 4: 11:15–11:30 AM (Full - Disabled) -->
+          <button type="button" disabled aria-disabled="true" data-slot-id="slot-4" data-time="11:15–11:30 AM" data-capacity="15" data-remaining="0" class="slot-option text-left p-gutter-md rounded-lg bg-surface-2 border border-line opacity-65 cursor-not-allowed flex items-center justify-between gap-gutter-md">
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-ink-2 shrink-0" aria-hidden="true">block</span>
+                <span class="font-title text-title-md text-ink-2 tabular-nums" data-design-text-token="title-md">11:15–11:30 AM</span>
+              </div>
+              <span class="slot-cap-text font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">0 / 15 spots left · Overbooking blocked</span>
+              <div class="w-full h-1.5 bg-surface rounded-full overflow-hidden">
+                <div class="slot-cap-bar h-full bg-danger rounded-full" style="width: 100%;"></div>
+              </div>
+            </div>
+            <span class="slot-status-badge px-2.5 py-1 rounded-full bg-danger text-on-danger font-label text-label-sm shrink-0" data-design-text-token="label-sm">Full</span>
+          </button>
+
+          <!-- Slot 5: 1:00–1:15 PM (Available - Default Selected) -->
+          <button type="button" aria-checked="true" data-slot-id="slot-5" data-time="1:00–1:15 PM" data-capacity="15" data-remaining="12" class="slot-option text-left p-gutter-md rounded-lg bg-primary-soft border-2 border-primary flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">check_circle</span>
+                <span class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">1:00–1:15 PM</span>
+              </div>
+              <span class="slot-cap-text font-body text-body-sm text-on-primary-soft tabular-nums" data-design-text-token="body-sm">12 / 15 spots left</span>
+              <div class="w-full h-1.5 bg-surface rounded-full overflow-hidden">
+                <div class="slot-cap-bar h-full bg-primary rounded-full" style="width: 20%;"></div>
+              </div>
+            </div>
+            <span class="slot-status-badge px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0" data-design-text-token="label-sm">Available</span>
+          </button>
+
+          <!-- Slot 6: 1:15–1:30 PM (Available) -->
+          <button type="button" data-slot-id="slot-6" data-time="1:15–1:30 PM" data-capacity="15" data-remaining="9" class="slot-option text-left p-gutter-md rounded-lg bg-surface border border-line hover:border-primary flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">schedule</span>
+                <span class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">1:15–1:30 PM</span>
+              </div>
+              <span class="slot-cap-text font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">9 / 15 spots left</span>
+              <div class="w-full h-1.5 bg-surface-2 rounded-full overflow-hidden">
+                <div class="slot-cap-bar h-full bg-primary rounded-full" style="width: 40%;"></div>
+              </div>
+            </div>
+            <span class="slot-status-badge px-2.5 py-1 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm shrink-0" data-design-text-token="label-sm">Available</span>
+          </button>
+
+        </div>
+      </section>
+
+      <!-- Section 2: Action Bar -->
+      <section aria-label="Slot Confirmation" class="bg-surface border border-line rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">schedule</span>
+            <span id="action-slot-label" class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">1:00–1:15 PM</span>
+          </div>
+          <span id="action-cap-label" class="font-label text-label-sm text-ink-2 tabular-nums" data-design-text-token="label-sm">12 / 15 left</span>
+        </div>
+
+        <button id="book-slot-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary rounded-full px-5 py-3 transition-colors duration-state-change hover:opacity-90">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Book Pickup Slot</span>
+        </button>
+
+        <a href="../bill/Bill.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-surface-2 text-ink border border-line rounded-full px-5 py-2.5 transition-colors duration-state-change hover:bg-line">
+          <span class="font-label text-label-md" data-design-text-token="label-md">Proceed to Bill</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Persistent Bottom Tab Bar -->
+    <nav aria-label="Primary Navigation" data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-surface border-t border-line px-gutter-xs py-gutter-sm">
+      <div class="grid grid-cols-5 items-center">
+        <a href="../home/Home.html" class="flex flex-col items-center justify-center gap-gutter-xs text-ink-2 hover:text-ink">
+          <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../menu/Menu.html" class="flex flex-col items-center justify-center gap-gutter-xs text-ink-2 hover:text-ink">
+          <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">restaurant_menu</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Menu</span>
+        </a>
+        <a href="../slots/Slots.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-on-primary-soft">
+          <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full bg-primary-soft">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">schedule</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Slots</span>
+        </a>
+        <a href="../queue/Queue.html" class="flex flex-col items-center justify-center gap-gutter-xs text-ink-2 hover:text-ink">
+          <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">groups</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Queue</span>
+        </a>
+        <a href="../bill/Bill.html" class="flex flex-col items-center justify-center gap-gutter-xs text-ink-2 hover:text-ink">
+          <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Bill</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const slotButtons = Array.from(document.querySelectorAll('.slot-option'));
+      const summaryTime = document.getElementById('summary-slot-time');
+      const summaryCap = document.getElementById('summary-slot-capacity');
+      const summaryBadge = document.getElementById('summary-booking-badge');
+      const summaryHelper = document.getElementById('summary-helper-text');
+      const actionSlotLabel = document.getElementById('action-slot-label');
+      const actionCapLabel = document.getElementById('action-cap-label');
+      const bookBtn = document.getElementById('book-slot-btn');
+
+      let selectedSlotId = 'slot-5';
+
+      function updateSlotCardUI(btn) {
+        const remaining = parseInt(btn.dataset.remaining || '0', 10);
+        const capacity = parseInt(btn.dataset.capacity || '15', 10);
+        const isSelected = btn.dataset.slotId === selectedSlotId;
+        const isFull = remaining <= 0;
+        const isAlmostFull = !isFull && remaining <= 3;
+
+        const capText = btn.querySelector('.slot-cap-text');
+        const capBar = btn.querySelector('.slot-cap-bar');
+        const badge = btn.querySelector('.slot-status-badge');
+        const icon = btn.querySelector('.material-symbols-outlined');
+
+        const usedPct = Math.min(100, Math.round(((capacity - remaining) / capacity) * 100));
+        if (capBar) {
+          capBar.style.width = usedPct + '%';
+          capBar.className = 'slot-cap-bar h-full rounded-full ' + (isFull ? 'bg-danger' : isAlmostFull ? 'bg-warning' : 'bg-primary');
+        }
+
+        if (isFull) {
+          btn.disabled = true;
+          btn.setAttribute('aria-disabled', 'true');
+          btn.setAttribute('aria-checked', 'false');
+          btn.className = 'slot-option text-left p-gutter-md rounded-lg bg-surface-2 border border-line opacity-65 cursor-not-allowed flex items-center justify-between gap-gutter-md';
+          if (capText) capText.textContent = '0 / ' + capacity + ' spots left · Overbooking blocked';
+          if (badge) {
+            badge.textContent = 'Full';
+            badge.className = 'slot-status-badge px-2.5 py-1 rounded-full bg-danger text-on-danger font-label text-label-sm shrink-0';
+          }
+          if (icon) icon.textContent = 'block';
+        } else {
+          btn.disabled = false;
+          btn.removeAttribute('aria-disabled');
+          btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+          if (isSelected) {
+            btn.className = 'slot-option text-left p-gutter-md rounded-lg bg-primary-soft border-2 border-primary flex items-center justify-between gap-gutter-md transition-colors duration-state-change';
+            if (capText) {
+              capText.textContent = remaining + ' / ' + capacity + ' spots left';
+              capText.className = 'slot-cap-text font-body text-body-sm text-on-primary-soft tabular-nums';
+            }
+            if (icon) icon.textContent = 'check_circle';
+          } else {
+            btn.className = 'slot-option text-left p-gutter-md rounded-lg bg-surface border border-line hover:border-primary flex items-center justify-between gap-gutter-md transition-colors duration-state-change';
+            if (capText) {
+              capText.textContent = remaining + ' / ' + capacity + ' spots left';
+              capText.className = 'slot-cap-text font-body text-body-sm text-ink-2 tabular-nums';
+            }
+            if (icon) icon.textContent = 'schedule';
+          }
+
+          if (badge) {
+            if (isAlmostFull) {
+              badge.textContent = 'Almost full';
+              badge.className = 'slot-status-badge px-2.5 py-1 rounded-full bg-warning text-on-warning font-label text-label-sm shrink-0';
+            } else if (isSelected) {
+              badge.textContent = 'Available';
+              badge.className = 'slot-status-badge px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0';
+            } else {
+              badge.textContent = 'Available';
+              badge.className = 'slot-status-badge px-2.5 py-1 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm shrink-0';
+            }
+          }
+        }
+      }
+
+      function syncSummary(statusLabel) {
+        const activeBtn = slotButtons.find((b) => b.dataset.slotId === selectedSlotId);
+        if (!activeBtn) return;
+        const time = activeBtn.dataset.time || '';
+        const remaining = parseInt(activeBtn.dataset.remaining || '0', 10);
+        const capacity = parseInt(activeBtn.dataset.capacity || '15', 10);
+
+        if (summaryTime) summaryTime.textContent = time;
+        if (summaryCap) summaryCap.textContent = remaining + ' / ' + capacity + ' left';
+        if (actionSlotLabel) actionSlotLabel.textContent = time;
+        if (actionCapLabel) actionCapLabel.textContent = remaining + ' / ' + capacity + ' left';
+
+        if (summaryBadge && statusLabel) {
+          summaryBadge.textContent = statusLabel;
+          summaryBadge.className = statusLabel === 'Booked'
+            ? 'px-3 py-1 rounded-full bg-success text-on-success font-label text-label-sm shrink-0'
+            : 'px-3 py-1 rounded-full bg-secondary text-on-secondary font-label text-label-sm shrink-0';
+        }
+
+        if (bookBtn) {
+          const canBook = remaining > 0;
+          bookBtn.disabled = !canBook;
+          bookBtn.className = canBook
+            ? 'w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary rounded-full px-5 py-3 transition-colors duration-state-change hover:opacity-90'
+            : 'w-full inline-flex items-center justify-center gap-gutter-sm bg-surface-2 text-ink-2 border border-line rounded-full px-5 py-3 cursor-not-allowed';
+          const btnSpan = bookBtn.querySelector('span');
+          if (btnSpan) {
+            btnSpan.textContent = canBook ? 'Book Pickup Slot' : 'Slot Full · Select Another';
+          }
+        }
+      }
+
+      slotButtons.forEach((btn) => {
+        btn.addEventListener('click', function () {
+          const remaining = parseInt(btn.dataset.remaining || '0', 10);
+          if (remaining <= 0) return; // Prevent selecting full slots
+          selectedSlotId = btn.dataset.slotId;
+          slotButtons.forEach(updateSlotCardUI);
+          syncSummary('Selected');
+          if (summaryHelper) {
+            summaryHelper.textContent = 'Editable sample break timings · Tap Book Pickup Slot to reserve';
+          }
+        });
+      });
+
+      if (bookBtn) {
+        bookBtn.addEventListener('click', function () {
+          const activeBtn = slotButtons.find((b) => b.dataset.slotId === selectedSlotId);
+          if (!activeBtn) return;
+          const remaining = parseInt(activeBtn.dataset.remaining || '0', 10);
+          if (remaining <= 0) return; // Overbooking guard
+
+          const nextRemaining = remaining - 1;
+          activeBtn.dataset.remaining = String(nextRemaining);
+          slotButtons.forEach(updateSlotCardUI);
+          syncSummary('Booked');
+
+          if (summaryHelper) {
+            summaryHelper.textContent = nextRemaining === 0
+              ? 'Reserved! This slot is now full — overbooking is blocked'
+              : 'Reserved for ' + activeBtn.dataset.time + ' · Remaining capacity updated';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIU Smart Canteen — Queue</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4668a6a3779008f6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#102A43',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#E6EEF8',
+        'on-primary-soft': '#102A43',
+        'secondary': '#D9480F',
+        'on-secondary': '#0D0D0D',
+        'tertiary': '#FFF0E6',
+        'on-tertiary': '#9C2B00',
+        'background': '#FFFFFF',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-2': '#F4F6F9',
+        'on-surface-2': '#0F172A',
+        'ink': '#0F172A',
+        'ink-2': '#475569',
+        'line': '#E2E8F0',
+        'inverse': '#0F2147',
+        'on-inverse': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-background flex flex-col">
+
+    <!-- Header: Large Bold Page Title -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-line px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <h1 class="font-display text-display-lg-mobile text-ink" data-design-text-token="display-lg-mobile">Queue</h1>
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-2 text-ink border border-line transition-colors duration-state-change hover:bg-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+        </button>
+        <a href="../bill/Bill.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Orders" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-2 text-ink border border-line transition-colors duration-state-change hover:bg-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-section">
+
+      <!-- Section 1: Smart Queue Management Hero Card -->
+      <section aria-labelledby="queue-status-title" data-component-id="card-status" data-component-type="card" data-component-variant="filled" class="bg-inverse text-on-inverse rounded-lg p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-tertiary" data-design-text-token="label-sm">Techno India University · Main Canteen</span>
+            <h2 id="queue-status-title" class="font-headline text-headline-md text-on-inverse" data-design-text-token="headline-md">Order Confirmed</h2>
+            <p class="font-body text-body-sm text-line tabular-nums" data-design-text-token="body-sm">1:15 PM - 1:35 PM Recess Slot · Counter 2</p>
+          </div>
+          <span id="hero-status-pill" class="px-3 py-1 rounded-full bg-secondary text-on-secondary font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+            Preparing
+          </span>
+        </div>
+
+        <!-- Digital Token Display -->
+        <div class="bg-surface text-ink rounded-md p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-10 h-10 rounded-md bg-primary-soft text-on-primary-soft flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">qr_code_2</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">Digital Pickup Token</span>
+              <span id="hero-token" class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">#TIU-104</span>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-tertiary text-on-tertiary font-label text-label-sm shrink-0" data-design-text-token="label-sm">Show at Counter 2</span>
+        </div>
+
+        <!-- Core Order Details: Position, Prep Time, Status -->
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="bg-surface text-ink rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">Position</span>
+            <span id="hero-position" class="font-title text-title-md text-primary tabular-nums" data-design-text-token="title-md">#3 in Queue</span>
+          </div>
+          <div class="bg-surface text-ink rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">Prep Time</span>
+            <span id="hero-prep-time" class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">8–10 Mins</span>
+          </div>
+          <div class="bg-surface text-ink rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">Status</span>
+            <span id="hero-order-status" class="font-title text-title-md text-ink" data-design-text-token="title-md">Preparing</span>
+          </div>
+        </div>
+
+        <!-- 3-Step Live Order Progress -->
+        <div class="bg-surface text-ink rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="grid grid-cols-3 gap-gutter-xs text-center font-label text-label-sm">
+            <span class="text-success" data-design-text-token="label-sm">1. Placed</span>
+            <span id="step-preparing" class="text-primary font-semibold" data-design-text-token="label-sm">2. Preparing</span>
+            <span id="step-ready" class="text-ink-2" data-design-text-token="label-sm">3. Ready</span>
+          </div>
+          <div class="w-full h-2 bg-surface-2 rounded-full overflow-hidden">
+            <div id="hero-progress-bar" class="h-full bg-secondary rounded-full transition-all duration-surface-enter" style="width: 65%;"></div>
+          </div>
+          <p id="hero-helper-text" class="font-body text-body-sm text-ink-2 text-center tabular-nums" data-design-text-token="body-sm">
+            2 orders ahead of you · Kitchen is preparing your Veg Burger &amp; Cold Coffee
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 2: Active Queue List -->
+      <section aria-labelledby="active-queue-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 id="active-queue-heading" class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Active Queue</h2>
+            <span id="queue-count-badge" class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
+          </div>
+          <button id="refresh-queue-btn" type="button" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md hover:opacity-90" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+            Simulate Next
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-surface-2 border border-line">
+          <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">notifications_active</span>
+          <p class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">
+            Queue advances every 90 seconds during recess rush
+          </p>
+        </div>
+
+        <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y divide-line bg-surface border border-line rounded-lg overflow-hidden">
+          <!-- Row 1: Order #104 -->
+          <li class="p-gutter-lg flex items-start gap-gutter-md bg-primary-soft/30">
+            <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-md flex items-center justify-center shrink-0 tabular-nums" data-design-text-token="label-md">1</span>
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                <span class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">Order #104 · Sourav Mukherjee</span>
+                <span class="px-2 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm" data-design-text-token="label-sm">Preparing</span>
+              </div>
+              <p class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">
+                Egg Chicken Roll, Cold Coffee · Token 104 · 110 INR
+              </p>
+              <div class="w-full h-1.5 bg-surface-2 rounded-full overflow-hidden mt-1">
+                <div class="h-full bg-primary rounded-full" style="width: 75%;"></div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm shrink-0" data-design-text-token="label-sm">Kitchen</span>
+          </li>
+
+          <!-- Row 2: Order #105 -->
+          <li class="p-gutter-lg flex items-start gap-gutter-md">
+            <span class="w-8 h-8 rounded-full bg-surface-2 border border-line text-ink font-label text-label-md flex items-center justify-center shrink-0 tabular-nums" data-design-text-token="label-md">2</span>
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                <span class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">Order #105 · Ananya Roy</span>
+                <span class="px-2 py-0.5 rounded-full bg-surface-2 text-ink-2 border border-line font-label text-label-sm" data-design-text-token="label-sm">Queued</span>
+              </div>
+              <p class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">
+                Veg Chowmein, Sprite · Token 105 · 75 INR
+              </p>
+              <div class="w-full h-1.5 bg-surface-2 rounded-full overflow-hidden mt-1">
+                <div class="h-full bg-secondary rounded-full" style="width: 30%;"></div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-surface-2 text-ink-2 border border-line font-label text-label-sm shrink-0" data-design-text-token="label-sm">Waiting</span>
+          </li>
+
+          <!-- Row 3: Order #106 -->
+          <li class="p-gutter-lg flex items-start gap-gutter-md">
+            <span class="w-8 h-8 rounded-full bg-surface-2 border border-line text-ink font-label text-label-md flex items-center justify-center shrink-0 tabular-nums" data-design-text-token="label-md">3</span>
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                <span class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">Order #106 · Debjit Ghosh</span>
+                <span class="px-2 py-0.5 rounded-full bg-surface-2 text-ink-2 border border-line font-label text-label-sm" data-design-text-token="label-sm">Queued</span>
+              </div>
+              <p class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">
+                Masala Dosa, Tea · Token 106 · 65 INR
+              </p>
+              <div class="w-full h-1.5 bg-surface-2 rounded-full overflow-hidden mt-1">
+                <div class="h-full bg-secondary rounded-full" style="width: 15%;"></div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-surface-2 text-ink-2 border border-line font-label text-label-sm shrink-0" data-design-text-token="label-sm">Waiting</span>
+          </li>
+
+          <!-- Row 4: Order #107 -->
+          <li class="p-gutter-lg flex items-start gap-gutter-md">
+            <span class="w-8 h-8 rounded-full bg-surface-2 border border-line text-ink font-label text-label-md flex items-center justify-center shrink-0 tabular-nums" data-design-text-token="label-md">4</span>
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                <span class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">Order #107 · Sneha Das</span>
+                <span class="px-2 py-0.5 rounded-full bg-surface-2 text-ink-2 border border-line font-label text-label-sm" data-design-text-token="label-sm">Queued</span>
+              </div>
+              <p class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">
+                Chicken Biryani · Token 107 · 120 INR
+              </p>
+              <div class="w-full h-1.5 bg-surface-2 rounded-full overflow-hidden mt-1">
+                <div class="h-full bg-line rounded-full" style="width: 0%;"></div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-surface-2 text-ink-2 border border-line font-label text-label-sm shrink-0" data-design-text-token="label-sm">Waiting</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Section 3: Order History -->
+      <section aria-labelledby="order-history-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="order-history-heading" class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Order History</h2>
+          <span class="font-label text-label-sm text-ink-2 tabular-nums" data-design-text-token="label-sm">2 past orders</span>
+        </div>
+
+        <ul class="divide-y divide-line bg-surface border border-line rounded-lg overflow-hidden">
+          <li class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="min-w-0 flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">#TIU-089 · Dec 15</span>
+              <span class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">Masala Dosa ×1, Tea ×1 · 1:15 PM Slot</span>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+              <span class="font-title text-title-md text-primary tabular-nums" data-design-text-token="title-md">₹65</span>
+              <span class="px-2 py-0.5 rounded-full bg-surface-2 text-ink-2 border border-line font-label text-label-sm" data-design-text-token="label-sm">Collected</span>
+            </div>
+          </li>
+          <li class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="min-w-0 flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">#TIU-072 · Dec 14</span>
+              <span class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">Veg Thali ×1 · 1:00 PM Slot</span>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+              <span class="font-title text-title-md text-primary tabular-nums" data-design-text-token="title-md">₹85</span>
+              <span class="px-2 py-0.5 rounded-full bg-surface-2 text-ink-2 border border-line font-label text-label-sm" data-design-text-token="label-sm">Collected</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Persistent Bottom Tab Bar -->
+    <nav aria-label="Primary Navigation" data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-surface border-t border-line px-gutter-xs py-gutter-sm">
+      <div class="grid grid-cols-5 items-center">
+        <a href="../home/Home.html" class="flex flex-col items-center justify-center gap-gutter-xs text-ink-2 hover:text-ink">
+          <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../menu/Menu.html" class="flex flex-col items-center justify-center gap-gutter-xs text-ink-2 hover:text-ink">
+          <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">restaurant_menu</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Menu</span>
+        </a>
+        <a href="../slots/Slots.html" class="flex flex-col items-center justify-center gap-gutter-xs text-ink-2 hover:text-ink">
+          <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">schedule</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Slots</span>
+        </a>
+        <a href="../queue/Queue.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-on-primary-soft">
+          <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full bg-primary-soft">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">groups</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Queue</span>
+        </a>
+        <a href="../bill/Bill.html" class="flex flex-col items-center justify-center gap-gutter-xs text-ink-2 hover:text-ink">
+          <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Bill</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const stages = [
+        {
+          position: '#3 in Queue',
+          prepTime: '8–10 Mins',
+          status: 'Preparing',
+          pill: 'Preparing',
+          pillClass: 'px-3 py-1 rounded-full bg-secondary text-on-secondary font-label text-label-sm shrink-0',
+          progress: '65%',
+          barClass: 'h-full bg-secondary rounded-full transition-all duration-surface-enter',
+          stepPrepClass: 'text-primary font-semibold',
+          stepReadyClass: 'text-ink-2',
+          helper: '2 orders ahead of you · Kitchen is preparing your Veg Burger & Cold Coffee'
+        },
+        {
+          position: '#2 in Queue',
+          prepTime: '5–7 Mins',
+          status: 'Preparing',
+          pill: 'Preparing',
+          pillClass: 'px-3 py-1 rounded-full bg-secondary text-on-secondary font-label text-label-sm shrink-0',
+          progress: '78%',
+          barClass: 'h-full bg-secondary rounded-full transition-all duration-surface-enter',
+          stepPrepClass: 'text-primary font-semibold',
+          stepReadyClass: 'text-ink-2',
+          helper: '1 order ahead of you · Almost your turn at Counter 2'
+        },
+        {
+          position: '#1 (Next)',
+          prepTime: '2–3 Mins',
+          status: 'Finalizing',
+          pill: 'Up Next',
+          pillClass: 'px-3 py-1 rounded-full bg-warning text-on-warning font-label text-label-sm shrink-0',
+          progress: '90%',
+          barClass: 'h-full bg-warning rounded-full transition-all duration-surface-enter',
+          stepPrepClass: 'text-primary font-semibold',
+          stepReadyClass: 'text-ink-2',
+          helper: 'You are next! Please head toward Counter 2 with token #TIU-104'
+        },
+        {
+          position: '0 Ahead',
+          prepTime: '0 Mins',
+          status: 'Ready for Pickup',
+          pill: 'Ready',
+          pillClass: 'px-3 py-1 rounded-full bg-success text-on-success font-label text-label-sm shrink-0',
+          progress: '100%',
+          barClass: 'h-full bg-success rounded-full transition-all duration-surface-enter',
+          stepPrepClass: 'text-success',
+          stepReadyClass: 'text-success font-semibold',
+          helper: 'Order #TIU-104 is ready! Show your token at Counter 2 to collect'
+        }
+      ];
+
+      let currentStage = 0;
+      const btn = document.getElementById('refresh-queue-btn');
+      const posEl = document.getElementById('hero-position');
+      const prepEl = document.getElementById('hero-prep-time');
+      const statusEl = document.getElementById('hero-order-status');
+      const pillEl = document.getElementById('hero-status-pill');
+      const barEl = document.getElementById('hero-progress-bar');
+      const stepPrepEl = document.getElementById('step-preparing');
+      const stepReadyEl = document.getElementById('step-ready');
+      const helperEl = document.getElementById('hero-helper-text');
+
+      if (!btn) return;
+
+      btn.addEventListener('click', function () {
+        currentStage = (currentStage + 1) % stages.length;
+        const s = stages[currentStage];
+        if (posEl) posEl.textContent = s.position;
+        if (prepEl) prepEl.textContent = s.prepTime;
+        if (statusEl) statusEl.textContent = s.status;
+        if (pillEl) {
+          pillEl.textContent = s.pill;
+          pillEl.className = s.pillClass;
+        }
+        if (barEl) {
+          barEl.style.width = s.progress;
+          barEl.className = s.barClass;
+        }
+        if (stepPrepEl) stepPrepEl.className = s.stepPrepClass;
+        if (stepReadyEl) stepReadyEl.className = s.stepReadyClass;
+        if (helperEl) helperEl.textContent = s.helper;
+      });
+    })();
+  </script>
+
+
+</body></html>

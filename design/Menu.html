@@ -1,0 +1,613 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIU Smart Canteen — Menu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4668a6a3779008f6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#102A43',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#E6EEF8',
+        'on-primary-soft': '#102A43',
+        'secondary': '#D9480F',
+        'on-secondary': '#0D0D0D',
+        'tertiary': '#FFF0E6',
+        'on-tertiary': '#9C2B00',
+        'background': '#FFFFFF',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-2': '#F4F6F9',
+        'on-surface-2': '#0F172A',
+        'ink': '#0F172A',
+        'ink-2': '#475569',
+        'line': '#E2E8F0',
+        'inverse': '#0F2147',
+        'on-inverse': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-background flex flex-col">
+
+    <!-- Header: Large Bold Page Title -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-line px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <h1 class="font-display text-display-lg-mobile text-ink" data-design-text-token="display-lg-mobile">Menu</h1>
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-2 text-ink border border-line transition-colors duration-state-change hover:bg-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+        </button>
+        <a href="../queue/Queue.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Orders" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-2 text-ink border border-line transition-colors duration-state-change hover:bg-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Section 1: Search Bar + Labelled Filter Button -->
+      <section aria-label="Search and filter" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <label for="menu-search" class="sr-only">Search rolls, noodles, biryani or beverages</label>
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined text-[20px] text-ink-2 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="menu-search" type="search" placeholder="Search rolls, noodles, biryani or beverages" class="w-full pl-10 pr-3 py-2.5 rounded-md bg-surface-2 border border-line font-body text-body-md text-ink placeholder:text-ink-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+          </div>
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-3 py-2.5 rounded-md bg-surface-2 border border-line font-label text-label-md text-ink shrink-0 hover:bg-line">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-md">All Canteen Items</span>
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2</span>
+          </button>
+        </div>
+
+        <!-- Section 2: Category Filter Chips -->
+        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="group" aria-label="Food categories">
+          <button type="button" data-filter="all" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="filter-chip inline-flex items-center justify-center rounded-full px-4 py-2 bg-primary text-on-primary font-label text-label-md shrink-0">
+            <span data-design-text-token="label-md">All Items</span>
+          </button>
+          <button type="button" data-filter="breakfast" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="filter-chip inline-flex items-center justify-center rounded-full px-4 py-2 bg-surface-2 text-ink border border-line font-label text-label-md shrink-0 hover:bg-line">
+            <span data-design-text-token="label-md">Breakfast</span>
+          </button>
+          <button type="button" data-filter="snacks" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="filter-chip inline-flex items-center justify-center rounded-full px-4 py-2 bg-surface-2 text-ink border border-line font-label text-label-md shrink-0 hover:bg-line">
+            <span data-design-text-token="label-md">Snacks</span>
+          </button>
+          <button type="button" data-filter="fast-food" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="filter-chip inline-flex items-center justify-center rounded-full px-4 py-2 bg-surface-2 text-ink border border-line font-label text-label-md shrink-0 hover:bg-line">
+            <span data-design-text-token="label-md">Fast Food</span>
+          </button>
+          <button type="button" data-filter="meals" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="filter-chip inline-flex items-center justify-center rounded-full px-4 py-2 bg-surface-2 text-ink border border-line font-label text-label-md shrink-0 hover:bg-line">
+            <span data-design-text-token="label-md">Meals</span>
+          </button>
+          <button type="button" data-filter="beverages" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="filter-chip inline-flex items-center justify-center rounded-full px-4 py-2 bg-surface-2 text-ink border border-line font-label text-label-md shrink-0 hover:bg-line">
+            <span data-design-text-token="label-md">Beverages</span>
+          </button>
+        </div>
+
+        <!-- Budget-Friendly & Veg/Non-Veg Filters + Estimated Wait Indicator -->
+        <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+          <div class="flex items-center gap-gutter-xs overflow-x-auto" role="group" aria-label="Budget and dietary filters">
+            <button type="button" data-budget="all" aria-pressed="true" class="budget-chip px-3 py-1 rounded-full bg-primary-soft text-on-primary-soft border border-primary font-label text-label-sm shrink-0" data-design-text-token="label-sm">All ₹</button>
+            <button type="button" data-budget="30" aria-pressed="false" class="budget-chip px-3 py-1 rounded-full bg-surface-2 text-ink border border-line font-label text-label-sm shrink-0" data-design-text-token="label-sm">Under ₹30</button>
+            <button type="button" data-budget="50" aria-pressed="false" class="budget-chip px-3 py-1 rounded-full bg-surface-2 text-ink border border-line font-label text-label-sm shrink-0" data-design-text-token="label-sm">Under ₹50</button>
+            <button type="button" data-diet="all" aria-pressed="true" class="diet-chip px-3 py-1 rounded-full bg-primary-soft text-on-primary-soft border border-primary font-label text-label-sm shrink-0" data-design-text-token="label-sm">All</button>
+            <button type="button" data-diet="veg" aria-pressed="false" class="diet-chip px-3 py-1 rounded-full bg-surface-2 text-ink border border-line font-label text-label-sm shrink-0" data-design-text-token="label-sm">Veg</button>
+            <button type="button" data-diet="non-veg" aria-pressed="false" class="diet-chip px-3 py-1 rounded-full bg-surface-2 text-ink border border-line font-label text-label-sm shrink-0" data-design-text-token="label-sm">Non-Veg</button>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-full bg-tertiary text-on-tertiary font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+            ~8–10 min wait
+          </span>
+        </div>
+      </section>
+
+      <!-- Section 3: Categorized Food Sections -->
+      <div id="menu-sections" class="flex flex-col gap-section">
+
+        <!-- Category 1: Breakfast (₹30–₹50) -->
+        <section data-category-section="breakfast" aria-labelledby="cat-breakfast" class="category-section flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 id="cat-breakfast" class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Breakfast</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-tertiary text-on-tertiary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">₹30–₹50</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+            <!-- Poha -->
+            <article data-price="30" data-diet="veg" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card h-full bg-surface border border-line rounded-lg overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative h-28 w-full bg-surface-2 overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsz5imoPKWPFp7kUctREp8Txw9NyOy2QELQPtgBA1gb64AENtbh63P3bdy4Fg-Y2yWNUgTDWSBSIOm79M0AxUUHQC35xlRpY05d90554ZEvjb1VcoFo--2wbqoWmEQf9h_MRSDaoT2d3znc_d7T4UHe4cHz1fwo6QW8FUv19xcheQq1efcxgP0aTK9LP4mQvyQNFayABrBgqmyp3H6GverdVjNlaN_PM_nb9i1QQ" alt="Poha" class="w-full h-full object-cover" data-stitch-original-src="0043cfa89b8c8868===../../images/poha.jpg">
+                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Available</span>
+                </div>
+                <header class="p-gutter-md pb-gutter-xs flex items-start justify-between gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Poha</h3>
+                  <span class="font-title text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">₹30</span>
+                </header>
+              </div>
+              <footer class="p-gutter-md pt-gutter-xs flex flex-col gap-gutter-sm">
+                <div class="inline-flex items-center justify-between bg-surface-2 border border-line rounded-full px-2 py-0.5">
+                  <button type="button" class="qty-dec w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Decrease Poha quantity">−</button>
+                  <span class="qty-val font-label text-label-md text-ink tabular-nums" data-design-text-token="label-md">1</span>
+                  <button type="button" class="qty-inc w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Increase Poha quantity">+</button>
+                </div>
+                <button type="button" class="add-cart-btn w-full bg-secondary text-on-secondary rounded-full px-3 py-2 font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">Add to Cart</button>
+              </footer>
+            </article>
+
+            <!-- Sandwich -->
+            <article data-price="45" data-diet="veg" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card h-full bg-surface border border-line rounded-lg overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative h-28 w-full bg-surface-2 overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBS4JDSMVSw1DyDz56jZiqmtfe93Zcdi8EqO4_qBhbJ7P54mO_wQBzLrWfs7eC-fHLdchCUXAXJv8D4NFGiwd5gKAkhAD6Tdpo5C5hgU2PwmP7Ba7BXqWHKEyqf0CYmEJV-LEkS3YXAm3a2WcOW_Lq1wLuPNR-xbwbHbAbikQVPNOEs324wi6NJKN36xQSHJMUi1n26xs9ulhjT_wOCvEXuB5XmWOl2q3jiaWMOhVPYvTHfEqep9FdD9vGKWsCdcQ" alt="Sandwich" class="w-full h-full object-cover" data-stitch-original-src="cb8b7f76aff39480===../../images/paneer_tikka_sandwich.jpg">
+                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Available</span>
+                </div>
+                <header class="p-gutter-md pb-gutter-xs flex items-start justify-between gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Sandwich</h3>
+                  <span class="font-title text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">₹45</span>
+                </header>
+              </div>
+              <footer class="p-gutter-md pt-gutter-xs flex flex-col gap-gutter-sm">
+                <div class="inline-flex items-center justify-between bg-surface-2 border border-line rounded-full px-2 py-0.5">
+                  <button type="button" class="qty-dec w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Decrease Sandwich quantity">−</button>
+                  <span class="qty-val font-label text-label-md text-ink tabular-nums" data-design-text-token="label-md">1</span>
+                  <button type="button" class="qty-inc w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Increase Sandwich quantity">+</button>
+                </div>
+                <button type="button" class="add-cart-btn w-full bg-secondary text-on-secondary rounded-full px-3 py-2 font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">Add to Cart</button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- Category 2: Snacks (₹15–₹25) -->
+        <section data-category-section="snacks" aria-labelledby="cat-snacks" class="category-section flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 id="cat-snacks" class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Snacks</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-tertiary text-on-tertiary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">₹15–₹25</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+            <!-- Samosa -->
+            <article data-price="15" data-diet="veg" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card h-full bg-surface border border-line rounded-lg overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative h-28 w-full bg-surface-2 overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBMijPGxG3oUadSbAn0IXgZYeD6ah4zz6vswT2sDgBYoVOZssE9xUyBG2uW0OLFbSrXG_yf90l-n0i6JwWY4hZfP1eJfAvgC9ALBNROLBP9KcVf8r7RmvDbD9LCGDjCoqrlqhI3zsFyfrxYrLe3tc6DzaZ6a1_1W_OqxR08R7omkAJdwN61kqfnfNzLdPPt4oqy2BABCWSuI6zq1VTy_mSbcpnf71pFHQhmD_TC1m0LB038w8" alt="Samosa" class="w-full h-full object-cover" data-stitch-original-src="698d5bb877e25695===../../images/chai_samosa.jpg">
+                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Available</span>
+                  <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm" data-design-text-token="label-sm">Best Seller</span>
+                </div>
+                <header class="p-gutter-md pb-gutter-xs flex items-start justify-between gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Samosa</h3>
+                  <span class="font-title text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">₹15</span>
+                </header>
+              </div>
+              <footer class="p-gutter-md pt-gutter-xs flex flex-col gap-gutter-sm">
+                <div class="inline-flex items-center justify-between bg-surface-2 border border-line rounded-full px-2 py-0.5">
+                  <button type="button" class="qty-dec w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Decrease Samosa quantity">−</button>
+                  <span class="qty-val font-label text-label-md text-ink tabular-nums" data-design-text-token="label-md">1</span>
+                  <button type="button" class="qty-inc w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Increase Samosa quantity">+</button>
+                </div>
+                <button type="button" class="add-cart-btn w-full bg-secondary text-on-secondary rounded-full px-3 py-2 font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">Add to Cart</button>
+              </footer>
+            </article>
+
+            <!-- Kachori -->
+            <article data-price="20" data-diet="veg" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card h-full bg-surface border border-line rounded-lg overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative h-28 w-full bg-surface-2 overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAvjlLdVbhMB6OxcNdTkZsD3ANdpM69uD5_Jvax3m4N33OwiRNtbWISKO_AtaJINuPfjulFOw3bDy21s7U4xNGPceEEd6jGmPQtJvfDie8qTHrabmqbYlfPjGeJ4dJvGdnJTY86NWLpmerGK8sSkRQQdNo2TrUD23y8-wFJpc7DAKKY6iCDBS-YkPMIv3knnE3MCyBEgtI-EmmUmOkrrN_zZbFrePs7__G1qjvGjBaBLw" alt="Kachori" class="w-full h-full object-cover" data-stitch-original-src="b555219e80636b0a===../../images/kachori.jpg">
+                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Available</span>
+                </div>
+                <header class="p-gutter-md pb-gutter-xs flex items-start justify-between gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Kachori</h3>
+                  <span class="font-title text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">₹20</span>
+                </header>
+              </div>
+              <footer class="p-gutter-md pt-gutter-xs flex flex-col gap-gutter-sm">
+                <div class="inline-flex items-center justify-between bg-surface-2 border border-line rounded-full px-2 py-0.5">
+                  <button type="button" class="qty-dec w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Decrease Kachori quantity">−</button>
+                  <span class="qty-val font-label text-label-md text-ink tabular-nums" data-design-text-token="label-md">1</span>
+                  <button type="button" class="qty-inc w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Increase Kachori quantity">+</button>
+                </div>
+                <button type="button" class="add-cart-btn w-full bg-secondary text-on-secondary rounded-full px-3 py-2 font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">Add to Cart</button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- Category 3: Fast Food (₹40–₹70) -->
+        <section data-category-section="fast-food" aria-labelledby="cat-fast-food" class="category-section flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 id="cat-fast-food" class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Fast Food</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-tertiary text-on-tertiary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">₹40–₹70</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+            <!-- Veg Burger -->
+            <article data-price="50" data-diet="veg" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card h-full bg-surface border border-line rounded-lg overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative h-28 w-full bg-surface-2 overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBO82XdMj01li0-DpYPccY7QPNXFx6Jgjxvo_857vJRVVp13jPaCtc3wwuPFdKmYtPkS8voR5DpC7eF1eDFG8huYZEliyViQvREvWnEioJQlU0DsKqnWflx5LqMaz9Bo5MQB4xp1o9FE8IlpIfU9xQqNEA7_lOtnonJbftj7BwXJ-SMuhw8bs9wZHRjoXGSBe4AgDVcokleyYe2TlJMM25sSTGKMQOuH_q_9hy4ztZugaUYPw" alt="Veg Burger" class="w-full h-full object-cover" data-stitch-original-src="673e7974bc0d6c21===../../images/veg_burger.jpg">
+                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Available</span>
+                  <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm" data-design-text-token="label-sm">Best Seller</span>
+                </div>
+                <header class="p-gutter-md pb-gutter-xs flex items-start justify-between gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Veg Burger</h3>
+                  <span class="font-title text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">₹50</span>
+                </header>
+              </div>
+              <footer class="p-gutter-md pt-gutter-xs flex flex-col gap-gutter-sm">
+                <div class="inline-flex items-center justify-between bg-surface-2 border border-line rounded-full px-2 py-0.5">
+                  <button type="button" class="qty-dec w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Decrease Veg Burger quantity">−</button>
+                  <span class="qty-val font-label text-label-md text-ink tabular-nums" data-design-text-token="label-md">1</span>
+                  <button type="button" class="qty-inc w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Increase Veg Burger quantity">+</button>
+                </div>
+                <button type="button" class="add-cart-btn w-full bg-secondary text-on-secondary rounded-full px-3 py-2 font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">Add to Cart</button>
+              </footer>
+            </article>
+
+            <!-- Egg Noodles -->
+            <article data-price="60" data-diet="non-veg" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card h-full bg-surface border border-line rounded-lg overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative h-28 w-full bg-surface-2 overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9IgRy0R7Pescj6BXq6A1d3xUir8gyJ4GYOP_6EWvt6XttauW36PopgUfFY2QJ0dAeKyYFbJsg1JNrEo3rBSw6Ey_8h80a8czsdyczSy2OxLnsfl1zhl5ioEqhDW9k399hlvy5Gyt37MHq0scbKrZYX6nBB9sZvDKn5fcsbosQ4mDvf29FrThm4io6wgflPUTfySIz7mkqt3hibv4XnZ2IbqIwUbR9rngAK8XYI8q8mXnic-vl" alt="Egg Noodles" class="w-full h-full object-cover" data-stitch-original-src="4a690970748c1a49===../../images/egg_chowmein.jpg">
+                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Available</span>
+                </div>
+                <header class="p-gutter-md pb-gutter-xs flex items-start justify-between gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Egg Noodles</h3>
+                  <span class="font-title text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">₹60</span>
+                </header>
+              </div>
+              <footer class="p-gutter-md pt-gutter-xs flex flex-col gap-gutter-sm">
+                <div class="inline-flex items-center justify-between bg-surface-2 border border-line rounded-full px-2 py-0.5">
+                  <button type="button" class="qty-dec w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Decrease Egg Noodles quantity">−</button>
+                  <span class="qty-val font-label text-label-md text-ink tabular-nums" data-design-text-token="label-md">1</span>
+                  <button type="button" class="qty-inc w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Increase Egg Noodles quantity">+</button>
+                </div>
+                <button type="button" class="add-cart-btn w-full bg-secondary text-on-secondary rounded-full px-3 py-2 font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">Add to Cart</button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- Category 4: Meals (₹60–₹90) -->
+        <section data-category-section="meals" aria-labelledby="cat-meals" class="category-section flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 id="cat-meals" class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Meals</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-tertiary text-on-tertiary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">₹60–₹90</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+            <!-- Veg Thali -->
+            <article data-price="85" data-diet="veg" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card h-full bg-surface border border-line rounded-lg overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative h-28 w-full bg-surface-2 overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9ysCcFTcjla8zOgAkBwgFMZ0vMo2JrODz8xGqR0BTlghpo0KRUbmv5iwre82fdM1WxH-nY-bopF2kTqVi9_Rg_crylAyEqNDPoD9z1fR_fKO-i4xxkdgnAUgFvpnsGOqiBflMvr9IAFkcifm9Gx5WUXPfoEox4aiqizeaDSoQ1Pm2Zds1LJy1FDwrkpTTgr9bp2nNS6pUxC6LX9UH7qhdiOFHZjknl_Khq1a4ETHFP9iZ" alt="Veg Thali" class="w-full h-full object-cover" data-stitch-original-src="ce96bfd8d681bc4a===../../images/veg_thali.jpg">
+                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Available</span>
+                  <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm" data-design-text-token="label-sm">Best Seller</span>
+                </div>
+                <header class="p-gutter-md pb-gutter-xs flex items-start justify-between gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Veg Thali</h3>
+                  <span class="font-title text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">₹85</span>
+                </header>
+              </div>
+              <footer class="p-gutter-md pt-gutter-xs flex flex-col gap-gutter-sm">
+                <div class="inline-flex items-center justify-between bg-surface-2 border border-line rounded-full px-2 py-0.5">
+                  <button type="button" class="qty-dec w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Decrease Veg Thali quantity">−</button>
+                  <span class="qty-val font-label text-label-md text-ink tabular-nums" data-design-text-token="label-md">1</span>
+                  <button type="button" class="qty-inc w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Increase Veg Thali quantity">+</button>
+                </div>
+                <button type="button" class="add-cart-btn w-full bg-secondary text-on-secondary rounded-full px-3 py-2 font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">Add to Cart</button>
+              </footer>
+            </article>
+
+            <!-- Fried Rice -->
+            <article data-price="70" data-diet="veg" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card h-full bg-surface border border-line rounded-lg overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative h-28 w-full bg-surface-2 overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgYLAovRMnUKmCTkTs42UG_52LIWWj90CyURtZnzuVRQ1rOfPLf_nyeMhNLEwjJrUkd--_qVI_LaewAC2SMJ5jO7kuFngdcivJNYUSEUXP7OeAJi7BPsoRqVhR0IhU8rUJLPD1f8PGyQwAlPdgRNLsmq4pxFnAd_-eO1BugZ4cRKxyXF6VB_QexvbbX9-l2qU3jLsRO6iqjHSZE9OWrfj-SlagGeAru-qrD4XKK5g4p0o_dw47xO4n" alt="Fried Rice" class="w-full h-full object-cover" data-stitch-original-src="8b802be2a0bdde18===../../images/veg_fried_rice.jpg">
+                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Available</span>
+                </div>
+                <header class="p-gutter-md pb-gutter-xs flex items-start justify-between gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Fried Rice</h3>
+                  <span class="font-title text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">₹70</span>
+                </header>
+              </div>
+              <footer class="p-gutter-md pt-gutter-xs flex flex-col gap-gutter-sm">
+                <div class="inline-flex items-center justify-between bg-surface-2 border border-line rounded-full px-2 py-0.5">
+                  <button type="button" class="qty-dec w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Decrease Fried Rice quantity">−</button>
+                  <span class="qty-val font-label text-label-md text-ink tabular-nums" data-design-text-token="label-md">1</span>
+                  <button type="button" class="qty-inc w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Increase Fried Rice quantity">+</button>
+                </div>
+                <button type="button" class="add-cart-btn w-full bg-secondary text-on-secondary rounded-full px-3 py-2 font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">Add to Cart</button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- Category 5: Beverages (₹10–₹40) -->
+        <section data-category-section="beverages" aria-labelledby="cat-beverages" class="category-section flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 id="cat-beverages" class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Beverages</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-tertiary text-on-tertiary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">₹10–₹40</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+            <!-- Tea -->
+            <article data-price="10" data-diet="veg" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card h-full bg-surface border border-line rounded-lg overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative h-28 w-full bg-surface-2 overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD7ldCe8VK2RJm5FIuLeGjspScGguc8DwFx-ct4PvxY-56wp9MfinvQ7sP8H0i6iU-asr2ZSwOK0ThV31xXuruuO00eov8Da5w4COWcq2afOLBO02baw1kJUMKd_lChwvn22no_PuL2hmk1yLw2rZzVmjDLgdQxVR7Rm-cghyeDqGQ0DHOr0ACpsrdqAlOrTnDBlCxS1kYQIcN0ctn6bX6zONlG2IB72NwZ5xtmf4-ept9SLQ" alt="Tea" class="w-full h-full object-cover" data-stitch-original-src="64e3cbead552a4d8===../../images/masala_tea.jpg">
+                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Available</span>
+                </div>
+                <header class="p-gutter-md pb-gutter-xs flex items-start justify-between gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Tea</h3>
+                  <span class="font-title text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">₹10</span>
+                </header>
+              </div>
+              <footer class="p-gutter-md pt-gutter-xs flex flex-col gap-gutter-sm">
+                <div class="inline-flex items-center justify-between bg-surface-2 border border-line rounded-full px-2 py-0.5">
+                  <button type="button" class="qty-dec w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Decrease Tea quantity">−</button>
+                  <span class="qty-val font-label text-label-md text-ink tabular-nums" data-design-text-token="label-md">1</span>
+                  <button type="button" class="qty-inc w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Increase Tea quantity">+</button>
+                </div>
+                <button type="button" class="add-cart-btn w-full bg-secondary text-on-secondary rounded-full px-3 py-2 font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">Add to Cart</button>
+              </footer>
+            </article>
+
+            <!-- Coffee -->
+            <article data-price="30" data-diet="veg" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card h-full bg-surface border border-line rounded-lg overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative h-28 w-full bg-surface-2 overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkfJEcrSI_RUQRgFxWwg2R64-E20Yfc_UcyqzGTSKTQhjdTZz-7kZUzI0k7m_D4rmUQLR7xJGwbjTTtPZKkpujDPgVDy_WZA9ahfxZPVmAM-NxWYdNGMSLN_bw944fLwtIg-wuSIQRHKyJuSJo_hKEhuxh6saE8dnQnFxUbMXFoeYuEDtgN92fg4vsqE98j1EIo_R2QUiPgYw3mXezaJEFU1n52yCjIwyPr9pc_vw2dIDOSbU" alt="Coffee" class="w-full h-full object-cover" data-stitch-original-src="eb43924063d3247b===../../images/cold_coffee.jpg">
+                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Available</span>
+                  <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm" data-design-text-token="label-sm">Best Seller</span>
+                </div>
+                <header class="p-gutter-md pb-gutter-xs flex items-start justify-between gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Coffee</h3>
+                  <span class="font-title text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">₹30</span>
+                </header>
+              </div>
+              <footer class="p-gutter-md pt-gutter-xs flex flex-col gap-gutter-sm">
+                <div class="inline-flex items-center justify-between bg-surface-2 border border-line rounded-full px-2 py-0.5">
+                  <button type="button" class="qty-dec w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Decrease Coffee quantity">−</button>
+                  <span class="qty-val font-label text-label-md text-ink tabular-nums" data-design-text-token="label-md">1</span>
+                  <button type="button" class="qty-inc w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Increase Coffee quantity">+</button>
+                </div>
+                <button type="button" class="add-cart-btn w-full bg-secondary text-on-secondary rounded-full px-3 py-2 font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">Add to Cart</button>
+              </footer>
+            </article>
+
+            <!-- Cold Drink -->
+            <article data-price="25" data-diet="veg" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card h-full bg-surface border border-line rounded-lg overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative h-28 w-full bg-surface-2 overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAwfVudsLmaivXX3JgZNnRXBxIAm2jtFqtHcsf0U37nMUQSu8RwpqoStwC1p1jIPeNge3OGvnIIXhXhhvCF67JpsRO_YOHQnp1LfHU3aW_qlnSETH9P4Ih4FeLAkd4J_YCWdRGHFtB5Z35K-810JVivJimx6lS4ArjFgKt9oJeMDWUtfWxUAyfO69gxz-KIcrFIFxmp3qPZ3u_6OxOdTTVRJ21rwRaigdTXmPDoPbrBkjWKtQ" alt="Cold Drink" class="w-full h-full object-cover" data-stitch-original-src="527ed82c76b1d855===../../images/cold_drink.jpg">
+                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Available</span>
+                </div>
+                <header class="p-gutter-md pb-gutter-xs flex items-start justify-between gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Cold Drink</h3>
+                  <span class="font-title text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">₹25</span>
+                </header>
+              </div>
+              <footer class="p-gutter-md pt-gutter-xs flex flex-col gap-gutter-sm">
+                <div class="inline-flex items-center justify-between bg-surface-2 border border-line rounded-full px-2 py-0.5">
+                  <button type="button" class="qty-dec w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Decrease Cold Drink quantity">−</button>
+                  <span class="qty-val font-label text-label-md text-ink tabular-nums" data-design-text-token="label-md">1</span>
+                  <button type="button" class="qty-inc w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Increase Cold Drink quantity">+</button>
+                </div>
+                <button type="button" class="add-cart-btn w-full bg-secondary text-on-secondary rounded-full px-3 py-2 font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">Add to Cart</button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Persistent Bottom Tab Bar -->
+    <nav aria-label="Primary Navigation" data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-surface border-t border-line px-gutter-xs py-gutter-sm">
+      <div class="grid grid-cols-5 items-center">
+        <a href="../home/Home.html" class="flex flex-col items-center justify-center gap-gutter-xs text-ink-2 hover:text-ink">
+          <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../menu/Menu.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-on-primary-soft">
+          <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full bg-primary-soft">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">restaurant_menu</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Menu</span>
+        </a>
+        <a href="../slots/Slots.html" class="flex flex-col items-center justify-center gap-gutter-xs text-ink-2 hover:text-ink">
+          <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">schedule</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Slots</span>
+        </a>
+        <a href="../queue/Queue.html" class="flex flex-col items-center justify-center gap-gutter-xs text-ink-2 hover:text-ink">
+          <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">groups</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Queue</span>
+        </a>
+        <a href="../bill/Bill.html" class="flex flex-col items-center justify-center gap-gutter-xs text-ink-2 hover:text-ink">
+          <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Bill</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var activeCat = 'all';
+      var activeBudget = 'all';
+      var activeDiet = 'all';
+
+      var chips = document.querySelectorAll('.filter-chip');
+      var budgetChips = document.querySelectorAll('.budget-chip');
+      var dietChips = document.querySelectorAll('.diet-chip');
+      var sections = document.querySelectorAll('.category-section');
+
+      function applyFilters() {
+        sections.forEach(function (sec) {
+          var cat = sec.getAttribute('data-category-section');
+          var catMatch = activeCat === 'all' || cat === activeCat;
+          if (!catMatch) {
+            sec.classList.add('hidden');
+            return;
+          }
+          var visibleCount = 0;
+          sec.querySelectorAll('.menu-card').forEach(function (card) {
+            var price = parseInt(card.getAttribute('data-price') || '0', 10);
+            var diet = card.getAttribute('data-diet') || 'veg';
+            var budgetOk = activeBudget === 'all' || price <= parseInt(activeBudget, 10);
+            var dietOk = activeDiet === 'all' || diet === activeDiet;
+            if (budgetOk && dietOk) {
+              card.classList.remove('hidden');
+              visibleCount++;
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+          if (visibleCount === 0) {
+            sec.classList.add('hidden');
+          } else {
+            sec.classList.remove('hidden');
+          }
+        });
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeCat = chip.getAttribute('data-filter');
+          chips.forEach(function (c) {
+            c.setAttribute('aria-pressed', 'false');
+            c.classList.remove('bg-primary', 'text-on-primary');
+            c.classList.add('bg-surface-2', 'text-ink', 'border', 'border-line');
+          });
+          chip.setAttribute('aria-pressed', 'true');
+          chip.classList.remove('bg-surface-2', 'text-ink', 'border', 'border-line');
+          chip.classList.add('bg-primary', 'text-on-primary');
+          applyFilters();
+        });
+      });
+
+      budgetChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeBudget = chip.getAttribute('data-budget');
+          budgetChips.forEach(function (c) {
+            c.setAttribute('aria-pressed', 'false');
+            c.className = 'budget-chip px-3 py-1 rounded-full bg-surface-2 text-ink border border-line font-label text-label-sm shrink-0';
+          });
+          chip.setAttribute('aria-pressed', 'true');
+          chip.className = 'budget-chip px-3 py-1 rounded-full bg-primary-soft text-on-primary-soft border border-primary font-label text-label-sm shrink-0';
+          applyFilters();
+        });
+      });
+
+      dietChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeDiet = chip.getAttribute('data-diet');
+          dietChips.forEach(function (c) {
+            c.setAttribute('aria-pressed', 'false');
+            c.className = 'diet-chip px-3 py-1 rounded-full bg-surface-2 text-ink border border-line font-label text-label-sm shrink-0';
+          });
+          chip.setAttribute('aria-pressed', 'true');
+          chip.className = 'diet-chip px-3 py-1 rounded-full bg-primary-soft text-on-primary-soft border border-primary font-label text-label-sm shrink-0';
+          applyFilters();
+        });
+      });
+
+      document.querySelectorAll('.menu-card').forEach(function (card) {
+        var qtyEl = card.querySelector('.qty-val');
+        card.querySelector('.qty-inc').addEventListener('click', function () {
+          qtyEl.textContent = parseInt(qtyEl.textContent, 10) + 1;
+        });
+        card.querySelector('.qty-dec').addEventListener('click', function () {
+          var val = parseInt(qtyEl.textContent, 10);
+          if (val > 1) qtyEl.textContent = val - 1;
+        });
+        var btn = card.querySelector('.add-cart-btn');
+        btn.addEventListener('click', function () {
+          btn.textContent = 'Added (' + qtyEl.textContent + ') ✓';
+          btn.classList.remove('bg-secondary', 'text-on-secondary');
+          btn.classList.add('bg-primary', 'text-on-primary');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

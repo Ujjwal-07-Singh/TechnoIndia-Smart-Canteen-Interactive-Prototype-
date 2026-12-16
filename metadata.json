@@ -1,0 +1,6 @@
+{
+  "name": "TIU Smart Canteen",
+  "description": "Smart college canteen ordering, break-slot booking, live queue tracking, and operator admin portal for Techno India University, West Bengal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

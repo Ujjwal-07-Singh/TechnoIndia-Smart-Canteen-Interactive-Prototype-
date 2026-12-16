@@ -1,0 +1,45 @@
+Transform my TIU Canteen prototype into a fully functional, modern, responsive React web application for Techno India University, West Bengal.
+The application should serve both students and canteen administrators, with a clean, intuitive interface that makes every feature easy to understand and use.
+1. Student Dashboard
+* Display all available food items with images, names, prices and availability.
+* Organize food into categories such as Breakfast, Snacks, Meals, Beverages and Fast Food.
+* Allow students to add or remove items from their cart.
+* Automatically calculate item totals, quantities, taxes (if applicable) and the final bill.
+* Display a transparent price breakdown before checkout.
+* Show estimated preparation and collection times.
+2. Smart Queue Management
+* Display the current canteen queue.
+* Generate a unique order token for every order.
+* Show the student’s position in the queue.
+* Provide estimated waiting times.
+* Update queue status dynamically when orders are completed.
+3. Time Slot and Break Management
+* Introduce predefined food collection slots based on college break timings.
+* Allow students to select convenient pickup slots.
+* Prevent overcrowding by limiting orders per time slot.
+* Display available, occupied and fully booked slots.
+* Show notifications when an order is ready for collection.
+4. Admin Dashboard
+* Provide a dedicated administrator login and dashboard.
+* Display total sales, daily revenue, pending orders and active orders.
+* Allow administrators to add, edit and remove food items and update prices.
+* Manage incoming orders and update their status.
+* Monitor queue activity and manage pickup time slots.
+* Control food availability and manage break schedules.
+5. Design and User Experience
+* Use a modern, professional and student-friendly UI.
+* Ensure responsive layouts for mobile, tablet and desktop.
+* Use clear navigation, readable typography and attractive food images.
+* Make prices highly visible because students need to manage their spending.
+* Include intuitive buttons, confirmation messages and helpful empty states.
+6. Functional Requirements
+* All buttons, navigation links, forms, cart operations and dashboard controls must work.
+* Use React components with clean and reusable code.
+* Implement proper state management.
+* Store and synchronize application data appropriately.
+* Include realistic sample food items and INR (₹) pricing.
+* Add appropriate validation and error handling.
+Final Objective
+Build this as a realistic, working college canteen management system rather than just a static UI prototype.
+The ultimate goal is to reduce long queues, save students’ break time, improve order management and provide complete transparency in food pricing.
+Make the application simple enough for first-time users while maintaining a professional standard suitable for demonstrating to university tutors and faculty members. You can hotlink images from the html

@@ -1,0 +1,905 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIU Smart Canteen — Interactive Prototype</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4668a6a3779008f6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#102A43',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#E6EEF8',
+        'on-primary-soft': '#102A43',
+        'secondary': '#D9480F',
+        'on-secondary': '#0D0D0D',
+        'tertiary': '#FFF0E6',
+        'on-tertiary': '#9C2B00',
+        'background': '#FFFFFF',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-2': '#F4F6F9',
+        'on-surface-2': '#0F172A',
+        'ink': '#0F172A',
+        'ink-2': '#475569',
+        'line': '#E2E8F0',
+        'inverse': '#0F2147',
+        'on-inverse': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div id="root" class="min-h-screen"></div>
+
+  <script data-stitch-original-script="0043cfa89b8c8868===../../images/poha.jpg|||cb8b7f76aff39480===../../images/paneer_tikka_sandwich.jpg|||698d5bb877e25695===../../images/chai_samosa.jpg|||b555219e80636b0a===../../images/kachori.jpg|||673e7974bc0d6c21===../../images/veg_burger.jpg|||4a690970748c1a49===../../images/egg_chowmein.jpg|||ce96bfd8d681bc4a===../../images/veg_thali.jpg|||8b802be2a0bdde18===../../images/veg_fried_rice.jpg|||64e3cbead552a4d8===../../images/masala_tea.jpg|||eb43924063d3247b===../../images/cold_coffee.jpg|||527ed82c76b1d855===../../images/cold_drink.jpg|||588e6ff1265b5169===../../images/paneer_roll.jpg">
+    (function () {
+      const h = React.createElement;
+      const { useState, useEffect, useMemo } = React;
+
+      function Icon({ name, className = 'w-4 h-4' }) {
+        return h('i', { 'data-lucide': name, className: className + ' inline-block shrink-0', 'aria-hidden': 'true' });
+      }
+
+      const INITIAL_MENU = [
+        { id: 1, name: 'Poha', category: 'Breakfast', price: 30, diet: 'veg', available: true, stock: 12, bestSeller: false, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCsz5imoPKWPFp7kUctREp8Txw9NyOy2QELQPtgBA1gb64AENtbh63P3bdy4Fg-Y2yWNUgTDWSBSIOm79M0AxUUHQC35xlRpY05d90554ZEvjb1VcoFo--2wbqoWmEQf9h_MRSDaoT2d3znc_d7T4UHe4cHz1fwo6QW8FUv19xcheQq1efcxgP0aTK9LP4mQvyQNFayABrBgqmyp3H6GverdVjNlaN_PM_nb9i1QQ' },
+        { id: 2, name: 'Sandwich', category: 'Breakfast', price: 45, diet: 'veg', available: true, stock: 9, bestSeller: false, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBS4JDSMVSw1DyDz56jZiqmtfe93Zcdi8EqO4_qBhbJ7P54mO_wQBzLrWfs7eC-fHLdchCUXAXJv8D4NFGiwd5gKAkhAD6Tdpo5C5hgU2PwmP7Ba7BXqWHKEyqf0CYmEJV-LEkS3YXAm3a2WcOW_Lq1wLuPNR-xbwbHbAbikQVPNOEs324wi6NJKN36xQSHJMUi1n26xs9ulhjT_wOCvEXuB5XmWOl2q3jiaWMOhVPYvTHfEqep9FdD9vGKWsCdcQ' },
+        { id: 3, name: 'Samosa', category: 'Snacks', price: 15, diet: 'veg', available: true, stock: 4, bestSeller: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBBMijPGxG3oUadSbAn0IXgZYeD6ah4zz6vswT2sDgBYoVOZssE9xUyBG2uW0OLFbSrXG_yf90l-n0i6JwWY4hZfP1eJfAvgC9ALBNROLBP9KcVf8r7RmvDbD9LCGDjCoqrlqhI3zsFyfrxYrLe3tc6DzaZ6a1_1W_OqxR08R7omkAJdwN61kqfnfNzLdPPt4oqy2BABCWSuI6zq1VTy_mSbcpnf71pFHQhmD_TC1m0LB038w8' },
+        { id: 4, name: 'Kachori', category: 'Snacks', price: 20, diet: 'veg', available: false, stock: 0, bestSeller: false, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAvjlLdVbhMB6OxcNdTkZsD3ANdpM69uD5_Jvax3m4N33OwiRNtbWISKO_AtaJINuPfjulFOw3bDy21s7U4xNGPceEEd6jGmPQtJvfDie8qTHrabmqbYlfPjGeJ4dJvGdnJTY86NWLpmerGK8sSkRQQdNo2TrUD23y8-wFJpc7DAKKY6iCDBS-YkPMIv3knnE3MCyBEgtI-EmmUmOkrrN_zZbFrePs7__G1qjvGjBaBLw' },
+        { id: 5, name: 'Veg Burger', category: 'Fast Food', price: 50, diet: 'veg', available: true, stock: 14, bestSeller: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBO82XdMj01li0-DpYPccY7QPNXFx6Jgjxvo_857vJRVVp13jPaCtc3wwuPFdKmYtPkS8voR5DpC7eF1eDFG8huYZEliyViQvREvWnEioJQlU0DsKqnWflx5LqMaz9Bo5MQB4xp1o9FE8IlpIfU9xQqNEA7_lOtnonJbftj7BwXJ-SMuhw8bs9wZHRjoXGSBe4AgDVcokleyYe2TlJMM25sSTGKMQOuH_q_9hy4ztZugaUYPw' },
+        { id: 6, name: 'Egg Noodles', category: 'Fast Food', price: 60, diet: 'non-veg', available: true, stock: 10, bestSeller: false, img: 'https://lh3.googleusercontent.com/aida/ALJJyrA9IgRy0R7Pescj6BXq6A1d3xUir8gyJ4GYOP_6EWvt6XttauW36PopgUfFY2QJ0dAeKyYFbJsg1JNrEo3rBSw6Ey_8h80a8czsdyczSy2OxLnsfl1zhl5ioEqhDW9k399hlvy5Gyt37MHq0scbKrZYX6nBB9sZvDKn5fcsbosQ4mDvf29FrThm4io6wgflPUTfySIz7mkqt3hibv4XnZ2IbqIwUbR9rngAK8XYI8q8mXnic-vl' },
+        { id: 7, name: 'Veg Thali', category: 'Meals', price: 85, diet: 'veg', available: true, stock: 8, bestSeller: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrD9ysCcFTcjla8zOgAkBwgFMZ0vMo2JrODz8xGqR0BTlghpo0KRUbmv5iwre82fdM1WxH-nY-bopF2kTqVi9_Rg_crylAyEqNDPoD9z1fR_fKO-i4xxkdgnAUgFvpnsGOqiBflMvr9IAFkcifm9Gx5WUXPfoEox4aiqizeaDSoQ1Pm2Zds1LJy1FDwrkpTTgr9bp2nNS6pUxC6LX9UH7qhdiOFHZjknl_Khq1a4ETHFP9iZ' },
+        { id: 8, name: 'Fried Rice', category: 'Meals', price: 70, diet: 'veg', available: true, stock: 11, bestSeller: false, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBgYLAovRMnUKmCTkTs42UG_52LIWWj90CyURtZnzuVRQ1rOfPLf_nyeMhNLEwjJrUkd--_qVI_LaewAC2SMJ5jO7kuFngdcivJNYUSEUXP7OeAJi7BPsoRqVhR0IhU8rUJLPD1f8PGyQwAlPdgRNLsmq4pxFnAd_-eO1BugZ4cRKxyXF6VB_QexvbbX9-l2qU3jLsRO6iqjHSZE9OWrfj-SlagGeAru-qrD4XKK5g4p0o_dw47xO4n' },
+        { id: 9, name: 'Tea', category: 'Beverages', price: 10, diet: 'veg', available: true, stock: 25, bestSeller: false, img: 'https://lh3.googleusercontent.com/aida/ALJJyrD7ldCe8VK2RJm5FIuLeGjspScGguc8DwFx-ct4PvxY-56wp9MfinvQ7sP8H0i6iU-asr2ZSwOK0ThV31xXuruuO00eov8Da5w4COWcq2afOLBO02baw1kJUMKd_lChwvn22no_PuL2hmk1yLw2rZzVmjDLgdQxVR7Rm-cghyeDqGQ0DHOr0ACpsrdqAlOrTnDBlCxS1kYQIcN0ctn6bX6zONlG2IB72NwZ5xtmf4-ept9SLQ' },
+        { id: 10, name: 'Coffee', category: 'Beverages', price: 30, diet: 'veg', available: true, stock: 15, bestSeller: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCkfJEcrSI_RUQRgFxWwg2R64-E20Yfc_UcyqzGTSKTQhjdTZz-7kZUzI0k7m_D4rmUQLR7xJGwbjTTtPZKkpujDPgVDy_WZA9ahfxZPVmAM-NxWYdNGMSLN_bw944fLwtIg-wuSIQRHKyJuSJo_hKEhuxh6saE8dnQnFxUbMXFoeYuEDtgN92fg4vsqE98j1EIo_R2QUiPgYw3mXezaJEFU1n52yCjIwyPr9pc_vw2dIDOSbU' },
+        { id: 11, name: 'Cold Drink', category: 'Beverages', price: 25, diet: 'veg', available: true, stock: 18, bestSeller: false, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAwfVudsLmaivXX3JgZNnRXBxIAm2jtFqtHcsf0U37nMUQSu8RwpqoStwC1p1jIPeNge3OGvnIIXhXhhvCF67JpsRO_YOHQnp1LfHU3aW_qlnSETH9P4Ih4FeLAkd4J_YCWdRGHFtB5Z35K-810JVivJimx6lS4ArjFgKt9oJeMDWUtfWxUAyfO69gxz-KIcrFIFxmp3qPZ3u_6OxOdTTVRJ21rwRaigdTXmPDoPbrBkjWKtQ' }
+      ];
+
+      const INITIAL_SLOTS = [
+        { id: 's1', time: '10:30–10:45 AM', max: 15, booked: 7 },
+        { id: 's2', time: '10:45–11:00 AM', max: 15, booked: 13 },
+        { id: 's3', time: '11:00–11:15 AM', max: 15, booked: 4 },
+        { id: 's4', time: '11:15–11:30 AM', max: 15, booked: 15 },
+        { id: 's5', time: '1:00–1:15 PM', max: 15, booked: 3 },
+        { id: 's6', time: '1:15–1:30 PM', max: 15, booked: 6 }
+      ];
+
+      const INITIAL_ORDERS = [
+        { id: 'TIU-104', student: 'Sourav M.', items: 'Veg Burger ×2, Coffee ×1', total: 130, slot: '1:00–1:15 PM', status: 'Preparing' },
+        { id: 'TIU-105', student: 'Ananya R.', items: 'Egg Noodles ×1, Cold Drink ×1', total: 85, slot: '1:00–1:15 PM', status: 'Placed' },
+        { id: 'TIU-106', student: 'Debjit G.', items: 'Samosa ×2, Tea ×1', total: 40, slot: '10:45–11:00 AM', status: 'Ready' }
+      ];
+
+      const INITIAL_HISTORY = [
+        { id: 'TIU-089', date: 'Dec 15', items: 'Veg Thali ×1, Tea ×1', total: 95, slot: '1:15–1:30 PM' },
+        { id: 'TIU-072', date: 'Dec 14', items: 'Samosa ×2, Coffee ×1', total: 60, slot: '1:00–1:15 PM' }
+      ];
+
+      function App() {
+        const [tab, setTab] = useState('home');
+        const [tutorMode, setTutorMode] = useState(true);
+        const [menu, setMenu] = useState(INITIAL_MENU);
+        const [slots, setSlots] = useState(INITIAL_SLOTS);
+        const [orders, setOrders] = useState(INITIAL_ORDERS);
+        const [history, setHistory] = useState(INITIAL_HISTORY);
+        const [cart, setCart] = useState({ 5: 2, 10: 1, 3: 2 }); // Veg Burger x2, Coffee x1, Samosa x2 = ₹160
+        const [reservedSlotId, setReservedSlotId] = useState(null);
+        const [slotNotice, setSlotNotice] = useState('');
+        const [taxEnabled, setTaxEnabled] = useState(false);
+        const [myToken, setMyToken] = useState('TIU-104');
+        const [dailySales, setDailySales] = useState(12480);
+        const [ordersServed, setOrdersServed] = useState(142);
+
+        // Menu filters
+        const [catFilter, setCatFilter] = useState('All');
+        const [budgetFilter, setBudgetFilter] = useState('all');
+        const [dietFilter, setDietFilter] = useState('all');
+        const [searchQuery, setSearchQuery] = useState('');
+
+        // Admin auth & form
+        const [adminAuthed, setAdminAuthed] = useState(false);
+        const [adminPin, setAdminPin] = useState('');
+        const [pinError, setPinError] = useState('');
+        const [newName, setNewName] = useState('');
+        const [newPrice, setNewPrice] = useState('');
+        const [newCat, setNewCat] = useState('Fast Food');
+        const [newDiet, setNewDiet] = useState('veg');
+        const [toast, setToast] = useState('');
+
+        useEffect(() => {
+          if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+          }
+        });
+
+        function showToast(msg) {
+          setToast(msg);
+          setTimeout(() => setToast(''), 3200);
+        }
+
+        function resetDemo() {
+          setMenu(INITIAL_MENU);
+          setSlots(INITIAL_SLOTS);
+          setOrders(INITIAL_ORDERS);
+          setHistory(INITIAL_HISTORY);
+          setCart({ 5: 2, 10: 1, 3: 2 });
+          setReservedSlotId(null);
+          setSlotNotice('');
+          setTaxEnabled(false);
+          setMyToken('TIU-104');
+          setDailySales(12480);
+          setOrdersServed(142);
+          showToast('Demo state reset for tutor presentation');
+        }
+
+        const cartItems = useMemo(() => {
+          return Object.entries(cart)
+            .map(([idStr, qty]) => {
+              const item = menu.find((m) => m.id === Number(idStr));
+              if (!item || qty <= 0) return null;
+              return { ...item, qty, lineTotal: item.price * qty };
+            })
+            .filter(Boolean);
+        }, [cart, menu]);
+
+        const cartCount = cartItems.reduce((sum, i) => sum + i.qty, 0);
+        const subtotal = cartItems.reduce((sum, i) => sum + i.lineTotal, 0);
+        const taxAmount = taxEnabled ? Math.round(subtotal * 0.05) : 0;
+        const grandTotal = subtotal + taxAmount;
+
+        const reservedSlot = slots.find((s) => s.id === reservedSlotId) || null;
+
+        function updateCart(id, delta) {
+          setCart((prev) => {
+            const nextQty = (prev[id] || 0) + delta;
+            const copy = { ...prev };
+            if (nextQty <= 0) delete copy[id];
+            else copy[id] = nextQty;
+            return copy;
+          });
+        }
+
+        function reserveSlot(slotId) {
+          if (reservedSlotId) {
+            setSlotNotice('Double booking prevented: Release your current slot (' + (reservedSlot ? reservedSlot.time : '') + ') before choosing another.');
+            return;
+          }
+          const target = slots.find((s) => s.id === slotId);
+          if (!target || target.booked >= target.max) {
+            setSlotNotice('This slot is full. Capacity cannot be exceeded.');
+            return;
+          }
+          setSlots((prev) => prev.map((s) => (s.id === slotId ? { ...s, booked: s.booked + 1 } : s)));
+          setReservedSlotId(slotId);
+          setSlotNotice('Reserved ' + target.time + '. Remaining capacity updated.');
+        }
+
+        function releaseSlot() {
+          if (!reservedSlotId) return;
+          setSlots((prev) => prev.map((s) => (s.id === reservedSlotId ? { ...s, booked: Math.max(0, s.booked - 1) } : s)));
+          setReservedSlotId(null);
+          setSlotNotice('Slot reservation released. You can now pick another slot.');
+        }
+
+        function placeDemoOrder() {
+          if (cartItems.length === 0) {
+            showToast('Add at least one item to your cart first.');
+            return;
+          }
+          const nextNum = 107 + orders.length;
+          const token = 'TIU-' + nextNum;
+          const summary = cartItems.map((i) => i.name + ' ×' + i.qty).join(', ');
+          const slotTime = reservedSlot ? reservedSlot.time : '1:00–1:15 PM (Default)';
+          const newOrder = {
+            id: token,
+            student: 'Demo Student',
+            items: summary,
+            total: grandTotal,
+            slot: slotTime,
+            status: 'Placed'
+          };
+          setOrders((prev) => [...prev, newOrder]);
+          setMyToken(token);
+          setCart({});
+          setTab('queue');
+          showToast('Demo Order #' + token + ' placed (simulated, no real payment)');
+        }
+
+        const myOrderIndex = orders.findIndex((o) => o.id === myToken);
+        const myOrder = myOrderIndex >= 0 ? orders[myOrderIndex] : orders[0];
+        const queuePosition = myOrderIndex >= 0 ? myOrderIndex + 1 : 1;
+        const estWaitMins = queuePosition * 3 + 2;
+
+        const lowStockItems = menu.filter((m) => !m.available || m.stock <= 5);
+
+        const filteredMenu = useMemo(() => {
+          return menu.filter((item) => {
+            if (catFilter !== 'All' && item.category !== catFilter) return false;
+            if (budgetFilter !== 'all' && item.price > Number(budgetFilter)) return false;
+            if (dietFilter !== 'all' && item.diet !== dietFilter) return false;
+            if (searchQuery.trim() && !item.name.toLowerCase().includes(searchQuery.trim().toLowerCase())) return false;
+            return true;
+          });
+        }, [menu, catFilter, budgetFilter, dietFilter, searchQuery]);
+
+        const navItems = [
+          { id: 'home', label: 'Home', icon: 'home' },
+          { id: 'menu', label: 'Menu', icon: 'utensils' },
+          { id: 'slots', label: 'Slots', icon: 'clock' },
+          { id: 'queue', label: 'Queue', icon: 'users' },
+          { id: 'bill', label: 'Bill', icon: 'receipt', badge: cartCount },
+          { id: 'admin', label: 'Admin', icon: 'shield-check' }
+        ];
+
+        function advanceOrderStatus(orderId) {
+          const target = orders.find((o) => o.id === orderId);
+          if (!target) return;
+          if (target.status === 'Placed') {
+            setOrders((prev) => prev.map((o) => (o.id === orderId ? { ...o, status: 'Preparing' } : o)));
+          } else if (target.status === 'Preparing') {
+            setOrders((prev) => prev.map((o) => (o.id === orderId ? { ...o, status: 'Ready' } : o)));
+          } else if (target.status === 'Ready') {
+            setDailySales((s) => s + target.total);
+            setOrdersServed((c) => c + 1);
+            setHistory((prev) => [{ id: target.id, date: 'Today', items: target.items, total: target.total, slot: target.slot }, ...prev]);
+            setOrders((prev) => prev.filter((o) => o.id !== orderId));
+            showToast('Order #' + target.id + ' completed & added to Daily Sales');
+          }
+        }
+
+        function handleAddMenuItem(e) {
+          e.preventDefault();
+          const p = Number(newPrice);
+          if (!newName.trim() || !p || p <= 0) return;
+          const nextId = Math.max(...menu.map((m) => m.id), 0) + 1;
+          setMenu((prev) => [
+            { id: nextId, name: newName.trim(), category: newCat, price: p, diet: newDiet, available: true, stock: 10, bestSeller: false, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDD_7EPFD9zUXHa3XXqY-J7zDhzex2j0zEdx_Jb9VMZiSQXhsleHC173lUw7AhQuU1RtnGOo_MzF8Dk7UHvtujLFoEX7gv3f91TPmLerLfjJHUUXroLr7iX2cr_73AH7DBf70VZvJFlj3vwRmVMBsMhC3v-MSle1e3RglumxqfapF-jo4i3I8FoFd9yZkk9PcF52UExB_iu5EWRkbUpVIKDJ2blxXqfhwhckuh8U22r8J-E6g' },
+            ...prev
+          ]);
+          setNewName('');
+          setNewPrice('');
+          showToast('Added "' + newName.trim() + '" (₹' + p + ') to live menu');
+        }
+
+        return h('div', { className: 'min-h-screen bg-background text-on-background flex flex-col lg:flex-row' },
+          // Desktop Sidebar
+          h('aside', { className: 'hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-surface border-r border-line p-gutter-lg justify-between z-30' },
+            h('div', { className: 'flex flex-col gap-gutter-lg' },
+              h('div', { className: 'flex flex-col gap-gutter-xs' },
+                h('div', { className: 'flex items-center gap-gutter-sm' },
+                  h('span', { className: 'font-headline text-headline-md text-primary', 'data-design-text-token': 'headline-md' }, 'TIU Smart Canteen'),
+                  h('span', { className: 'px-2 py-0.5 rounded-full bg-tertiary text-on-tertiary font-label text-label-sm', 'data-design-text-token': 'label-sm' }, 'TIU')
+                ),
+                h('span', { className: 'font-body text-body-sm text-ink-2', 'data-design-text-token': 'body-sm' }, 'Techno India University')
+              ),
+              h('nav', { className: 'flex flex-col gap-gutter-xs', 'aria-label': 'Desktop Navigation' },
+                navItems.map((n) =>
+                  h('button', {
+                    key: n.id,
+                    type: 'button',
+                    onClick: () => setTab(n.id),
+                    className: 'w-full flex items-center justify-between px-3 py-2.5 rounded-md font-label text-label-md transition-colors duration-state-change ' +
+                      (tab === n.id ? 'bg-primary text-on-primary' : 'text-ink-2 hover:bg-surface-2 hover:text-ink')
+                  },
+                    h('span', { className: 'flex items-center gap-gutter-sm' },
+                      h(Icon, { name: n.icon, className: 'w-4 h-4' }),
+                      h('span', { 'data-design-text-token': 'label-md' }, n.label)
+                    ),
+                    n.badge > 0 ? h('span', { className: 'px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm tabular-nums' }, n.badge) : null
+                  )
+                )
+              )
+            ),
+            h('div', { className: 'flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-surface-2 border border-line' },
+              h('div', { className: 'flex items-center justify-between gap-gutter-xs' },
+                h('span', { className: 'font-label text-label-sm text-ink', 'data-design-text-token': 'label-sm' }, 'Tutor Demo Mode'),
+                h('button', {
+                  type: 'button',
+                  onClick: () => setTutorMode((v) => !v),
+                  className: 'px-2 py-0.5 rounded-full font-label text-label-sm ' + (tutorMode ? 'bg-secondary text-on-secondary' : 'bg-surface border border-line text-ink-2')
+                }, tutorMode ? 'ON' : 'OFF')
+              ),
+              h('p', { className: 'font-body text-body-sm text-ink-2', 'data-design-text-token': 'body-sm' }, 'Simulated local data. Ready for Supabase/Firebase DB & Auth.'),
+              h('button', {
+                type: 'button',
+                onClick: resetDemo,
+                className: 'w-full py-1.5 rounded-full bg-surface border border-line text-ink font-label text-label-sm hover:bg-line'
+              }, 'Reset Demo Data')
+            )
+          ),
+
+          // Main Content Wrapper
+          h('div', { className: 'flex-1 lg:pl-64 flex flex-col min-h-screen' },
+            // Mobile Top Header
+            h('header', { className: 'sticky top-0 z-20 bg-surface border-b border-line px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md' },
+              h('div', { className: 'flex items-center gap-gutter-sm' },
+                h('span', { className: 'font-headline text-headline-md text-primary lg:hidden', 'data-design-text-token': 'headline-md' }, 'TIU Smart Canteen'),
+                h('span', { className: 'hidden lg:inline font-headline text-headline-md text-ink', 'data-design-text-token': 'headline-md' },
+                  navItems.find((n) => n.id === tab)?.label || 'Home'
+                ),
+                h('span', { className: 'px-2.5 py-0.5 rounded-full bg-tertiary text-on-tertiary font-label text-label-sm', 'data-design-text-token': 'label-sm' }, 'Demo Prototype')
+              ),
+              h('div', { className: 'flex items-center gap-gutter-sm' },
+                h('button', {
+                  type: 'button',
+                  onClick: () => setTab('bill'),
+                  className: 'inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm tabular-nums'
+                },
+                  h(Icon, { name: 'shopping-bag', className: 'w-4 h-4' }),
+                  h('span', null, cartCount + ' · ₹' + grandTotal)
+                ),
+                h('button', {
+                  type: 'button',
+                  onClick: resetDemo,
+                  className: 'lg:hidden px-2.5 py-1.5 rounded-full bg-surface-2 border border-line text-ink font-label text-label-sm'
+                }, 'Reset')
+              )
+            ),
+
+            // Tutor Presentation Demo Banner
+            tutorMode ? h('div', { className: 'bg-tertiary border-b border-line px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm' },
+              h('span', { className: 'font-body text-body-sm text-on-tertiary', 'data-design-text-token': 'body-sm' },
+                'Tutor Demo Mode: Menu, Cart, Slots, Queue & Admin run on simulated local state (no real payments; Supabase/Firebase integration ready).'
+              ),
+              h('button', {
+                type: 'button',
+                onClick: () => setTab(tab === 'admin' ? 'home' : 'admin'),
+                className: 'px-3 py-1 rounded-full bg-secondary text-on-secondary font-label text-label-sm shrink-0'
+              }, tab === 'admin' ? 'Switch to Student View' : 'Open Admin Demo')
+            ) : null,
+
+            // Toast Notification
+            toast ? h('div', { className: 'mx-page-margin mt-gutter-md px-gutter-md py-gutter-sm rounded-md bg-inverse text-on-inverse font-body text-body-sm flex items-center justify-between gap-gutter-sm' },
+              h('span', null, toast),
+              h('button', { type: 'button', onClick: () => setToast(''), className: 'font-label text-label-sm underline' }, 'Dismiss')
+            ) : null,
+
+            // Active View
+            h('main', { className: 'flex-1 px-page-margin py-gutter-lg pb-24 lg:pb-12 max-w-5xl w-full mx-auto flex flex-col gap-section' },
+
+              // HOME VIEW
+              tab === 'home' && h('div', { className: 'flex flex-col gap-section' },
+                h('section', { className: 'bg-inverse text-on-inverse rounded-lg p-gutter-lg flex flex-col gap-gutter-md shadow-sm' },
+                  h('div', { className: 'flex items-start justify-between gap-gutter-sm flex-wrap' },
+                    h('div', { className: 'flex flex-col gap-gutter-xs' },
+                      h('span', { className: 'font-label text-label-sm text-tertiary' }, 'Techno India University · Main Campus Canteen'),
+                      h('h1', { className: 'font-headline text-headline-lg text-on-inverse' }, 'Order Fresh, Skip the Break Rush')
+                    ),
+                    h('span', { className: 'px-3 py-1 rounded-full bg-secondary text-on-secondary font-label text-label-sm' }, 'Open Now')
+                  ),
+                  h('div', { className: 'grid grid-cols-1 md:grid-cols-3 gap-gutter-sm' },
+                    h('div', { className: 'bg-surface text-ink rounded-md p-gutter-md flex flex-col gap-gutter-xs' },
+                      h('span', { className: 'font-label text-label-sm text-ink-2' }, '1. What food is available?'),
+                      h('span', { className: 'font-headline text-headline-md text-primary tabular-nums' }, menu.filter((m) => m.available).length + ' Items Ready'),
+                      h('span', { className: 'font-body text-body-sm text-ink-2' }, 'Breakfast, Snacks, Meals & Drinks')
+                    ),
+                    h('div', { className: 'bg-surface text-ink rounded-md p-gutter-md flex flex-col gap-gutter-xs' },
+                      h('span', { className: 'font-label text-label-sm text-ink-2' }, '2. How much does it cost?'),
+                      h('span', { className: 'font-headline text-headline-md text-primary tabular-nums' }, '₹10–₹85'),
+                      h('span', { className: 'font-body text-body-sm text-ink-2' }, 'Transparent INR student pricing')
+                    ),
+                    h('div', { className: 'bg-surface text-ink rounded-md p-gutter-md flex flex-col gap-gutter-xs' },
+                      h('span', { className: 'font-label text-label-sm text-ink-2' }, '3. When can I collect?'),
+                      h('span', { className: 'font-headline text-headline-md text-primary tabular-nums' }, reservedSlot ? reservedSlot.time : '1:00–1:15 PM'),
+                      h('span', { className: 'font-body text-body-sm text-ink-2 tabular-nums' }, '~' + estWaitMins + ' min est. wait')
+                    )
+                  ),
+                  h('div', { className: 'flex flex-wrap gap-gutter-sm' },
+                    h('button', { type: 'button', onClick: () => setTab('menu'), className: 'px-5 py-2.5 rounded-full bg-secondary text-on-secondary font-label text-label-md inline-flex items-center gap-gutter-xs hover:opacity-90' },
+                      h(Icon, { name: 'utensils', className: 'w-4 h-4' }), 'Browse Menu'
+                    ),
+                    h('button', { type: 'button', onClick: () => setTab('slots'), className: 'px-5 py-2.5 rounded-full bg-surface text-ink font-label text-label-md inline-flex items-center gap-gutter-xs hover:bg-surface-2' },
+                      h(Icon, { name: 'clock', className: 'w-4 h-4' }), 'Pick Break Slot'
+                    ),
+                    h('button', { type: 'button', onClick: () => setTab('bill'), className: 'px-5 py-2.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md inline-flex items-center gap-gutter-xs' },
+                      h(Icon, { name: 'receipt', className: 'w-4 h-4' }), 'View Bill (₹' + grandTotal + ')'
+                    )
+                  )
+                ),
+
+                h('section', { className: 'flex flex-col gap-gutter-md' },
+                  h('div', { className: 'flex items-center justify-between' },
+                    h('h2', { className: 'font-headline text-headline-md text-ink' }, 'Best-Selling Student Picks'),
+                    h('button', { type: 'button', onClick: () => setTab('menu'), className: 'font-label text-label-md text-primary hover:underline' }, 'See Full Menu')
+                  ),
+                  h('div', { className: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md' },
+                    menu.filter((m) => m.bestSeller).map((item) =>
+                      h('article', { key: item.id, className: 'bg-surface border border-line rounded-lg overflow-hidden flex flex-col justify-between' },
+                        h('div', null,
+                          h('div', { className: 'relative h-32 bg-surface-2' },
+                            h('img', { src: item.img, alt: item.name, className: 'w-full h-full object-cover' }),
+                            h('span', { className: 'absolute top-2 left-2 px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm' }, 'Best Seller')
+                          ),
+                          h('div', { className: 'p-gutter-md flex items-center justify-between gap-gutter-sm' },
+                            h('span', { className: 'font-title text-title-md text-ink' }, item.name),
+                            h('span', { className: 'font-title text-title-md text-primary tabular-nums' }, '₹' + item.price)
+                          )
+                        ),
+                        h('div', { className: 'px-gutter-md pb-gutter-md' },
+                          h('button', {
+                            type: 'button',
+                            disabled: !item.available,
+                            onClick: () => { updateCart(item.id, 1); showToast('Added ' + item.name + ' to cart'); },
+                            className: 'w-full py-2 rounded-full font-label text-label-sm ' + (item.available ? 'bg-primary text-on-primary hover:opacity-90' : 'bg-surface-2 text-ink-2 cursor-not-allowed')
+                          }, item.available ? 'Add to Cart' : 'Unavailable')
+                        )
+                      )
+                    )
+                  )
+                )
+              ),
+
+              // MENU VIEW
+              tab === 'menu' && h('div', { className: 'flex flex-col gap-gutter-lg' },
+                h('div', { className: 'flex flex-col md:flex-row md:items-center justify-between gap-gutter-md' },
+                  h('div', { className: 'relative flex-1 max-w-md' },
+                    h('input', {
+                      type: 'search',
+                      value: searchQuery,
+                      onChange: (e) => setSearchQuery(e.target.value),
+                      placeholder: 'Search poha, samosa, burger, coffee...',
+                      className: 'w-full pl-4 pr-4 py-2.5 rounded-md bg-surface border border-line font-body text-body-md text-ink focus:border-primary focus:ring-primary'
+                    })
+                  ),
+                  h('span', { className: 'inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-tertiary text-on-tertiary font-label text-label-sm tabular-nums self-start' },
+                    h(Icon, { name: 'clock', className: 'w-4 h-4' }),
+                    'Est. Wait: ~' + estWaitMins + ' mins'
+                  )
+                ),
+
+                // Category, Budget & Veg/Non-Veg Filters
+                h('div', { className: 'flex flex-col gap-gutter-sm' },
+                  h('div', { className: 'flex items-center gap-gutter-xs overflow-x-auto pb-1' },
+                    ['All', 'Breakfast', 'Snacks', 'Fast Food', 'Meals', 'Beverages'].map((cat) =>
+                      h('button', {
+                        key: cat,
+                        type: 'button',
+                        onClick: () => setCatFilter(cat),
+                        className: 'px-4 py-1.5 rounded-full font-label text-label-md shrink-0 ' +
+                          (catFilter === cat ? 'bg-primary text-on-primary' : 'bg-surface-2 text-ink border border-line')
+                      }, cat)
+                    )
+                  ),
+                  h('div', { className: 'flex flex-wrap items-center gap-gutter-xs' },
+                    [{ k: 'all', l: 'All ₹' }, { k: '30', l: 'Under ₹30' }, { k: '50', l: 'Under ₹50' }].map((b) =>
+                      h('button', {
+                        key: b.k,
+                        type: 'button',
+                        onClick: () => setBudgetFilter(b.k),
+                        className: 'px-3 py-1 rounded-full font-label text-label-sm ' +
+                          (budgetFilter === b.k ? 'bg-primary-soft text-on-primary-soft border border-primary' : 'bg-surface-2 text-ink border border-line')
+                      }, b.l)
+                    ),
+                    [{ k: 'all', l: 'All Diet' }, { k: 'veg', l: 'Veg' }, { k: 'non-veg', l: 'Non-Veg' }].map((d) =>
+                      h('button', {
+                        key: d.k,
+                        type: 'button',
+                        onClick: () => setDietFilter(d.k),
+                        className: 'px-3 py-1 rounded-full font-label text-label-sm ' +
+                          (dietFilter === d.k ? 'bg-primary-soft text-on-primary-soft border border-primary' : 'bg-surface-2 text-ink border border-line')
+                      }, d.l)
+                    )
+                  )
+                ),
+
+                // Food Grid
+                h('div', { className: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md' },
+                  filteredMenu.map((item) => {
+                    const qty = cart[item.id] || 0;
+                    return h('article', { key: item.id, className: 'bg-surface border border-line rounded-lg overflow-hidden flex flex-col justify-between' },
+                      h('div', null,
+                        h('div', { className: 'relative h-36 bg-surface-2' },
+                          h('img', { src: item.img, alt: item.name, className: 'w-full h-full object-cover' }),
+                          h('span', {
+                            className: 'absolute top-2 left-2 px-2 py-0.5 rounded-full font-label text-label-sm ' +
+                              (item.available ? 'bg-success text-on-success' : 'bg-danger text-on-danger')
+                          }, item.available ? 'Available' : 'Out of Stock'),
+                          item.bestSeller ? h('span', { className: 'absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm' }, 'Best Seller') : null
+                        ),
+                        h('div', { className: 'p-gutter-md flex items-start justify-between gap-gutter-sm' },
+                          h('div', null,
+                            h('h3', { className: 'font-title text-title-md text-ink' }, item.name),
+                            h('span', { className: 'font-body text-body-sm text-ink-2' }, item.category + ' · ' + (item.diet === 'veg' ? 'Veg' : 'Non-Veg'))
+                          ),
+                          h('span', { className: 'font-title text-title-md text-primary tabular-nums' }, '₹' + item.price)
+                        )
+                      ),
+                      h('div', { className: 'p-gutter-md pt-0 flex items-center justify-between gap-gutter-sm' },
+                        qty > 0
+                          ? h('div', { className: 'w-full flex items-center justify-between bg-primary-soft border border-primary rounded-full px-3 py-1.5' },
+                              h('button', { type: 'button', onClick: () => updateCart(item.id, -1), className: 'w-7 h-7 rounded-full bg-surface text-ink font-label text-label-md flex items-center justify-center' }, '−'),
+                              h('span', { className: 'font-label text-label-md text-on-primary-soft tabular-nums' }, qty + ' in Cart'),
+                              h('button', { type: 'button', onClick: () => updateCart(item.id, 1), className: 'w-7 h-7 rounded-full bg-surface text-ink font-label text-label-md flex items-center justify-center' }, '+')
+                            )
+                          : h('button', {
+                              type: 'button',
+                              disabled: !item.available,
+                              onClick: () => updateCart(item.id, 1),
+                              className: 'w-full py-2 rounded-full font-label text-label-sm ' +
+                                (item.available ? 'bg-secondary text-on-secondary hover:opacity-90' : 'bg-surface-2 text-ink-2 cursor-not-allowed')
+                            }, item.available ? 'Add to Cart' : 'Unavailable')
+                      )
+                    );
+                  })
+                )
+              ),
+
+              // SLOTS VIEW
+              tab === 'slots' && h('div', { className: 'flex flex-col gap-gutter-lg max-w-2xl' },
+                h('section', { className: 'bg-inverse text-on-inverse rounded-lg p-gutter-lg flex flex-col gap-gutter-md' },
+                  h('div', { className: 'flex items-center justify-between gap-gutter-sm' },
+                    h('div', null,
+                      h('span', { className: 'font-label text-label-sm text-tertiary' }, 'Editable Sample Break Timings'),
+                      h('h2', { className: 'font-headline text-headline-md text-on-inverse' }, reservedSlot ? 'Reserved: ' + reservedSlot.time : 'No Slot Reserved Yet')
+                    ),
+                    reservedSlot ? h('button', { type: 'button', onClick: releaseSlot, className: 'px-3 py-1.5 rounded-full bg-surface text-ink font-label text-label-sm' }, 'Release Slot') : null
+                  ),
+                  slotNotice ? h('p', { className: 'font-body text-body-sm text-tertiary' }, slotNotice) : null
+                ),
+                h('div', { className: 'grid grid-cols-1 sm:grid-cols-2 gap-gutter-md' },
+                  slots.map((s) => {
+                    const left = s.max - s.booked;
+                    const isFull = left <= 0;
+                    const isAlmost = !isFull && left <= 3;
+                    const isMine = reservedSlotId === s.id;
+                    return h('button', {
+                      key: s.id,
+                      type: 'button',
+                      disabled: isFull,
+                      onClick: () => reserveSlot(s.id),
+                      className: 'text-left p-gutter-md rounded-lg border flex flex-col gap-gutter-sm ' +
+                        (isMine ? 'bg-primary-soft border-2 border-primary' : isFull ? 'bg-surface-2 border-line opacity-65 cursor-not-allowed' : 'bg-surface border-line hover:border-primary')
+                    },
+                      h('div', { className: 'flex items-center justify-between gap-gutter-sm' },
+                        h('span', { className: 'font-title text-title-md text-ink tabular-nums' }, s.time),
+                        h('span', {
+                          className: 'px-2.5 py-0.5 rounded-full font-label text-label-sm ' +
+                            (isFull ? 'bg-danger text-on-danger' : isAlmost ? 'bg-warning text-on-warning' : isMine ? 'bg-primary text-on-primary' : 'bg-primary-soft text-on-primary-soft')
+                        }, isMine ? 'Reserved' : isFull ? 'Full' : isAlmost ? 'Almost full' : 'Available')
+                      ),
+                      h('span', { className: 'font-body text-body-sm text-ink-2 tabular-nums' }, left + ' / ' + s.max + ' spots left')
+                    );
+                  })
+                )
+              ),
+
+              // QUEUE VIEW
+              tab === 'queue' && h('div', { className: 'flex flex-col gap-gutter-lg max-w-2xl' },
+                h('section', { className: 'bg-inverse text-on-inverse rounded-lg p-gutter-lg flex flex-col gap-gutter-md' },
+                  h('div', { className: 'flex items-center justify-between' },
+                    h('span', { className: 'font-label text-label-sm text-tertiary' }, 'Digital Pickup Token'),
+                    h('span', { className: 'px-3 py-1 rounded-full bg-secondary text-on-secondary font-label text-label-sm' }, myOrder ? myOrder.status : 'Ready')
+                  ),
+                  h('div', { className: 'grid grid-cols-3 gap-gutter-sm' },
+                    h('div', { className: 'bg-surface text-ink rounded-md p-gutter-md' },
+                      h('span', { className: 'block font-label text-label-sm text-ink-2' }, 'Token'),
+                      h('span', { className: 'font-headline text-headline-md text-primary tabular-nums' }, '#' + myToken)
+                    ),
+                    h('div', { className: 'bg-surface text-ink rounded-md p-gutter-md' },
+                      h('span', { className: 'block font-label text-label-sm text-ink-2' }, 'Queue Pos'),
+                      h('span', { className: 'font-headline text-headline-md text-primary tabular-nums' }, '#' + queuePosition)
+                    ),
+                    h('div', { className: 'bg-surface text-ink rounded-md p-gutter-md' },
+                      h('span', { className: 'block font-label text-label-sm text-ink-2' }, 'Est. Prep'),
+                      h('span', { className: 'font-headline text-headline-md text-ink tabular-nums' }, estWaitMins + ' mins')
+                    )
+                  )
+                ),
+                h('section', { className: 'flex flex-col gap-gutter-sm' },
+                  h('h2', { className: 'font-headline text-headline-md text-ink' }, 'Live Queue (' + orders.length + ')'),
+                  orders.map((o, idx) =>
+                    h('div', { key: o.id, className: 'bg-surface border border-line rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm' },
+                      h('div', null,
+                        h('span', { className: 'block font-title text-title-md text-ink tabular-nums' }, '#' + (idx + 1) + ' · Token #' + o.id + ' (' + o.student + ')'),
+                        h('span', { className: 'block font-body text-body-sm text-ink-2 tabular-nums' }, o.items + ' · ₹' + o.total + ' · ' + o.slot)
+                      ),
+                      h('span', { className: 'px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm shrink-0' }, o.status)
+                    )
+                  )
+                ),
+                h('section', { className: 'flex flex-col gap-gutter-sm' },
+                  h('h2', { className: 'font-headline text-headline-md text-ink' }, 'Order History'),
+                  history.map((his) =>
+                    h('div', { key: his.id, className: 'bg-surface border border-line rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm' },
+                      h('div', null,
+                        h('span', { className: 'block font-title text-title-md text-ink tabular-nums' }, '#' + his.id + ' · ' + his.date),
+                        h('span', { className: 'block font-body text-body-sm text-ink-2' }, his.items)
+                      ),
+                      h('span', { className: 'font-title text-title-md text-primary tabular-nums' }, '₹' + his.total)
+                    )
+                  )
+                )
+              ),
+
+              // BILL VIEW
+              tab === 'bill' && h('div', { className: 'flex flex-col gap-gutter-lg max-w-2xl' },
+                h('h2', { className: 'font-headline text-headline-md text-ink' }, 'Live Bill & Checkout'),
+                cartItems.length === 0
+                  ? h('div', { className: 'bg-surface border border-line rounded-lg p-gutter-lg flex flex-col items-start gap-gutter-sm' },
+                      h('p', { className: 'font-body text-body-md text-ink-2' }, 'Your tray is empty.'),
+                      h('button', { type: 'button', onClick: () => setTab('menu'), className: 'px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md' }, 'Browse Menu')
+                    )
+                  : h('div', { className: 'flex flex-col gap-gutter-md' },
+                      h('div', { className: 'bg-surface border border-line rounded-lg divide-y divide-line' },
+                        cartItems.map((item) =>
+                          h('div', { key: item.id, className: 'p-gutter-md flex items-center justify-between gap-gutter-sm' },
+                            h('div', null,
+                              h('span', { className: 'block font-title text-title-md text-ink' }, item.name),
+                              h('span', { className: 'block font-body text-body-sm text-ink-2 tabular-nums' }, '₹' + item.price + ' × ' + item.qty)
+                            ),
+                            h('div', { className: 'flex items-center gap-gutter-sm' },
+                              h('button', { type: 'button', onClick: () => updateCart(item.id, -1), className: 'w-7 h-7 rounded-full bg-surface-2 border border-line font-label' }, '−'),
+                              h('span', { className: 'font-label text-label-md tabular-nums min-w-[20px] text-center' }, item.qty),
+                              h('button', { type: 'button', onClick: () => updateCart(item.id, 1), className: 'w-7 h-7 rounded-full bg-surface-2 border border-line font-label' }, '+'),
+                              h('span', { className: 'font-title text-title-md text-primary tabular-nums min-w-[56px] text-right' }, '₹' + item.lineTotal),
+                              h('button', { type: 'button', onClick: () => updateCart(item.id, -item.qty), className: 'text-danger font-label text-label-sm ml-1' }, 'Remove')
+                            )
+                          )
+                        )
+                      ),
+                      h('div', { className: 'bg-surface border border-line rounded-lg p-gutter-lg flex flex-col gap-gutter-sm' },
+                        h('div', { className: 'flex justify-between font-body text-body-md text-ink-2 tabular-nums' },
+                          h('span', null, 'Subtotal'), h('span', null, '₹' + subtotal)
+                        ),
+                        h('div', { className: 'flex items-center justify-between font-body text-body-md text-ink-2 tabular-nums' },
+                          h('label', { className: 'flex items-center gap-gutter-sm cursor-pointer' },
+                            h('input', { type: 'checkbox', checked: taxEnabled, onChange: (e) => setTaxEnabled(e.target.checked), className: 'rounded border-line text-primary' }),
+                            h('span', null, 'Configured Campus Tax (5%)')
+                          ),
+                          h('span', null, '₹' + taxAmount)
+                        ),
+                        h('div', { className: 'border-t border-line pt-gutter-sm flex justify-between font-headline text-headline-md text-ink tabular-nums' },
+                          h('span', null, 'Grand Total'), h('span', { className: 'text-primary' }, '₹' + grandTotal)
+                        ),
+                        h('p', { className: 'font-body text-body-sm text-ink-2 bg-surface-2 p-gutter-sm rounded-md border border-line' },
+                          'Demo Notice: Submitting simulates order & token creation locally. No real payment or financial transaction occurs.'
+                        ),
+                        h('button', {
+                          type: 'button',
+                          onClick: placeDemoOrder,
+                          className: 'w-full py-3 rounded-full bg-secondary text-on-secondary font-label text-label-lg hover:opacity-90'
+                        }, 'Simulate Order Placement (Demo) · ₹' + grandTotal)
+                      )
+                    )
+              ),
+
+              // ADMIN VIEW
+              tab === 'admin' && (!adminAuthed
+                ? h('div', { className: 'max-w-md bg-surface border border-line rounded-lg p-gutter-lg flex flex-col gap-gutter-md' },
+                    h('h2', { className: 'font-headline text-headline-md text-ink' }, 'Canteen Operator Login (Demo Auth)'),
+                    h('p', { className: 'font-body text-body-sm text-ink-2' }, 'Enter Demo PIN 1234 or use Quick Tutor Login. In production, this connects to Supabase/Firebase Auth.'),
+                    h('input', {
+                      type: 'password',
+                      value: adminPin,
+                      onChange: (e) => { setAdminPin(e.target.value); setPinError(''); },
+                      placeholder: 'Enter Demo PIN (1234)',
+                      className: 'w-full rounded-md border border-line bg-surface px-3 py-2 font-body text-body-md'
+                    }),
+                    pinError ? h('span', { className: 'font-body text-body-sm text-danger' }, pinError) : null,
+                    h('div', { className: 'flex gap-gutter-sm' },
+                      h('button', {
+                        type: 'button',
+                        onClick: () => { if (adminPin === '1234') setAdminAuthed(true); else setPinError('Invalid PIN. Use 1234 for demo.'); },
+                        className: 'flex-1 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md'
+                      }, 'Sign In'),
+                      h('button', {
+                        type: 'button',
+                        onClick: () => setAdminAuthed(true),
+                        className: 'flex-1 py-2.5 rounded-full bg-secondary text-on-secondary font-label text-label-md'
+                      }, 'Tutor Demo Login')
+                    )
+                  )
+                : h('div', { className: 'flex flex-col gap-gutter-lg' },
+                    h('div', { className: 'grid grid-cols-2 lg:grid-cols-4 gap-gutter-md' },
+                      h('div', { className: 'bg-inverse text-on-inverse rounded-lg p-gutter-md' },
+                        h('span', { className: 'block font-label text-label-sm text-tertiary' }, 'Daily Sales'),
+                        h('span', { className: 'font-headline text-headline-md tabular-nums' }, '₹' + dailySales.toLocaleString('en-IN'))
+                      ),
+                      h('div', { className: 'bg-surface border border-line rounded-lg p-gutter-md' },
+                        h('span', { className: 'block font-label text-label-sm text-ink-2' }, 'Active Queue'),
+                        h('span', { className: 'font-headline text-headline-md text-secondary tabular-nums' }, orders.length + ' Live')
+                      ),
+                      h('div', { className: 'bg-surface border border-line rounded-lg p-gutter-md' },
+                        h('span', { className: 'block font-label text-label-sm text-ink-2' }, 'Orders Served'),
+                        h('span', { className: 'font-headline text-headline-md text-ink tabular-nums' }, ordersServed)
+                      ),
+                      h('div', { className: 'bg-surface border border-line rounded-lg p-gutter-md' },
+                        h('span', { className: 'block font-label text-label-sm text-ink-2' }, 'Low-Stock Alerts'),
+                        h('span', { className: 'font-headline text-headline-md text-danger tabular-nums' }, lowStockItems.length)
+                      )
+                    ),
+
+                    lowStockItems.length > 0 ? h('div', { className: 'p-gutter-md rounded-lg bg-tertiary border border-secondary text-on-tertiary flex items-center justify-between gap-gutter-sm' },
+                      h('span', { className: 'font-body text-body-sm' },
+                        'Low-Stock Alert: ' + lowStockItems.map((i) => i.name + ' (' + (i.available ? i.stock + ' left' : 'Out of Stock') + ')').join(' · ')
+                      ),
+                      h('button', {
+                        type: 'button',
+                        onClick: () => setMenu((prev) => prev.filter((m) => m.available)),
+                        className: 'px-3 py-1 rounded-full bg-surface text-danger border border-line font-label text-label-sm shrink-0'
+                      }, 'Remove Unavailable')
+                    ) : null,
+
+                    h('div', { className: 'grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg' },
+                      // Incoming Orders
+                      h('section', { className: 'flex flex-col gap-gutter-sm' },
+                        h('h3', { className: 'font-headline text-headline-md text-ink' }, 'Incoming Orders'),
+                        orders.map((o) =>
+                          h('div', { key: o.id, className: 'bg-surface border border-line rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm' },
+                            h('div', null,
+                              h('span', { className: 'block font-title text-title-md text-ink tabular-nums' }, '#' + o.id + ' · ₹' + o.total),
+                              h('span', { className: 'block font-body text-body-sm text-ink-2' }, o.items + ' · ' + o.status)
+                            ),
+                            h('button', {
+                              type: 'button',
+                              onClick: () => advanceOrderStatus(o.id),
+                              className: 'px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0'
+                            }, o.status === 'Placed' ? 'Start Preparing' : o.status === 'Preparing' ? 'Mark Ready' : 'Complete')
+                          )
+                        )
+                      ),
+
+                      // Slot Capacity Manager
+                      h('section', { className: 'flex flex-col gap-gutter-sm' },
+                        h('h3', { className: 'font-headline text-headline-md text-ink' }, 'Pickup Slot Limits'),
+                        slots.map((s) =>
+                          h('div', { key: s.id, className: 'bg-surface border border-line rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm' },
+                            h('div', null,
+                              h('span', { className: 'block font-title text-title-md text-ink tabular-nums' }, s.time),
+                              h('span', { className: 'block font-body text-body-sm text-ink-2 tabular-nums' }, s.booked + ' booked · ' + (s.max - s.booked) + ' left')
+                            ),
+                            h('div', { className: 'flex items-center gap-gutter-xs' },
+                              h('button', {
+                                type: 'button',
+                                onClick: () => setSlots((prev) => prev.map((x) => (x.id === s.id ? { ...x, max: Math.max(x.booked, Math.max(5, x.max - 5)) } : x))),
+                                className: 'w-7 h-7 rounded-full bg-surface-2 border border-line font-label'
+                              }, '−'),
+                              h('span', { className: 'font-title text-title-md tabular-nums min-w-[28px] text-center' }, s.max),
+                              h('button', {
+                                type: 'button',
+                                onClick: () => setSlots((prev) => prev.map((x) => (x.id === s.id ? { ...x, max: x.max + 5 } : x))),
+                                className: 'w-7 h-7 rounded-full bg-surface-2 border border-line font-label'
+                              }, '+')
+                            )
+                          )
+                        )
+                      )
+                    ),
+
+                    // Add Item + Menu Price/Stock Manager
+                    h('section', { className: 'flex flex-col gap-gutter-md' },
+                      h('h3', { className: 'font-headline text-headline-md text-ink' }, 'Menu & Price Manager'),
+                      h('form', { onSubmit: handleAddMenuItem, className: 'bg-surface-2 border border-line rounded-lg p-gutter-md grid grid-cols-1 sm:grid-cols-4 gap-gutter-sm' },
+                        h('input', { type: 'text', value: newName, onChange: (e) => setNewName(e.target.value), placeholder: 'New food item', required: true, className: 'rounded-md border border-line bg-surface px-3 py-2 font-body text-body-md' }),
+                        h('input', { type: 'number', min: 5, step: 5, value: newPrice, onChange: (e) => setNewPrice(e.target.value), placeholder: '₹ Price', required: true, className: 'rounded-md border border-line bg-surface px-3 py-2 font-body text-body-md tabular-nums' }),
+                        h('select', { value: newCat, onChange: (e) => setNewCat(e.target.value), className: 'rounded-md border border-line bg-surface px-3 py-2 font-body text-body-md' },
+                          ['Breakfast', 'Snacks', 'Fast Food', 'Meals', 'Beverages'].map((c) => h('option', { key: c, value: c }, c))
+                        ),
+                        h('button', { type: 'submit', className: 'py-2 px-4 rounded-full bg-primary text-on-primary font-label text-label-md' }, 'Add Item')
+                      ),
+                      h('div', { className: 'grid grid-cols-1 md:grid-cols-2 gap-gutter-sm' },
+                        menu.map((item) =>
+                          h('div', { key: item.id, className: 'bg-surface border border-line rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm' },
+                            h('div', null,
+                              h('span', { className: 'block font-title text-title-md text-ink' }, item.name),
+                              h('span', { className: 'block font-body text-body-sm text-ink-2' }, item.category)
+                            ),
+                            h('div', { className: 'flex items-center gap-gutter-xs' },
+                              h('button', { type: 'button', onClick: () => setMenu((prev) => prev.map((m) => (m.id === item.id ? { ...m, price: Math.max(5, m.price - 5) } : m))), className: 'w-7 h-7 rounded-full bg-surface-2 border border-line' }, '−'),
+                              h('span', { className: 'font-title text-title-md text-primary tabular-nums min-w-[44px] text-center' }, '₹' + item.price),
+                              h('button', { type: 'button', onClick: () => setMenu((prev) => prev.map((m) => (m.id === item.id ? { ...m, price: m.price + 5 } : m))), className: 'w-7 h-7 rounded-full bg-surface-2 border border-line' }, '+'),
+                              h('button', {
+                                type: 'button',
+                                onClick: () => setMenu((prev) => prev.map((m) => (m.id === item.id ? { ...m, available: !m.available } : m))),
+                                className: 'px-2.5 py-1 rounded-full font-label text-label-sm ' + (item.available ? 'bg-primary-soft text-on-primary-soft' : 'bg-danger text-on-danger')
+                              }, item.available ? 'Available' : 'Out')
+                            )
+                          )
+                        )
+                      )
+                    )
+                  )
+              )
+            )
+          ),
+
+          // Mobile Bottom Navigation
+          h('nav', { className: 'lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-line px-1 py-2' },
+            h('div', { className: 'grid grid-cols-6 items-center' },
+              navItems.map((n) =>
+                h('button', {
+                  key: n.id,
+                  type: 'button',
+                  onClick: () => setTab(n.id),
+                  className: 'flex flex-col items-center justify-center gap-0.5 ' + (tab === n.id ? 'text-primary font-semibold' : 'text-ink-2')
+                },
+                  h(Icon, { name: n.icon, className: 'w-5 h-5' }),
+                  h('span', { className: 'font-label text-label-sm' }, n.label)
+                )
+              )
+            )
+          )
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+    })();
+  </script>
+
+
+</body></html>

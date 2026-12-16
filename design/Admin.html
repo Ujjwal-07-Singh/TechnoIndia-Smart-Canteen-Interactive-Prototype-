@@ -1,0 +1,575 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIU Smart Canteen — Operator Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4668a6a3779008f6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#102A43',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#E6EEF8',
+        'on-primary-soft': '#102A43',
+        'secondary': '#D9480F',
+        'on-secondary': '#0D0D0D',
+        'tertiary': '#FFF0E6',
+        'on-tertiary': '#9C2B00',
+        'background': '#FFFFFF',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-2': '#F4F6F9',
+        'on-surface-2': '#0F172A',
+        'ink': '#0F172A',
+        'ink-2': '#475569',
+        'line': '#E2E8F0',
+        'inverse': '#0F2147',
+        'on-inverse': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-background flex flex-col">
+
+    <!-- Operator Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-line px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col min-w-0">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">TIU Admin</span>
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm" data-design-text-token="label-sm">Operator</span>
+        </div>
+        <span class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Techno India University · Canteen Control</span>
+      </div>
+
+      <a href="../home/Home.html" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-surface-2 text-ink border border-line font-label text-label-md shrink-0 hover:bg-line transition-colors duration-state-change" data-design-text-token="label-md">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">storefront</span>
+        Student App
+      </a>
+    </header>
+
+    <!-- Main Operator Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-12 flex flex-col gap-gutter-xl">
+
+      <!-- Section 1: Daily Sales & Active Queue Overview -->
+      <section aria-labelledby="admin-overview-heading" data-component-id="card-status" data-component-type="card" data-component-variant="filled" class="bg-inverse text-on-inverse rounded-lg p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-tertiary" data-design-text-token="label-sm">Daily Sales &amp; Live Operations</span>
+            <h1 id="admin-overview-heading" class="font-headline text-headline-md text-on-inverse" data-design-text-token="headline-md">Operator Dashboard</h1>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-success text-on-success font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+            Kitchen Open
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="bg-surface text-ink rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">Daily Sales</span>
+            <span id="admin-daily-sales" class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">₹12,480</span>
+          </div>
+          <div class="bg-surface text-ink rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">Active Queue</span>
+            <span id="admin-active-queue" class="font-headline text-headline-md text-secondary tabular-nums" data-design-text-token="headline-md">3 Orders</span>
+          </div>
+          <div class="bg-surface text-ink rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">Orders Served</span>
+            <span id="admin-orders-served" class="font-headline text-headline-md text-ink tabular-nums" data-design-text-token="headline-md">142</span>
+          </div>
+          <div class="bg-surface text-ink rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">Menu Items</span>
+            <span id="admin-menu-count" class="font-headline text-headline-md text-ink tabular-nums" data-design-text-token="headline-md">4 Active</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Incoming Orders & Order Status -->
+      <section aria-labelledby="orders-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 id="orders-heading" class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Incoming Orders</h2>
+            <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Tap status to advance kitchen progress</p>
+          </div>
+          <span id="incoming-count-badge" class="px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3 Live</span>
+        </div>
+
+        <ul id="admin-orders-list" class="flex flex-col gap-gutter-sm">
+          <li data-order-id="TIU-104" data-amount="140" data-status="Preparing" class="order-card bg-surface border border-line rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">#TIU-104 · Sourav M.</span>
+                <span class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">Veg Burger ×2, Cold Coffee ×1 · Slot 1:00–1:15 PM</span>
+              </div>
+              <span class="font-title text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">₹140</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-1 border-t border-line">
+              <span class="order-status-pill px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm" data-design-text-token="label-sm">Preparing</span>
+              <button type="button" class="advance-order-btn inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">
+                Mark Ready
+              </button>
+            </div>
+          </li>
+
+          <li data-order-id="TIU-105" data-amount="75" data-status="Placed" class="order-card bg-surface border border-line rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">#TIU-105 · Ananya R.</span>
+                <span class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">Veg Noodles ×1, Cold Drink ×1 · Slot 1:00–1:15 PM</span>
+              </div>
+              <span class="font-title text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">₹75</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-1 border-t border-line">
+              <span class="order-status-pill px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm" data-design-text-token="label-sm">Placed</span>
+              <button type="button" class="advance-order-btn inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">
+                Start Preparing
+              </button>
+            </div>
+          </li>
+
+          <li data-order-id="TIU-106" data-amount="65" data-status="Ready" class="order-card bg-surface border border-line rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">#TIU-106 · Debjit G.</span>
+                <span class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">Masala Dosa ×1, Masala Tea ×1 · Slot 10:45–11:00 AM</span>
+              </div>
+              <span class="font-title text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">₹65</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-1 border-t border-line">
+              <span class="order-status-pill px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Ready</span>
+              <button type="button" class="advance-order-btn inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-surface-2 text-ink border border-line font-label text-label-sm hover:bg-line" data-design-text-token="label-sm">
+                Complete Pickup
+              </button>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Section 3: Menu Management (Add, Edit Price, Availability, Remove Unavailable) -->
+      <section aria-labelledby="menu-mgmt-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 id="menu-mgmt-heading" class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Menu Manager</h2>
+            <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Add items, edit prices, or toggle stock</p>
+          </div>
+          <button id="remove-unavailable-btn" type="button" class="px-3 py-1.5 rounded-full bg-surface text-danger border border-line font-label text-label-sm hover:bg-surface-2 shrink-0" data-design-text-token="label-sm">
+            Clear Unavailable
+          </button>
+        </div>
+
+        <!-- Low-Stock Alert Banner -->
+        <div id="low-stock-alert" class="flex items-start gap-gutter-sm p-gutter-md rounded-lg bg-tertiary border border-secondary text-on-tertiary">
+          <span class="material-symbols-outlined text-[20px] text-secondary shrink-0" aria-hidden="true">warning</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-tertiary" data-design-text-token="label-md">Low-Stock Alert</span>
+            <span id="low-stock-text" class="font-body text-body-sm text-on-tertiary tabular-nums" data-design-text-token="body-sm">Kachori is Out of Stock · Samosa has 4 portions left</span>
+          </div>
+        </div>
+
+        <!-- Add New Food Item Form -->
+        <form id="add-item-form" class="bg-surface-2 border border-line rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Add New Food Item</span>
+          <div class="grid grid-cols-[1fr_92px] gap-gutter-sm">
+            <input id="new-item-name" type="text" placeholder="Item name (e.g. Paneer Roll)" class="w-full rounded-md border border-line bg-surface px-3 py-2 font-body text-body-md text-ink focus:border-primary focus:ring-primary" required>
+            <input id="new-item-price" type="number" min="5" step="5" placeholder="₹ Price" class="w-full rounded-md border border-line bg-surface px-3 py-2 font-body text-body-md text-ink tabular-nums focus:border-primary focus:ring-primary" required>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <select id="new-item-category" aria-label="Category" class="flex-1 rounded-md border border-line bg-surface px-3 py-2 font-body text-body-md text-ink focus:border-primary focus:ring-primary">
+              <option value="Breakfast">Breakfast</option>
+              <option value="Snacks">Snacks</option>
+              <option value="Fast Food" selected>Fast Food</option>
+              <option value="Meals">Meals</option>
+              <option value="Beverages">Beverages</option>
+            </select>
+            <button type="submit" class="px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:opacity-90 shrink-0" data-design-text-token="label-md">
+              Add Item
+            </button>
+          </div>
+        </form>
+
+        <!-- Editable Menu Item List -->
+        <ul id="admin-menu-list" class="flex flex-col gap-gutter-sm">
+          <li data-available="true" data-price="50" class="menu-admin-row bg-surface border border-line rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-ink" data-design-text-token="title-md">Veg Burger</span>
+              <span class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Fast Food</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" aria-label="Decrease price" class="price-dec-btn w-7 h-7 rounded-full bg-surface-2 border border-line text-ink font-label text-label-sm flex items-center justify-center">−</button>
+              <span class="item-price-label font-title text-title-md text-primary tabular-nums min-w-[44px] text-center" data-design-text-token="title-md">₹50</span>
+              <button type="button" aria-label="Increase price" class="price-inc-btn w-7 h-7 rounded-full bg-surface-2 border border-line text-ink font-label text-label-sm flex items-center justify-center">+</button>
+            </div>
+            <button type="button" class="toggle-avail-btn px-2.5 py-1 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+              Available
+            </button>
+          </li>
+
+          <li data-available="true" data-price="40" class="menu-admin-row bg-surface border border-line rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-ink" data-design-text-token="title-md">Cold Coffee</span>
+              <span class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Beverages</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" aria-label="Decrease price" class="price-dec-btn w-7 h-7 rounded-full bg-surface-2 border border-line text-ink font-label text-label-sm flex items-center justify-center">−</button>
+              <span class="item-price-label font-title text-title-md text-primary tabular-nums min-w-[44px] text-center" data-design-text-token="title-md">₹40</span>
+              <button type="button" aria-label="Increase price" class="price-inc-btn w-7 h-7 rounded-full bg-surface-2 border border-line text-ink font-label text-label-sm flex items-center justify-center">+</button>
+            </div>
+            <button type="button" class="toggle-avail-btn px-2.5 py-1 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+              Available
+            </button>
+          </li>
+
+          <li data-available="false" data-price="20" class="menu-admin-row bg-surface-2 border border-line rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-ink-2" data-design-text-token="title-md">Kachori</span>
+              <span class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Snacks</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" aria-label="Decrease price" class="price-dec-btn w-7 h-7 rounded-full bg-surface border border-line text-ink font-label text-label-sm flex items-center justify-center">−</button>
+              <span class="item-price-label font-title text-title-md text-ink-2 tabular-nums min-w-[44px] text-center" data-design-text-token="title-md">₹20</span>
+              <button type="button" aria-label="Increase price" class="price-inc-btn w-7 h-7 rounded-full bg-surface border border-line text-ink font-label text-label-sm flex items-center justify-center">+</button>
+            </div>
+            <button type="button" class="toggle-avail-btn px-2.5 py-1 rounded-full bg-danger text-on-danger font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+              Out of Stock
+            </button>
+          </li>
+
+          <li data-available="true" data-price="75" class="menu-admin-row bg-surface border border-line rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-ink" data-design-text-token="title-md">Veg Thali</span>
+              <span class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Meals</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" aria-label="Decrease price" class="price-dec-btn w-7 h-7 rounded-full bg-surface-2 border border-line text-ink font-label text-label-sm flex items-center justify-center">−</button>
+              <span class="item-price-label font-title text-title-md text-primary tabular-nums min-w-[44px] text-center" data-design-text-token="title-md">₹75</span>
+              <button type="button" aria-label="Increase price" class="price-inc-btn w-7 h-7 rounded-full bg-surface-2 border border-line text-ink font-label text-label-sm flex items-center justify-center">+</button>
+            </div>
+            <button type="button" class="toggle-avail-btn px-2.5 py-1 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+              Available
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Section 4: Pickup Slot & Capacity Management -->
+      <section aria-labelledby="slot-mgmt-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 id="slot-mgmt-heading" class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Pickup Slot Limits</h2>
+            <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Set maximum orders per break slot</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-surface-2 text-ink-2 border border-line font-label text-label-sm shrink-0" data-design-text-token="label-sm">Editable</span>
+        </div>
+
+        <ul id="admin-slots-list" class="flex flex-col gap-gutter-sm">
+          <li data-max="15" data-booked="7" class="slot-admin-row bg-surface border border-line rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">10:30–10:45 AM</span>
+              <span class="slot-booked-label font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">7 booked · 8 left</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">Max:</span>
+              <button type="button" aria-label="Decrease max orders" class="slot-max-dec w-7 h-7 rounded-full bg-surface-2 border border-line text-ink font-label text-label-sm flex items-center justify-center">−</button>
+              <span class="slot-max-val font-title text-title-md text-primary tabular-nums min-w-[28px] text-center" data-design-text-token="title-md">15</span>
+              <button type="button" aria-label="Increase max orders" class="slot-max-inc w-7 h-7 rounded-full bg-surface-2 border border-line text-ink font-label text-label-sm flex items-center justify-center">+</button>
+            </div>
+          </li>
+
+          <li data-max="15" data-booked="15" class="slot-admin-row bg-surface border border-line rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">11:15–11:30 AM</span>
+              <span class="slot-booked-label font-body text-body-sm text-danger tabular-nums" data-design-text-token="body-sm">15 booked · Full</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">Max:</span>
+              <button type="button" aria-label="Decrease max orders" class="slot-max-dec w-7 h-7 rounded-full bg-surface-2 border border-line text-ink font-label text-label-sm flex items-center justify-center">−</button>
+              <span class="slot-max-val font-title text-title-md text-primary tabular-nums min-w-[28px] text-center" data-design-text-token="title-md">15</span>
+              <button type="button" aria-label="Increase max orders" class="slot-max-inc w-7 h-7 rounded-full bg-surface-2 border border-line text-ink font-label text-label-sm flex items-center justify-center">+</button>
+            </div>
+          </li>
+
+          <li data-max="15" data-booked="3" class="slot-admin-row bg-surface border border-line rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">1:00–1:15 PM</span>
+              <span class="slot-booked-label font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">3 booked · 12 left</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">Max:</span>
+              <button type="button" aria-label="Decrease max orders" class="slot-max-dec w-7 h-7 rounded-full bg-surface-2 border border-line text-ink font-label text-label-sm flex items-center justify-center">−</button>
+              <span class="slot-max-val font-title text-title-md text-primary tabular-nums min-w-[28px] text-center" data-design-text-token="title-md">15</span>
+              <button type="button" aria-label="Increase max orders" class="slot-max-inc w-7 h-7 rounded-full bg-surface-2 border border-line text-ink font-label text-label-sm flex items-center justify-center">+</button>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Section 5: Active Queue Monitor -->
+      <section aria-labelledby="queue-monitor-heading" class="bg-surface border border-line rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="queue-monitor-heading" class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Active Queue Monitor</h2>
+          <a href="../queue/Queue.html" class="font-label text-label-md text-primary hover:underline" data-design-text-token="label-md">Student View</a>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="p-gutter-md rounded-md bg-surface-2 border border-line flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">Counter 1 · Beverages</span>
+            <span class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">2 Waiting</span>
+            <span class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">Now Serving #TIU-103</span>
+          </div>
+          <div class="p-gutter-md rounded-md bg-surface-2 border border-line flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">Counter 2 · Hot Food</span>
+            <span class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">4 Waiting</span>
+            <span class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">Now Serving #TIU-104</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      let dailySales = 12480;
+      let ordersServed = 142;
+
+      const salesEl = document.getElementById('admin-daily-sales');
+      const queueEl = document.getElementById('admin-active-queue');
+      const servedEl = document.getElementById('admin-orders-served');
+      const menuCountEl = document.getElementById('admin-menu-count');
+      const incomingBadge = document.getElementById('incoming-count-badge');
+
+      const ordersList = document.getElementById('admin-orders-list');
+      const menuList = document.getElementById('admin-menu-list');
+      const addForm = document.getElementById('add-item-form');
+      const clearUnavailableBtn = document.getElementById('remove-unavailable-btn');
+      const slotsList = document.getElementById('admin-slots-list');
+
+      function refreshKPIs() {
+        const activeOrders = ordersList ? ordersList.querySelectorAll('.order-card').length : 0;
+        const activeItems = menuList ? menuList.querySelectorAll('.menu-admin-row[data-available="true"]').length : 0;
+        if (salesEl) salesEl.textContent = '₹' + dailySales.toLocaleString('en-IN');
+        if (servedEl) servedEl.textContent = String(ordersServed);
+        if (queueEl) queueEl.textContent = activeOrders + (activeOrders === 1 ? ' Order' : ' Orders');
+        if (incomingBadge) incomingBadge.textContent = activeOrders + ' Live';
+        if (menuCountEl) menuCountEl.textContent = activeItems + ' Active';
+      }
+
+      // Order status progression
+      if (ordersList) {
+        ordersList.addEventListener('click', function (e) {
+          const btn = e.target.closest('.advance-order-btn');
+          if (!btn) return;
+          const card = btn.closest('.order-card');
+          if (!card) return;
+          const pill = card.querySelector('.order-status-pill');
+          const status = card.dataset.status;
+
+          if (status === 'Placed') {
+            card.dataset.status = 'Preparing';
+            if (pill) {
+              pill.textContent = 'Preparing';
+              pill.className = 'order-status-pill px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm';
+            }
+            btn.textContent = 'Mark Ready';
+          } else if (status === 'Preparing') {
+            card.dataset.status = 'Ready';
+            if (pill) {
+              pill.textContent = 'Ready';
+              pill.className = 'order-status-pill px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm';
+            }
+            btn.textContent = 'Complete Pickup';
+            btn.className = 'advance-order-btn inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-surface-2 text-ink border border-line font-label text-label-sm hover:bg-line';
+          } else if (status === 'Ready') {
+            const amt = parseInt(card.dataset.amount || '0', 10);
+            dailySales += amt;
+            ordersServed += 1;
+            card.remove();
+            refreshKPIs();
+          }
+        });
+      }
+
+      // Menu item controls (edit price & toggle availability)
+      if (menuList) {
+        menuList.addEventListener('click', function (e) {
+          const row = e.target.closest('.menu-admin-row');
+          if (!row) return;
+
+          if (e.target.closest('.price-inc-btn') || e.target.closest('.price-dec-btn')) {
+            const delta = e.target.closest('.price-inc-btn') ? 5 : -5;
+            const current = parseInt(row.dataset.price || '0', 10);
+            const next = Math.max(5, current + delta);
+            row.dataset.price = String(next);
+            const priceLabel = row.querySelector('.item-price-label');
+            if (priceLabel) priceLabel.textContent = '₹' + next;
+          }
+
+          const availBtn = e.target.closest('.toggle-avail-btn');
+          if (availBtn) {
+            const isAvail = row.dataset.available === 'true';
+            const nextAvail = !isAvail;
+            row.dataset.available = String(nextAvail);
+            if (nextAvail) {
+              row.className = 'menu-admin-row bg-surface border border-line rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm';
+              availBtn.textContent = 'Available';
+              availBtn.className = 'toggle-avail-btn px-2.5 py-1 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm shrink-0';
+            } else {
+              row.className = 'menu-admin-row bg-surface-2 border border-line rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm';
+              availBtn.textContent = 'Out of Stock';
+              availBtn.className = 'toggle-avail-btn px-2.5 py-1 rounded-full bg-danger text-on-danger font-label text-label-sm shrink-0';
+            }
+            refreshKPIs();
+          }
+        });
+      }
+
+      // Add new food item
+      if (addForm && menuList) {
+        addForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const nameInput = document.getElementById('new-item-name');
+          const priceInput = document.getElementById('new-item-price');
+          const catSelect = document.getElementById('new-item-category');
+          const name = (nameInput && nameInput.value || '').trim();
+          const price = parseInt(priceInput && priceInput.value || '0', 10);
+          const cat = catSelect ? catSelect.value : 'Fast Food';
+          if (!name || price <= 0) return;
+
+          const li = document.createElement('li');
+          li.dataset.available = 'true';
+          li.dataset.price = String(price);
+          li.className = 'menu-admin-row bg-surface border border-line rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm';
+          li.innerHTML =
+            '<div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">' +
+              '<span class="font-title text-title-md text-ink" data-design-text-token="title-md"></span>' +
+              '<span class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm"></span>' +
+            '</div>' +
+            '<div class="flex items-center gap-gutter-xs shrink-0">' +
+              '<button type="button" aria-label="Decrease price" class="price-dec-btn w-7 h-7 rounded-full bg-surface-2 border border-line text-ink font-label text-label-sm flex items-center justify-center">−</button>' +
+              '<span class="item-price-label font-title text-title-md text-primary tabular-nums min-w-[44px] text-center" data-design-text-token="title-md">₹' + price + '</span>' +
+              '<button type="button" aria-label="Increase price" class="price-inc-btn w-7 h-7 rounded-full bg-surface-2 border border-line text-ink font-label text-label-sm flex items-center justify-center">+</button>' +
+            '</div>' +
+            '<button type="button" class="toggle-avail-btn px-2.5 py-1 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm shrink-0" data-design-text-token="label-sm">Available</button>';
+
+          li.querySelector('[data-design-text-token="title-md"]').textContent = name;
+          li.querySelector('[data-design-text-token="body-sm"]').textContent = cat;
+          menuList.prepend(li);
+          if (nameInput) nameInput.value = '';
+          if (priceInput) priceInput.value = '';
+          refreshKPIs();
+        });
+      }
+
+      // Remove unavailable items
+      if (clearUnavailableBtn && menuList) {
+        clearUnavailableBtn.addEventListener('click', function () {
+          menuList.querySelectorAll('.menu-admin-row[data-available="false"]').forEach(function (row) {
+            row.remove();
+          });
+          refreshKPIs();
+        });
+      }
+
+      // Manage pickup slots max capacity
+      if (slotsList) {
+        slotsList.addEventListener('click', function (e) {
+          const row = e.target.closest('.slot-admin-row');
+          if (!row) return;
+          if (!e.target.closest('.slot-max-inc') && !e.target.closest('.slot-max-dec')) return;
+
+          const delta = e.target.closest('.slot-max-inc') ? 5 : -5;
+          const booked = parseInt(row.dataset.booked || '0', 10);
+          const currentMax = parseInt(row.dataset.max || '15', 10);
+          const nextMax = Math.max(booked, Math.max(5, currentMax + delta));
+          row.dataset.max = String(nextMax);
+
+          const maxVal = row.querySelector('.slot-max-val');
+          const bookedLabel = row.querySelector('.slot-booked-label');
+          const left = nextMax - booked;
+
+          if (maxVal) maxVal.textContent = String(nextMax);
+          if (bookedLabel) {
+            bookedLabel.textContent = left === 0 ? booked + ' booked · Full' : booked + ' booked · ' + left + ' left';
+            bookedLabel.className = left === 0
+              ? 'slot-booked-label font-body text-body-sm text-danger tabular-nums'
+              : 'slot-booked-label font-body text-body-sm text-ink-2 tabular-nums';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIU Smart Canteen — Bill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4668a6a3779008f6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#102A43',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#E6EEF8',
+        'on-primary-soft': '#102A43',
+        'secondary': '#D9480F',
+        'on-secondary': '#0D0D0D',
+        'tertiary': '#FFF0E6',
+        'on-tertiary': '#9C2B00',
+        'background': '#FFFFFF',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-2': '#F4F6F9',
+        'on-surface-2': '#0F172A',
+        'ink': '#0F172A',
+        'ink-2': '#475569',
+        'line': '#E2E8F0',
+        'inverse': '#0F2147',
+        'on-inverse': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-background flex flex-col">
+
+    <!-- Header: Modal Flow App Bar with Close Cross -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-line px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../home/Home.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Close Bill" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-2 text-ink border border-line transition-colors duration-state-change hover:bg-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </a>
+        <h1 class="font-headline text-headline-lg text-ink" data-design-text-token="headline-lg">Bill</h1>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-2 text-ink border border-line transition-colors duration-state-change hover:bg-line">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+        </button>
+        <a href="../queue/Queue.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Orders" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-2 text-ink border border-line transition-colors duration-state-change hover:bg-line">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-section">
+
+      <!-- Section 1: Step Indicator (Review -> Checkout) -->
+      <section aria-label="Checkout progress" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between font-label text-label-md">
+          <span class="text-on-primary-soft" data-design-text-token="label-md">1. Review</span>
+          <span class="text-ink-2" data-design-text-token="label-md">2. Checkout</span>
+        </div>
+        <div class="w-full h-2 bg-surface-2 rounded-full overflow-hidden">
+          <div class="h-full w-1/2 bg-primary rounded-full"></div>
+        </div>
+        <p class="font-body text-body-sm text-ink-2 flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+          <span class="material-symbols-outlined text-[16px] text-on-primary-soft" aria-hidden="true">schedule</span>
+          Pickup at Counter 2 during 1:15 PM - 1:35 PM Recess
+        </p>
+      </section>
+
+      <!-- Section 2: Items in Bill -->
+      <section aria-labelledby="bill-items-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 id="bill-items-heading" class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Items in Bill</h2>
+            <span id="bill-item-count-badge" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
+          </div>
+          <button id="clear-all-btn" type="button" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-danger hover:underline">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_sweep</span>
+            <span data-design-text-token="label-md">Clear All</span>
+          </button>
+        </div>
+
+        <ul id="bill-items-list" data-component-id="list-trailing-action" data-component-type="list" data-component-variant="with-trailing-action" class="divide-y divide-line bg-surface border border-line rounded-lg overflow-hidden">
+          <!-- Item 1: Veg Burger (2 x ₹50 = ₹100) -->
+          <li class="bill-row p-gutter-lg flex items-center gap-gutter-md" data-name="Veg Burger" data-price="50">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBO82XdMj01li0-DpYPccY7QPNXFx6Jgjxvo_857vJRVVp13jPaCtc3wwuPFdKmYtPkS8voR5DpC7eF1eDFG8huYZEliyViQvREvWnEioJQlU0DsKqnWflx5LqMaz9Bo5MQB4xp1o9FE8IlpIfU9xQqNEA7_lOtnonJbftj7BwXJ-SMuhw8bs9wZHRjoXGSBe4AgDVcokleyYe2TlJMM25sSTGKMQOuH_q_9hy4ztZugaUYPw" alt="Veg Burger" class="w-12 h-12 rounded-full object-cover border border-line shrink-0" data-stitch-original-src="673e7974bc0d6c21===../../images/veg_burger.jpg">
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-title text-title-md text-ink" data-design-text-token="title-md">Veg Burger</span>
+                <span class="row-total font-title text-title-md text-primary tabular-nums" data-design-text-token="title-md">₹100</span>
+              </div>
+              <p class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">Fast Food · ₹50 each</p>
+              <div class="flex items-center justify-between gap-gutter-sm mt-1">
+                <div class="inline-flex items-center gap-gutter-sm bg-surface-2 border border-line rounded-full px-2 py-0.5">
+                  <button type="button" class="qty-dec w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Decrease Veg Burger quantity">−</button>
+                  <span class="qty-val font-label text-label-md text-ink tabular-nums px-1" data-design-text-token="label-md">2</span>
+                  <button type="button" class="qty-inc w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Increase Veg Burger quantity">+</button>
+                </div>
+                <button type="button" class="remove-item-btn inline-flex items-center gap-gutter-xs text-ink-2 hover:text-danger font-label text-label-sm" aria-label="Remove Veg Burger">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                  <span data-design-text-token="label-sm">Remove</span>
+                </button>
+              </div>
+            </div>
+          </li>
+
+          <!-- Item 2: Cold Coffee (1 x ₹40 = ₹40) -->
+          <li class="bill-row p-gutter-lg flex items-center gap-gutter-md" data-name="Cold Coffee" data-price="40">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkfJEcrSI_RUQRgFxWwg2R64-E20Yfc_UcyqzGTSKTQhjdTZz-7kZUzI0k7m_D4rmUQLR7xJGwbjTTtPZKkpujDPgVDy_WZA9ahfxZPVmAM-NxWYdNGMSLN_bw944fLwtIg-wuSIQRHKyJuSJo_hKEhuxh6saE8dnQnFxUbMXFoeYuEDtgN92fg4vsqE98j1EIo_R2QUiPgYw3mXezaJEFU1n52yCjIwyPr9pc_vw2dIDOSbU" alt="Cold Coffee" class="w-12 h-12 rounded-full object-cover border border-line shrink-0" data-stitch-original-src="eb43924063d3247b===../../images/cold_coffee.jpg">
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-title text-title-md text-ink" data-design-text-token="title-md">Cold Coffee</span>
+                <span class="row-total font-title text-title-md text-primary tabular-nums" data-design-text-token="title-md">₹40</span>
+              </div>
+              <p class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">Beverages · ₹40 each</p>
+              <div class="flex items-center justify-between gap-gutter-sm mt-1">
+                <div class="inline-flex items-center gap-gutter-sm bg-surface-2 border border-line rounded-full px-2 py-0.5">
+                  <button type="button" class="qty-dec w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Decrease Cold Coffee quantity">−</button>
+                  <span class="qty-val font-label text-label-md text-ink tabular-nums px-1" data-design-text-token="label-md">1</span>
+                  <button type="button" class="qty-inc w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Increase Cold Coffee quantity">+</button>
+                </div>
+                <button type="button" class="remove-item-btn inline-flex items-center gap-gutter-xs text-ink-2 hover:text-danger font-label text-label-sm" aria-label="Remove Cold Coffee">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                  <span data-design-text-token="label-sm">Remove</span>
+                </button>
+              </div>
+            </div>
+          </li>
+
+          <!-- Item 3: Samosa (2 x ₹15 = ₹30) -->
+          <li class="bill-row p-gutter-lg flex items-center gap-gutter-md" data-name="Samosa" data-price="15">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBMijPGxG3oUadSbAn0IXgZYeD6ah4zz6vswT2sDgBYoVOZssE9xUyBG2uW0OLFbSrXG_yf90l-n0i6JwWY4hZfP1eJfAvgC9ALBNROLBP9KcVf8r7RmvDbD9LCGDjCoqrlqhI3zsFyfrxYrLe3tc6DzaZ6a1_1W_OqxR08R7omkAJdwN61kqfnfNzLdPPt4oqy2BABCWSuI6zq1VTy_mSbcpnf71pFHQhmD_TC1m0LB038w8" alt="Samosa" class="w-12 h-12 rounded-full object-cover border border-line shrink-0" data-stitch-original-src="698d5bb877e25695===../../images/chai_samosa.jpg">
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-title text-title-md text-ink" data-design-text-token="title-md">Samosa</span>
+                <span class="row-total font-title text-title-md text-primary tabular-nums" data-design-text-token="title-md">₹30</span>
+              </div>
+              <p class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">Snacks · ₹15 each</p>
+              <div class="flex items-center justify-between gap-gutter-sm mt-1">
+                <div class="inline-flex items-center gap-gutter-sm bg-surface-2 border border-line rounded-full px-2 py-0.5">
+                  <button type="button" class="qty-dec w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Decrease Samosa quantity">−</button>
+                  <span class="qty-val font-label text-label-md text-ink tabular-nums px-1" data-design-text-token="label-md">2</span>
+                  <button type="button" class="qty-inc w-6 h-6 rounded-full flex items-center justify-center text-ink hover:bg-line" aria-label="Increase Samosa quantity">+</button>
+                </div>
+                <button type="button" class="remove-item-btn inline-flex items-center gap-gutter-xs text-ink-2 hover:text-danger font-label text-label-sm" aria-label="Remove Samosa">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                  <span data-design-text-token="label-sm">Remove</span>
+                </button>
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Empty State -->
+        <div id="bill-empty-state" hidden class="bg-surface-2 border border-line rounded-lg p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[32px] text-ink-2" aria-hidden="true">shopping_cart</span>
+          <p class="font-title text-title-md text-ink" data-design-text-token="title-md">Your bill is empty</p>
+          <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Add items from the TIU Smart Canteen menu to see your live total.</p>
+          <a href="../menu/Menu.html" class="mt-1 inline-flex items-center justify-center bg-secondary text-on-secondary rounded-full px-5 py-2 font-label text-label-md" data-design-text-token="label-md">Browse Menu</a>
+        </div>
+      </section>
+
+      <!-- Section 3: Automatic Bill Breakdown & Summary -->
+      <section aria-labelledby="order-summary-heading" class="bg-surface-2 border border-line rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 id="order-summary-heading" class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Bill Breakdown</h2>
+
+        <!-- Live Itemized Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-line text-ink-2 font-label text-label-sm">
+                <th class="pb-gutter-sm font-semibold">Item</th>
+                <th class="pb-gutter-sm font-semibold text-center">Qty</th>
+                <th class="pb-gutter-sm font-semibold text-right">Price</th>
+                <th class="pb-gutter-sm font-semibold text-right">Total</th>
+              </tr>
+            </thead>
+            <tbody id="summary-table-body" class="divide-y divide-line font-body text-body-md text-ink tabular-nums">
+              <tr>
+                <td class="py-gutter-sm">Veg Burger</td>
+                <td class="py-gutter-sm text-center">2</td>
+                <td class="py-gutter-sm text-right">₹50</td>
+                <td class="py-gutter-sm text-right font-semibold">₹100</td>
+              </tr>
+              <tr>
+                <td class="py-gutter-sm">Cold Coffee</td>
+                <td class="py-gutter-sm text-center">1</td>
+                <td class="py-gutter-sm text-right">₹40</td>
+                <td class="py-gutter-sm text-right font-semibold">₹40</td>
+              </tr>
+              <tr>
+                <td class="py-gutter-sm">Samosa</td>
+                <td class="py-gutter-sm text-center">2</td>
+                <td class="py-gutter-sm text-right">₹15</td>
+                <td class="py-gutter-sm text-right font-semibold">₹30</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Subtotal & Optional Configured Tax -->
+        <div class="flex flex-col gap-gutter-xs border-t border-line pt-gutter-md">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-ink-2" data-design-text-token="body-md">Subtotal</span>
+            <span id="bill-subtotal" class="font-label text-label-lg text-ink tabular-nums" data-design-text-token="label-lg">₹170</span>
+          </div>
+          <div id="tax-row" hidden class="flex items-center justify-between">
+            <span class="font-body text-body-md text-ink-2" data-design-text-token="body-md">Canteen Tax (5%)</span>
+            <span id="bill-tax" class="font-label text-label-md text-ink tabular-nums" data-design-text-token="label-md">₹9</span>
+          </div>
+          <label class="flex items-center justify-between pt-gutter-xs cursor-pointer">
+            <span class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Include configured tax (5%)</span>
+            <input id="tax-toggle" type="checkbox" class="rounded border-line text-primary focus:ring-primary">
+          </label>
+        </div>
+
+        <!-- Prominent Final Payable Amount -->
+        <div class="bg-inverse text-on-inverse rounded-md p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-tertiary" data-design-text-token="label-sm">Final Payable Amount</span>
+            <span class="font-title text-title-md text-on-inverse" data-design-text-token="title-md">Grand Total</span>
+          </div>
+          <span id="bill-grand-total" class="font-display text-display-lg-mobile text-on-inverse tabular-nums" data-design-text-token="display-lg-mobile">₹170</span>
+        </div>
+      </section>
+
+      <!-- Section 4: Action Bar -->
+      <section aria-label="Payment Actions" class="flex items-center justify-between gap-gutter-md">
+        <a href="../menu/Menu.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs bg-surface-2 text-ink border border-line rounded-full px-4 py-3 font-label text-label-md shrink-0 hover:bg-line">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Add More Items</span>
+        </a>
+        <a href="../queue/Queue.html" id="pay-upi-btn" data-component-id="button-accent" data-component-type="button" data-component-variant="accent" class="flex-1 inline-flex items-center justify-center gap-gutter-sm bg-secondary text-on-secondary rounded-full px-5 py-3 font-label text-label-lg hover:opacity-90 tabular-nums">
+          <span id="pay-upi-label" data-design-text-token="label-lg">Pay via UPI · ₹170</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Persistent Bottom Tab Bar -->
+    <nav aria-label="Primary Navigation" data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-surface border-t border-line px-gutter-xs py-gutter-sm">
+      <div class="grid grid-cols-5 items-center">
+        <a href="../home/Home.html" class="flex flex-col items-center justify-center gap-gutter-xs text-ink-2 hover:text-ink">
+          <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../menu/Menu.html" class="flex flex-col items-center justify-center gap-gutter-xs text-ink-2 hover:text-ink">
+          <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">restaurant_menu</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Menu</span>
+        </a>
+        <a href="../slots/Slots.html" class="flex flex-col items-center justify-center gap-gutter-xs text-ink-2 hover:text-ink">
+          <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">schedule</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Slots</span>
+        </a>
+        <a href="../queue/Queue.html" class="flex flex-col items-center justify-center gap-gutter-xs text-ink-2 hover:text-ink">
+          <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">groups</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Queue</span>
+        </a>
+        <a href="../bill/Bill.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-on-primary-soft">
+          <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full bg-primary-soft">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Bill</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var listEl = document.getElementById('bill-items-list');
+      var emptyEl = document.getElementById('bill-empty-state');
+      var tbodyEl = document.getElementById('summary-table-body');
+      var badgeEl = document.getElementById('bill-item-count-badge');
+      var taxToggle = document.getElementById('tax-toggle');
+      var taxRow = document.getElementById('tax-row');
+
+      function recalc() {
+        var rows = document.querySelectorAll('.bill-row');
+        var subtotal = 0;
+        var tableHtml = '';
+
+        rows.forEach(function (row) {
+          var name = row.getAttribute('data-name');
+          var unit = parseInt(row.getAttribute('data-price'), 10);
+          var qty = parseInt(row.querySelector('.qty-val').textContent, 10);
+          var lineTotal = unit * qty;
+          subtotal += lineTotal;
+          row.querySelector('.row-total').textContent = '₹' + lineTotal;
+          tableHtml += '<tr>' +
+            '<td class="py-gutter-sm">' + name + '</td>' +
+            '<td class="py-gutter-sm text-center">' + qty + '</td>' +
+            '<td class="py-gutter-sm text-right">₹' + unit + '</td>' +
+            '<td class="py-gutter-sm text-right font-semibold">₹' + lineTotal + '</td>' +
+          '</tr>';
+        });
+
+        tbodyEl.innerHTML = tableHtml;
+        badgeEl.textContent = rows.length;
+
+        if (rows.length === 0) {
+          listEl.hidden = true;
+          emptyEl.hidden = false;
+        } else {
+          listEl.hidden = false;
+          emptyEl.hidden = true;
+        }
+
+        var tax = taxToggle.checked ? Math.round(subtotal * 0.05) : 0;
+        taxRow.hidden = !taxToggle.checked;
+        var total = subtotal + tax;
+
+        document.getElementById('bill-subtotal').textContent = '₹' + subtotal;
+        document.getElementById('bill-tax').textContent = '₹' + tax;
+        document.getElementById('bill-grand-total').textContent = '₹' + total;
+        document.getElementById('pay-upi-label').textContent = 'Pay via UPI · ₹' + total;
+      }
+
+      document.querySelectorAll('.bill-row').forEach(function (row) {
+        row.querySelector('.qty-inc').addEventListener('click', function () {
+          var el = row.querySelector('.qty-val');
+          el.textContent = parseInt(el.textContent, 10) + 1;
+          recalc();
+        });
+        row.querySelector('.qty-dec').addEventListener('click', function () {
+          var el = row.querySelector('.qty-val');
+          var val = parseInt(el.textContent, 10);
+          if (val > 1) {
+            el.textContent = val - 1;
+            recalc();
+          }
+        });
+        row.querySelector('.remove-item-btn').addEventListener('click', function () {
+          row.remove();
+          recalc();
+        });
+      });
+
+      document.getElementById('clear-all-btn').addEventListener('click', function () {
+        document.querySelectorAll('.bill-row').forEach(function (r) { r.remove(); });
+        recalc();
+      });
+
+      taxToggle.addEventListener('change', recalc);
+    })();
+  </script>
+
+
+</body></html>
