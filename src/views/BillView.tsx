@@ -5,6 +5,7 @@ import { useCanteen } from '../context/CanteenContext';
 
 export function BillView() {
   const {
+    user,
     cartItems,
     subtotal,
     taxEnabled,
@@ -22,19 +23,18 @@ export function BillView() {
     setTab,
   } = useCanteen();
 
-  const [studentName, setStudentName] = useState('Aarav Sen (TIU-2026)');
   const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'Counter'>('UPI');
-  const [nameError, setNameError] = useState('');
+  const [placing, setPlacing] = useState(false);
 
   const activeSlot = reservedSlot || selectedSlot;
 
-  function handlePlaceOrder() {
-    if (!studentName.trim()) {
-      setNameError('Enter your name or TIU roll number to receive your digital token.');
-      return;
+  async function handlePlaceOrder() {
+    setPlacing(true);
+    try {
+      await placeOrder(paymentMethod);
+    } finally {
+      setPlacing(false);
     }
-    setNameError('');
-    placeOrder(studentName, paymentMethod);
   }
 
   return (
@@ -243,21 +243,15 @@ export function BillView() {
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="student-name-input" className="text-xs font-semibold text-ink">
-                  Student Name / TIU Roll No.
-                </label>
-                <input
-                  id="student-name-input"
-                  type="text"
-                  value={studentName}
-                  onChange={(e) => {
-                    setStudentName(e.target.value);
-                    if (nameError) setNameError('');
-                  }}
-                  placeholder="e.g. Aarav Sen (TIU-2026)"
-                  className="w-full rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-primary"
-                />
-                {nameError && <span className="text-xs text-danger">{nameError}</span>}
+                <span className="text-xs font-semibold text-ink">Verified TIU Student</span>
+                <div className="w-full rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 flex flex-col gap-0.5">
+                  <span className="text-sm font-semibold text-ink">
+                    {user?.role === 'student' ? user.name : 'Student'}
+                  </span>
+                  <span className="text-xs font-mono text-ink-2">
+                    {user?.role === 'student' ? `${user.collegeId} · ${user.department}` : ''}
+                  </span>
+                </div>
               </div>
 
               <div className="flex flex-col gap-1.5">
@@ -293,12 +287,14 @@ export function BillView() {
 
               <button
                 type="button"
-                disabled={!kitchenOpen}
+                disabled={!kitchenOpen || placing}
                 onClick={handlePlaceOrder}
                 className="flex-1 inline-flex items-center justify-center gap-2 bg-secondary text-on-secondary rounded-full px-6 py-3 text-sm font-bold hover:opacity-95 transition-opacity min-h-[46px] tabular-nums disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <span>
-                  {paymentMethod === 'UPI'
+                  {placing
+                    ? 'Confirming Order…'
+                    : paymentMethod === 'UPI'
                     ? `Pay via UPI · ₹${grandTotal}`
                     : `Confirm Order · ₹${grandTotal}`}
                 </span>

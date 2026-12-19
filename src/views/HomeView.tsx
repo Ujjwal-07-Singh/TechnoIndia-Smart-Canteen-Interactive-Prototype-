@@ -4,8 +4,9 @@ import { useCanteen } from '../context/CanteenContext';
 
 export function HomeView() {
   const {
+    user,
     menu,
-    orders,
+    queueBoard,
     cart,
     cartCount,
     grandTotal,
@@ -16,7 +17,6 @@ export function HomeView() {
     campusBlock,
     updateCart,
     setTab,
-    setMyToken,
     showToast,
   } = useCanteen();
 
@@ -53,7 +53,9 @@ export function HomeView() {
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-col gap-1">
             <span className="text-xs font-semibold text-tertiary">
-              Techno India University · {campusBlock}
+              {user?.role === 'student'
+                ? `${user.name} · ${user.collegeId} · ${campusBlock}`
+                : `Techno India University · ${campusBlock}`}
             </span>
             <h1
               id="dashboard-hero-title"
@@ -236,7 +238,7 @@ export function HomeView() {
               Active Orders &amp; Queue
             </h2>
             <span className="text-xs font-semibold text-ink-2 tabular-nums">
-              · {orders.length} in queue
+              · {queueBoard.length} in queue
             </span>
           </div>
           <button
@@ -249,42 +251,44 @@ export function HomeView() {
           </button>
         </div>
 
-        {orders.length === 0 ? (
+        {queueBoard.length === 0 ? (
           <div className="bg-surface-2 border border-line rounded-2xl p-6 text-center flex flex-col items-center gap-2">
             <p className="text-sm font-semibold text-ink">No active orders in queue right now</p>
             <p className="text-xs text-ink-2">Place an order from the Menu to get your digital token immediately.</p>
           </div>
         ) : (
           <ul className="divide-y divide-line bg-surface border border-line rounded-2xl overflow-hidden">
-            {orders.map((order) => (
-              <li key={order.id}>
+            {queueBoard.map((entry) => (
+              <li key={entry.id}>
                 <button
                   type="button"
-                  onClick={() => {
-                    setMyToken(order.id);
-                    setTab('queue');
-                  }}
-                  className="w-full text-left p-4 flex items-center justify-between gap-4 hover:bg-surface-2/60 transition-colors"
+                  onClick={() => setTab('queue')}
+                  className={`w-full text-left p-4 flex items-center justify-between gap-4 hover:bg-surface-2/60 transition-colors ${
+                    entry.isMine ? 'bg-primary-soft/30' : ''
+                  }`}
                 >
                   <div className="min-w-0 flex-1 flex flex-col gap-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-sm sm:text-base font-semibold text-ink truncate">
-                        {order.itemsSummary}
+                      <span className="text-sm sm:text-base font-semibold text-ink font-mono tabular-nums">
+                        Token #{entry.id}
                       </span>
+                      {entry.isMine && (
+                        <span className="text-xs font-semibold text-primary">Your Order</span>
+                      )}
                       <span
                         className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${statusTone(
-                          order.status
+                          entry.status
                         )}`}
                       >
-                        {order.status}
+                        {entry.status}
                       </span>
                     </div>
                     <p className="text-xs text-ink-2 tabular-nums">
-                      {order.counter} · Token #{order.id} · {order.slotTime} · {order.student}
+                      Position #{entry.position} · {entry.counter} · {entry.slotTime}
                     </p>
                   </div>
-                  <span className="text-sm sm:text-base font-bold text-primary tabular-nums shrink-0">
-                    ₹{order.total}
+                  <span className="text-xs font-semibold text-ink-2 tabular-nums shrink-0">
+                    {entry.status === 'Ready' ? 'Ready now' : `~${entry.prepMins} min`}
                   </span>
                 </button>
               </li>

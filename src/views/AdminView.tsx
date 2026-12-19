@@ -1,28 +1,30 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
-  Lock,
+  KeyRound,
   LogOut,
   Plus,
   Power,
+  RotateCcw,
+  Search,
   ShieldCheck,
-  Store,
   Trash2,
+  UserPlus,
+  Users,
 } from 'lucide-react';
 import { useCanteen } from '../context/CanteenContext';
 import { DietType, FoodCategory } from '../types/canteen';
 
 export function AdminView() {
   const {
-    adminAuthed,
-    loginAdmin,
-    quickDemoAdminLogin,
-    logoutAdmin,
+    user,
+    logout,
     dailySales,
     ordersServed,
     orders,
     menu,
     slots,
+    students,
     kitchenOpen,
     setKitchenOpen,
     advanceOrderStatus,
@@ -35,11 +37,11 @@ export function AdminView() {
     updateSlotMax,
     toggleSlotOpen,
     addCustomSlot,
-    setTab,
+    addStudent,
+    resetStudentPassword,
+    removeStudent,
+    updateDefaultStudentPassword,
   } = useCanteen();
-
-  const [pin, setPin] = useState('');
-  const [pinError, setPinError] = useState('');
 
   // Add item form state
   const [newName, setNewName] = useState('');
@@ -54,83 +56,38 @@ export function AdminView() {
   const [slotLabel, setSlotLabel] = useState('');
   const [slotMax, setSlotMax] = useState('15');
 
-  if (!adminAuthed) {
-    return (
-      <div className="max-w-md mx-auto w-full py-6">
-        <div className="bg-surface border border-line rounded-2xl p-6 flex flex-col gap-4 shadow-sm">
-          <div className="flex items-center gap-3">
-            <span className="w-10 h-10 rounded-xl bg-primary-soft text-primary flex items-center justify-center shrink-0">
-              <Lock className="w-5 h-5" aria-hidden="true" />
-            </span>
-            <div>
-              <h1 className="text-lg font-bold text-ink">Canteen Operator Login</h1>
-              <p className="text-xs text-ink-2">Techno India University · Admin Access</p>
-            </div>
-          </div>
+  // Student Roster state
+  const [studentQuery, setStudentQuery] = useState('');
+  const [newCollegeId, setNewCollegeId] = useState('');
+  const [newStudentName, setNewStudentName] = useState('');
+  const [newDept, setNewDept] = useState('CSE');
+  const [newBatch, setNewBatch] = useState('2026');
+  const [studentFormError, setStudentFormError] = useState('');
 
-          <p className="text-sm text-ink-2">
-            Enter operator PIN (<span className="font-mono font-semibold text-ink">1234</span>) or use Demo Access to manage menu items, break slots, and live orders.
-          </p>
-
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (!loginAdmin(pin)) {
-                setPinError('Invalid PIN. Use 1234 for operator demo access.');
-              } else {
-                setPin('');
-                setPinError('');
-              }
-            }}
-            className="flex flex-col gap-3"
-          >
-            <div className="flex flex-col gap-1">
-              <label htmlFor="admin-pin-input" className="text-xs font-semibold text-ink">
-                Operator PIN
-              </label>
-              <input
-                id="admin-pin-input"
-                type="password"
-                inputMode="numeric"
-                value={pin}
-                onChange={(e) => {
-                  setPin(e.target.value);
-                  if (pinError) setPinError('');
-                }}
-                placeholder="Enter PIN (1234)"
-                className="w-full rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-primary"
-              />
-              {pinError && <span className="text-xs text-danger">{pinError}</span>}
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-              <button
-                type="submit"
-                className="py-2.5 px-4 rounded-full bg-primary text-on-primary text-sm font-semibold hover:opacity-95 min-h-[44px]"
-              >
-                Sign In
-              </button>
-              <button
-                type="button"
-                onClick={quickDemoAdminLogin}
-                className="py-2.5 px-4 rounded-full bg-secondary text-on-secondary text-sm font-semibold hover:opacity-95 min-h-[44px]"
-              >
-                Quick Demo Login
-              </button>
-            </div>
-          </form>
-        </div>
-      </div>
-    );
-  }
+  // Default password update state
+  const [nextDefaultPw, setNextDefaultPw] = useState('');
+  const [defaultPwMsg, setDefaultPwMsg] = useState('');
 
   const activeItemsCount = menu.filter((m) => m.available).length;
   const lowStockItems = menu.filter((m) => !m.available || m.stock <= 5);
   const todaySlots = slots.filter((s) => s.day === 'today');
   const counter1Orders = orders.filter((o) => o.counter.includes('Counter 1'));
   const counter2Orders = orders.filter((o) => o.counter.includes('Counter 2'));
+  const pendingActivationCount = students.filter((s) => s.mustChangePassword).length;
 
-  function handleAddMenuSubmit(e: React.FormEvent) {
+  const filteredStudents = useMemo(() => {
+    const q = studentQuery.trim().toLowerCase();
+    if (!q) return students;
+    return students.filter(
+      (s) =>
+        s.collegeId.toLowerCase().includes(q) ||
+        s.name.toLowerCase().includes(q) ||
+        s.department.toLowerCase().includes(q) ||
+        s.batch.includes(q)
+    );
+  }, [students, studentQuery]);
+
+  async function handleAddMenuSubmit(e: React.FormEvent) {
     e.preventDefault();
     const parsedPrice = parseInt(newPrice, 10);
     const parsedPrep = parseInt(newPrep, 10) || 5;
@@ -143,35 +100,77 @@ export function AdminView() {
       return;
     }
     setFormError('');
-    addMenuItem({
+    const ok = await addMenuItem({
       name: newName,
       price: parsedPrice,
       category: newCat,
       diet: newDiet,
       prepMins: parsedPrep,
     });
-    setNewName('');
-    setNewPrice('');
+    if (ok) {
+      setNewName('');
+      setNewPrice('');
+    }
   }
 
-  function handleAddSlotSubmit(e: React.FormEvent) {
+  async function handleAddSlotSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!slotTime.trim()) return;
-    addCustomSlot(slotTime, slotLabel, parseInt(slotMax, 10) || 15);
-    setSlotTime('');
-    setSlotLabel('');
+    const ok = await addCustomSlot(slotTime, slotLabel, parseInt(slotMax, 10) || 15);
+    if (ok) {
+      setSlotTime('');
+      setSlotLabel('');
+    }
+  }
+
+  async function handleAddStudentSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const id = newCollegeId.trim().toUpperCase();
+    if (!id.startsWith('TIU')) {
+      setStudentFormError('College ID must start with TIU (e.g. TIU/2026/CSE/042).');
+      return;
+    }
+    if (!newStudentName.trim()) {
+      setStudentFormError('Enter the student’s full name.');
+      return;
+    }
+    setStudentFormError('');
+    const ok = await addStudent({
+      collegeId: id,
+      name: newStudentName.trim(),
+      department: newDept.trim().toUpperCase() || 'CSE',
+      batch: newBatch.trim() || '2026',
+    });
+    if (ok) {
+      setNewCollegeId('');
+      setNewStudentName('');
+    }
+  }
+
+  async function handleUpdateDefaultPw(e: React.FormEvent) {
+    e.preventDefault();
+    setDefaultPwMsg('');
+    if (nextDefaultPw.length < 6) {
+      setDefaultPwMsg('Use at least 6 characters.');
+      return;
+    }
+    const ok = await updateDefaultStudentPassword(nextDefaultPw);
+    if (ok) {
+      setNextDefaultPw('');
+      setDefaultPwMsg('Updated for new & reset student accounts.');
+    }
   }
 
   return (
     <div className="flex flex-col gap-6">
       {/* Top Operator Bar */}
       <div className="flex items-center justify-between gap-3 flex-wrap">
-        <div className="flex items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary text-on-secondary text-xs font-semibold">
-            <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Operator Mode</span>
+        <div className="flex items-center gap-2.5 text-sm">
+          <ShieldCheck className="w-5 h-5 text-secondary shrink-0" aria-hidden="true" />
+          <span className="font-semibold text-ink">
+            {user?.role === 'admin' ? user.displayName : 'Canteen Operator'}
           </span>
-          <span className="text-xs text-ink-2">Techno India University · Canteen Control</span>
+          <span className="text-xs text-ink-2">· Techno India University</span>
         </div>
 
         <div className="flex items-center gap-2">
@@ -190,21 +189,12 @@ export function AdminView() {
 
           <button
             type="button"
-            onClick={() => setTab('home')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-2 text-ink border border-line text-xs font-semibold hover:bg-line/70 min-h-[38px]"
-          >
-            <Store className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Student View</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={logoutAdmin}
+            onClick={logout}
             aria-label="Sign out of operator admin"
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-surface border border-line text-ink-2 hover:text-danger text-xs font-semibold min-h-[38px]"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface border border-line text-ink-2 hover:text-danger text-xs font-semibold min-h-[38px]"
           >
             <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
-            <span className="hidden sm:inline">Sign Out</span>
+            <span>Sign Out</span>
           </button>
         </div>
       </div>
@@ -220,14 +210,10 @@ export function AdminView() {
               Daily Sales &amp; Live Operations
             </span>
             <h1 id="admin-overview-heading" className="text-xl font-bold text-on-inverse">
-              Operator Dashboard
+              Canteen Operator Dashboard
             </h1>
           </div>
-          <span
-            className={`px-3 py-1 rounded-full text-xs font-semibold shrink-0 ${
-              kitchenOpen ? 'bg-success text-on-success' : 'bg-danger text-on-danger'
-            }`}
-          >
+          <span className="text-xs font-semibold text-tertiary whitespace-nowrap shrink-0">
             {kitchenOpen ? 'Accepting Orders' : 'Paused'}
           </span>
         </div>
@@ -250,9 +236,9 @@ export function AdminView() {
             <span className="text-xl font-bold text-ink tabular-nums">{ordersServed}</span>
           </div>
           <div className="bg-surface text-ink rounded-xl p-4 flex flex-col gap-1">
-            <span className="text-xs font-semibold text-ink-2">Menu Items</span>
+            <span className="text-xs font-semibold text-ink-2">Verified TIU IDs</span>
             <span className="text-xl font-bold text-ink tabular-nums">
-              {activeItemsCount} Active
+              {students.length} Students
             </span>
           </div>
         </div>
@@ -260,7 +246,7 @@ export function AdminView() {
 
       {/* Low-Stock Alert Banner */}
       {lowStockItems.length > 0 && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-tertiary border border-secondary/50 text-on-tertiary">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-tertiary border border-secondary/40 text-on-tertiary">
           <div className="flex items-start gap-2.5">
             <AlertTriangle className="w-5 h-5 text-secondary shrink-0 mt-0.5" aria-hidden="true" />
             <div className="flex flex-col gap-0.5">
@@ -291,7 +277,7 @@ export function AdminView() {
       {/* Two-Column Operations Grid: Incoming Orders + Pickup Slot Limits */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Incoming Orders */}
-        <section aria-labelledby="orders-heading" className="flex flex-col gap-3">
+        <section id="admin-orders" aria-labelledby="orders-heading" className="flex flex-col gap-3">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h2 id="orders-heading" className="text-lg font-bold text-ink">
@@ -299,8 +285,8 @@ export function AdminView() {
               </h2>
               <p className="text-xs text-ink-2">Advance kitchen status to update student tokens</p>
             </div>
-            <span className="px-2.5 py-1 rounded-full bg-primary-soft text-on-primary-soft text-xs font-semibold tabular-nums">
-              {orders.length} Live
+            <span className="text-xs font-semibold text-ink-2 tabular-nums">
+              {orders.length} live
             </span>
           </div>
 
@@ -321,7 +307,7 @@ export function AdminView() {
                         #{order.id} · {order.student}
                       </span>
                       <span className="text-xs text-ink-2 tabular-nums">
-                        {order.itemsSummary} · {order.slotTime} ({order.counter})
+                        {order.itemsSummary} · {order.slotTime} · {order.counter}
                       </span>
                     </div>
                     <span className="text-sm sm:text-base font-bold text-primary tabular-nums shrink-0">
@@ -331,15 +317,15 @@ export function AdminView() {
 
                   <div className="flex items-center justify-between gap-2 pt-2 border-t border-line">
                     <span
-                      className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                      className={`text-xs font-semibold ${
                         order.status === 'Ready'
-                          ? 'bg-success text-on-success'
+                          ? 'text-success'
                           : order.status === 'Preparing'
-                          ? 'bg-warning text-on-warning'
-                          : 'bg-primary-soft text-on-primary-soft'
+                          ? 'text-warning'
+                          : 'text-primary'
                       }`}
                     >
-                      {order.status}
+                      {order.status} · {order.paymentMethod}
                     </span>
 
                     <button
@@ -365,7 +351,7 @@ export function AdminView() {
         </section>
 
         {/* Pickup Slot Limits & Break Schedule */}
-        <section aria-labelledby="slot-mgmt-heading" className="flex flex-col gap-3">
+        <section id="admin-slots" aria-labelledby="slot-mgmt-heading" className="flex flex-col gap-3">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h2 id="slot-mgmt-heading" className="text-lg font-bold text-ink">
@@ -375,9 +361,7 @@ export function AdminView() {
                 Adjust max orders per break window or pause slots
               </p>
             </div>
-            <span className="px-2.5 py-1 rounded-full bg-surface-2 text-ink-2 border border-line text-xs font-semibold">
-              Today&apos;s Breaks
-            </span>
+            <span className="text-xs font-semibold text-ink-2">Today&apos;s Breaks</span>
           </div>
 
           <ul className="flex flex-col gap-2.5">
@@ -442,7 +426,6 @@ export function AdminView() {
             })}
           </ul>
 
-          {/* Add Custom Break Slot */}
           <form
             onSubmit={handleAddSlotSubmit}
             className="bg-surface-2 border border-line rounded-2xl p-3.5 flex flex-col gap-2.5"
@@ -484,18 +467,214 @@ export function AdminView() {
         </section>
       </div>
 
-      {/* Section 3: Menu Manager */}
-      <section aria-labelledby="menu-mgmt-heading" className="flex flex-col gap-4">
-        <div>
-          <h2 id="menu-mgmt-heading" className="text-lg font-bold text-ink">
-            Menu &amp; Inventory Manager
-          </h2>
-          <p className="text-xs text-ink-2">
-            Add new dishes, adjust INR prices, update stock, or toggle availability live
-          </p>
+      {/* Section 2: Authorized Techno India Student ID Roster */}
+      <section
+        id="admin-students"
+        aria-labelledby="students-mgmt-heading"
+        className="bg-surface border border-line rounded-2xl p-4 sm:p-5 flex flex-col gap-4"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <Users className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
+            <div>
+              <h2 id="students-mgmt-heading" className="text-lg font-bold text-ink">
+                Authorized TIU Student IDs
+              </h2>
+              <p className="text-xs text-ink-2 tabular-nums">
+                {students.length} registered · {pendingActivationCount} pending first login · Outside colleges blocked
+              </p>
+            </div>
+          </div>
+
+          <div className="relative w-full sm:w-64">
+            <Search className="w-4 h-4 text-ink-2 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+            <input
+              type="search"
+              value={studentQuery}
+              onChange={(e) => setStudentQuery(e.target.value)}
+              placeholder="Search ID, name, dept…"
+              aria-label="Search registered students"
+              className="w-full rounded-xl border border-line bg-surface-2 pl-9 pr-3 py-2 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+          </div>
         </div>
 
-        {/* Add New Food Item Form */}
+        {/* Register New TIU Student ID */}
+        <form
+          onSubmit={handleAddStudentSubmit}
+          className="bg-surface-2 border border-line rounded-2xl p-4 flex flex-col gap-3"
+        >
+          <span className="text-xs font-semibold text-ink">Register Techno India University Student</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            <input
+              type="text"
+              value={newCollegeId}
+              onChange={(e) => {
+                setNewCollegeId(e.target.value.toUpperCase());
+                if (studentFormError) setStudentFormError('');
+              }}
+              placeholder="TIU/2026/CSE/042"
+              className="rounded-xl border border-line bg-surface px-3 py-2 text-sm font-mono text-ink focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+            <input
+              type="text"
+              value={newStudentName}
+              onChange={(e) => {
+                setNewStudentName(e.target.value);
+                if (studentFormError) setStudentFormError('');
+              }}
+              placeholder="Student full name"
+              className="rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-primary lg:col-span-2"
+            />
+            <input
+              type="text"
+              value={newDept}
+              onChange={(e) => setNewDept(e.target.value)}
+              placeholder="Dept (CSE, IT, ECE)"
+              aria-label="Department"
+              className="rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                value={newBatch}
+                onChange={(e) => setNewBatch(e.target.value)}
+                placeholder="2026"
+                aria-label="Batch year"
+                className="w-20 rounded-xl border border-line bg-surface px-3 py-2 text-sm tabular-nums text-ink focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+              <button
+                type="submit"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-primary text-on-primary text-xs font-semibold hover:opacity-95 whitespace-nowrap min-h-[38px]"
+              >
+                <UserPlus className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Add</span>
+              </button>
+            </div>
+          </div>
+          {studentFormError && <span className="text-xs text-danger">{studentFormError}</span>}
+        </form>
+
+        {/* Roster Table */}
+        <div className="overflow-x-auto border border-line rounded-xl">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="bg-surface-2 border-b border-line text-xs font-semibold text-ink-2">
+                <th className="py-2.5 px-3.5">College ID</th>
+                <th className="py-2.5 px-3.5">Student Name</th>
+                <th className="py-2.5 px-3.5">Dept · Batch</th>
+                <th className="py-2.5 px-3.5">Password Status</th>
+                <th className="py-2.5 px-3.5 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line text-sm">
+              {filteredStudents.length === 0 ? (
+                <tr>
+                  <td colSpan={5} className="py-6 text-center text-xs text-ink-2">
+                    No matching Techno India student IDs found.
+                  </td>
+                </tr>
+              ) : (
+                filteredStudents.map((s) => (
+                  <tr key={s.canonicalId} className="hover:bg-surface-2/60">
+                    <td className="py-2.5 px-3.5 font-mono text-xs font-semibold text-primary whitespace-nowrap">
+                      {s.collegeId}
+                    </td>
+                    <td className="py-2.5 px-3.5 text-sm font-medium text-ink whitespace-nowrap">
+                      {s.name}
+                    </td>
+                    <td className="py-2.5 px-3.5 text-xs text-ink-2 tabular-nums whitespace-nowrap">
+                      {s.department} · {s.batch}
+                    </td>
+                    <td className="py-2.5 px-3.5 text-xs whitespace-nowrap">
+                      <span
+                        className={
+                          s.mustChangePassword
+                            ? 'text-warning font-semibold'
+                            : 'text-success font-semibold'
+                        }
+                      >
+                        {s.mustChangePassword ? 'Using default (must change)' : 'Personal password set'}
+                      </span>
+                    </td>
+                    <td className="py-2.5 px-3.5 text-right whitespace-nowrap">
+                      <div className="inline-flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => resetStudentPassword(s.canonicalId, s.name)}
+                          title="Reset to campus default password"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-2 border border-line text-[11px] font-semibold text-ink hover:bg-line"
+                        >
+                          <RotateCcw className="w-3 h-3" aria-hidden="true" />
+                          <span>Reset PW</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => removeStudent(s.canonicalId, s.name)}
+                          aria-label={`Remove ${s.name}`}
+                          className="w-7 h-7 rounded-full flex items-center justify-center text-ink-2 hover:text-danger hover:bg-surface-2"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Update Campus Default Student Password */}
+        <form
+          onSubmit={handleUpdateDefaultPw}
+          className="pt-3 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+        >
+          <div className="flex items-start gap-2">
+            <KeyRound className="w-4 h-4 text-ink-2 mt-0.5 shrink-0" aria-hidden="true" />
+            <div className="flex flex-col">
+              <span className="text-xs font-semibold text-ink">Campus Default Student Password</span>
+              <span className="text-[11px] text-ink-2">
+                {defaultPwMsg || 'Used only for first-time login before students create their own password.'}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <input
+              type="password"
+              value={nextDefaultPw}
+              onChange={(e) => {
+                setNextDefaultPw(e.target.value);
+                if (defaultPwMsg) setDefaultPwMsg('');
+              }}
+              placeholder="New default password"
+              aria-label="New campus default student password"
+              className="rounded-xl border border-line bg-surface-2 px-3 py-1.5 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-primary w-48"
+            />
+            <button
+              type="submit"
+              className="px-3.5 py-1.5 rounded-full bg-surface-2 border border-line text-xs font-semibold text-ink hover:bg-line whitespace-nowrap"
+            >
+              Update Default
+            </button>
+          </div>
+        </form>
+      </section>
+
+      {/* Section 3: Menu Manager */}
+      <section id="admin-menu" aria-labelledby="menu-mgmt-heading" className="flex flex-col gap-4">
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <h2 id="menu-mgmt-heading" className="text-lg font-bold text-ink">
+              Menu &amp; Inventory Manager
+            </h2>
+            <p className="text-xs text-ink-2">
+              {activeItemsCount} active dishes · Add items, adjust INR prices, update stock, or toggle availability live
+            </p>
+          </div>
+        </div>
+
         <form
           onSubmit={handleAddMenuSubmit}
           className="bg-surface-2 border border-line rounded-2xl p-4 flex flex-col gap-3"
@@ -571,7 +750,6 @@ export function AdminView() {
           </div>
         </form>
 
-        {/* Editable Menu Grid */}
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {menu.map((item) => (
             <li
@@ -649,23 +827,14 @@ export function AdminView() {
         </ul>
       </section>
 
-      {/* Section 4: Active Queue Monitor */}
+      {/* Section 4: Active Counter Monitor */}
       <section
         aria-labelledby="queue-monitor-heading"
         className="bg-surface border border-line rounded-2xl p-4 sm:p-5 flex flex-col gap-3"
       >
-        <div className="flex items-center justify-between gap-2">
-          <h2 id="queue-monitor-heading" className="text-lg font-bold text-ink">
-            Active Queue Monitor
-          </h2>
-          <button
-            type="button"
-            onClick={() => setTab('queue')}
-            className="text-xs font-semibold text-primary hover:underline"
-          >
-            Student View
-          </button>
-        </div>
+        <h2 id="queue-monitor-heading" className="text-lg font-bold text-ink">
+          Active Counter Monitor
+        </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="p-3.5 rounded-xl bg-surface-2 border border-line flex flex-col gap-1">

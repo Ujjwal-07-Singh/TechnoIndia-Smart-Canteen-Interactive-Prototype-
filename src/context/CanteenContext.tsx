@@ -1,92 +1,21 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { api, ApiError, setAuthToken } from '../lib/api';
 import {
-  INITIAL_CART,
-  INITIAL_HISTORY,
-  INITIAL_MENU,
-  INITIAL_NOTIFICATIONS,
-  INITIAL_ORDERS,
-  INITIAL_SLOTS,
-} from '../data/initialData';
-import {
+  AuthStatus,
+  AuthUser,
   CanteenNotification,
   CanteenOrder,
+  CanteenStateResponse,
   DayKey,
   DietType,
   FoodCategory,
   MenuItem,
   OrderHistoryEntry,
-  OrderItemLine,
   PickupSlot,
+  QueueBoardEntry,
+  StudentRosterRecord,
   TabId,
 } from '../types/canteen';
-
-const STORAGE_KEY = 'tiu_smart_canteen_state_v1';
-
-interface PersistedState {
-  menu: MenuItem[];
-  slots: PickupSlot[];
-  orders: CanteenOrder[];
-  history: OrderHistoryEntry[];
-  cart: Record<number, number>;
-  reservedSlotId: string | null;
-  selectedSlotId: string;
-  selectedDay: DayKey;
-  taxEnabled: boolean;
-  myToken: string;
-  dailySales: number;
-  ordersServed: number;
-  kitchenOpen: boolean;
-  campusBlock: string;
-  notifications: CanteenNotification[];
-}
-
-function loadInitialState(): PersistedState {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as Partial<PersistedState>;
-      if (Array.isArray(parsed.menu) && Array.isArray(parsed.slots) && Array.isArray(parsed.orders)) {
-        return {
-          menu: parsed.menu,
-          slots: parsed.slots,
-          orders: parsed.orders,
-          history: parsed.history || INITIAL_HISTORY,
-          cart: parsed.cart || INITIAL_CART,
-          reservedSlotId: parsed.reservedSlotId ?? null,
-          selectedSlotId: parsed.selectedSlotId || 'slot-5',
-          selectedDay: parsed.selectedDay || 'today',
-          taxEnabled: Boolean(parsed.taxEnabled),
-          myToken: parsed.myToken || 'TIU-104',
-          dailySales: typeof parsed.dailySales === 'number' ? parsed.dailySales : 12480,
-          ordersServed: typeof parsed.ordersServed === 'number' ? parsed.ordersServed : 142,
-          kitchenOpen: parsed.kitchenOpen !== undefined ? parsed.kitchenOpen : true,
-          campusBlock: parsed.campusBlock || 'Main Campus Canteen',
-          notifications: parsed.notifications || INITIAL_NOTIFICATIONS,
-        };
-      }
-    }
-  } catch {
-    // Ignore storage read errors
-  }
-
-  return {
-    menu: INITIAL_MENU,
-    slots: INITIAL_SLOTS,
-    orders: INITIAL_ORDERS,
-    history: INITIAL_HISTORY,
-    cart: INITIAL_CART,
-    reservedSlotId: null,
-    selectedSlotId: 'slot-5',
-    selectedDay: 'today',
-    taxEnabled: false,
-    myToken: 'TIU-104',
-    dailySales: 12480,
-    ordersServed: 142,
-    kitchenOpen: true,
-    campusBlock: 'Main Campus Canteen',
-    notifications: INITIAL_NOTIFICATIONS,
-  };
-}
 
 export interface CartItemDetail extends MenuItem {
   qty: number;
@@ -94,12 +23,36 @@ export interface CartItemDetail extends MenuItem {
 }
 
 interface CanteenContextValue {
+  // Auth & Session
+  authStatus: AuthStatus | null;
+  authReady: boolean;
+  user: AuthUser | null;
+  mustChangePassword: boolean;
+  refreshAuthStatus: () => Promise<void>;
+  loginStudent: (collegeId: string, password: string) => Promise<{ mustChangePassword: boolean }>;
+  loginAdmin: (username: string, password: string) => Promise<void>;
+  setupAdmin: (payload: {
+    username: string;
+    displayName: string;
+    adminPassword: string;
+    defaultStudentPassword: string;
+  }) => Promise<void>;
+  setStudentPassword: (newPassword: string, currentPassword?: string) => Promise<void>;
+  logout: () => Promise<void>;
+
+  // Navigation
   tab: TabId;
   setTab: (tab: TabId) => void;
+
+  // Shared Canteen Data
+  loadingState: boolean;
   menu: MenuItem[];
   slots: PickupSlot[];
   orders: CanteenOrder[];
+  queueBoard: QueueBoardEntry[];
   history: OrderHistoryEntry[];
+  students: StudentRosterRecord[];
+  defaultPasswordConfigured: boolean;
   cart: Record<number, number>;
   cartItems: CartItemDetail[];
   cartCount: number;
@@ -125,120 +78,296 @@ interface CanteenContextValue {
   dailySales: number;
   ordersServed: number;
   kitchenOpen: boolean;
-  setKitchenOpen: (open: boolean) => void;
+  setKitchenOpen: (open: boolean) => Promise<void>;
   campusBlock: string;
-  setCampusBlock: (block: string) => void;
+  setCampusBlock: (block: string) => Promise<void>;
   notifications: CanteenNotification[];
   unreadNotifCount: number;
-  markAllNotificationsRead: () => void;
+  markAllNotificationsRead: () => Promise<void>;
   toast: string;
   clearToast: () => void;
   showToast: (msg: string) => void;
-  adminAuthed: boolean;
-  loginAdmin: (pin: string) => boolean;
-  quickDemoAdminLogin: () => void;
-  logoutAdmin: () => void;
+
+  // Student Actions
   updateCart: (menuId: number, delta: number) => void;
   setCartQty: (menuId: number, qty: number) => void;
   clearCart: () => void;
-  reserveSlot: (slotId: string) => boolean;
-  releaseSlot: () => void;
-  placeOrder: (studentName: string, paymentMethod: 'UPI' | 'Counter') => boolean;
-  advanceOrderStatus: (orderId: string) => void;
+  reserveSlot: (slotId: string) => Promise<boolean>;
+  releaseSlot: () => Promise<void>;
+  placeOrder: (paymentMethod: 'UPI' | 'Counter') => Promise<boolean>;
+
+  // Admin Actions
+  refreshState: () => Promise<void>;
+  advanceOrderStatus: (orderId: string) => Promise<void>;
   addMenuItem: (payload: {
     name: string;
     price: number;
     category: FoodCategory;
     diet: DietType;
     prepMins: number;
-  }) => void;
-  updateMenuItemPrice: (id: number, delta: number) => void;
-  toggleMenuItemAvailability: (id: number) => void;
-  updateMenuItemStock: (id: number, delta: number) => void;
-  deleteMenuItem: (id: number) => void;
-  clearUnavailableItems: () => void;
-  updateSlotMax: (slotId: string, delta: number) => void;
-  toggleSlotOpen: (slotId: string) => void;
-  addCustomSlot: (time: string, label: string, max: number) => void;
-  resetDemo: () => void;
+  }) => Promise<boolean>;
+  updateMenuItemPrice: (id: number, delta: number) => Promise<void>;
+  toggleMenuItemAvailability: (id: number) => Promise<void>;
+  updateMenuItemStock: (id: number, delta: number) => Promise<void>;
+  deleteMenuItem: (id: number) => Promise<void>;
+  clearUnavailableItems: () => Promise<void>;
+  updateSlotMax: (slotId: string, delta: number) => Promise<void>;
+  toggleSlotOpen: (slotId: string) => Promise<void>;
+  addCustomSlot: (time: string, label: string, max: number) => Promise<boolean>;
+  addStudent: (payload: {
+    collegeId: string;
+    name: string;
+    department: string;
+    batch: string;
+  }) => Promise<boolean>;
+  resetStudentPassword: (canonicalId: string, name: string) => Promise<void>;
+  removeStudent: (canonicalId: string, name: string) => Promise<void>;
+  updateDefaultStudentPassword: (password: string) => Promise<boolean>;
 }
 
 const CanteenContext = createContext<CanteenContextValue | null>(null);
 
 export function CanteenProvider({ children }: { children: React.ReactNode }) {
-  const initial = useMemo(() => loadInitialState(), []);
+  const [authStatus, setAuthStatus] = useState<AuthStatus | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [mustChangePassword, setMustChangePassword] = useState(false);
 
   const [tab, setTab] = useState<TabId>('home');
-  const [menu, setMenu] = useState<MenuItem[]>(initial.menu);
-  const [slots, setSlots] = useState<PickupSlot[]>(initial.slots);
-  const [orders, setOrders] = useState<CanteenOrder[]>(initial.orders);
-  const [history, setHistory] = useState<OrderHistoryEntry[]>(initial.history);
-  const [cart, setCart] = useState<Record<number, number>>(initial.cart);
-  const [reservedSlotId, setReservedSlotId] = useState<string | null>(initial.reservedSlotId);
-  const [selectedSlotId, setSelectedSlotId] = useState<string>(initial.selectedSlotId);
-  const [selectedDay, setSelectedDay] = useState<DayKey>(initial.selectedDay);
+  const [loadingState, setLoadingState] = useState(false);
+  const [menu, setMenu] = useState<MenuItem[]>([]);
+  const [slots, setSlots] = useState<PickupSlot[]>([]);
+  const [orders, setOrders] = useState<CanteenOrder[]>([]);
+  const [queueBoard, setQueueBoard] = useState<QueueBoardEntry[]>([]);
+  const [history, setHistory] = useState<OrderHistoryEntry[]>([]);
+  const [students, setStudents] = useState<StudentRosterRecord[]>([]);
+  const [defaultPasswordConfigured, setDefaultPasswordConfigured] = useState(false);
+
+  const [cart, setCart] = useState<Record<number, number>>({});
+  const [reservedSlotId, setReservedSlotId] = useState<string | null>(null);
+  const [selectedSlotId, setSelectedSlotId] = useState<string>('slot-5');
+  const [selectedDay, setSelectedDay] = useState<DayKey>('today');
   const [slotNotice, setSlotNotice] = useState<string>('');
-  const [taxEnabled, setTaxEnabled] = useState<boolean>(initial.taxEnabled);
-  const [myToken, setMyToken] = useState<string>(initial.myToken);
-  const [dailySales, setDailySales] = useState<number>(initial.dailySales);
-  const [ordersServed, setOrdersServed] = useState<number>(initial.ordersServed);
-  const [kitchenOpen, setKitchenOpen] = useState<boolean>(initial.kitchenOpen);
-  const [campusBlock, setCampusBlock] = useState<string>(initial.campusBlock);
-  const [notifications, setNotifications] = useState<CanteenNotification[]>(initial.notifications);
-  const [adminAuthed, setAdminAuthed] = useState<boolean>(false);
+  const [taxEnabled, setTaxEnabled] = useState<boolean>(false);
+  const [myToken, setMyToken] = useState<string>('');
+  const [dailySales, setDailySales] = useState<number>(0);
+  const [ordersServed, setOrdersServed] = useState<number>(0);
+  const [kitchenOpen, setKitchenOpenState] = useState<boolean>(true);
+  const [campusBlock, setCampusBlockState] = useState<string>('Main Campus Canteen');
+  const [notifications, setNotifications] = useState<CanteenNotification[]>([]);
   const [toast, setToast] = useState<string>('');
 
-  useEffect(() => {
-    try {
-      const payload: PersistedState = {
-        menu,
-        slots,
-        orders,
-        history,
-        cart,
-        reservedSlotId,
-        selectedSlotId,
-        selectedDay,
-        taxEnabled,
-        myToken,
-        dailySales,
-        ordersServed,
-        kitchenOpen,
-        campusBlock,
-        notifications,
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-    } catch {
-      // Ignore storage write errors
-    }
-  }, [
-    menu,
-    slots,
-    orders,
-    history,
-    cart,
-    reservedSlotId,
-    selectedSlotId,
-    selectedDay,
-    taxEnabled,
-    myToken,
-    dailySales,
-    ordersServed,
-    kitchenOpen,
-    campusBlock,
-    notifications,
-  ]);
-
-  function showToast(msg: string) {
+  const showToast = useCallback((msg: string) => {
     setToast(msg);
-  }
+  }, []);
 
   useEffect(() => {
     if (!toast) return;
-    const t = setTimeout(() => setToast(''), 3500);
+    const t = setTimeout(() => setToast(''), 4000);
     return () => clearTimeout(t);
   }, [toast]);
 
+  const clearSessionState = useCallback(() => {
+    setAuthToken(null);
+    setUser(null);
+    setMustChangePassword(false);
+    setMenu([]);
+    setSlots([]);
+    setOrders([]);
+    setQueueBoard([]);
+    setHistory([]);
+    setStudents([]);
+    setCart({});
+    setReservedSlotId(null);
+    setSlotNotice('');
+    setMyToken('');
+    setNotifications([]);
+    setTab('home');
+  }, []);
+
+  const applyServerState = useCallback((data: CanteenStateResponse) => {
+    setMenu(data.menu);
+    setSlots(data.slots);
+    setOrders(data.orders);
+    setQueueBoard(data.queueBoard);
+    setHistory(data.history);
+    setKitchenOpenState(data.kitchenOpen);
+    setCampusBlockState(data.campusBlock);
+    setNotifications(data.notifications);
+    setReservedSlotId(data.reservedSlotId);
+
+    if (typeof data.dailySales === 'number') {
+      setDailySales(data.dailySales);
+    }
+    if (typeof data.ordersServed === 'number') {
+      setOrdersServed(data.ordersServed);
+    }
+    if (Array.isArray(data.students)) {
+      setStudents(data.students);
+    }
+    if (typeof data.defaultPasswordConfigured === 'boolean') {
+      setDefaultPasswordConfigured(data.defaultPasswordConfigured);
+    }
+
+    setSelectedSlotId((prev) => {
+      if (data.slots.some((s) => s.id === prev)) return prev;
+      const openToday = data.slots.find((s) => s.day === 'today' && s.isOpen && s.booked < s.max);
+      return openToday?.id || data.slots[0]?.id || 'slot-5';
+    });
+
+    if (data.role === 'student' && data.orders.length > 0) {
+      setMyToken((prev) => {
+        if (prev && data.orders.some((o) => o.id === prev)) return prev;
+        return data.orders[data.orders.length - 1].id;
+      });
+    }
+  }, []);
+
+  const refreshAuthStatus = useCallback(async () => {
+    try {
+      const status = await api.getAuthStatus();
+      setAuthStatus(status);
+      setDefaultPasswordConfigured(status.defaultPasswordConfigured);
+    } catch {
+      setAuthStatus({
+        adminInitialized: false,
+        defaultPasswordConfigured: false,
+        envAdminActive: false,
+      });
+    } finally {
+      setAuthReady(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshAuthStatus();
+  }, [refreshAuthStatus]);
+
+  const handleApiError = useCallback(
+    (err: unknown, fallback: string) => {
+      if (err instanceof ApiError && err.status === 401) {
+        clearSessionState();
+        showToast('Your session expired. Please sign in again.');
+        return;
+      }
+      const msg = err instanceof Error ? err.message : fallback;
+      showToast(msg);
+    },
+    [clearSessionState, showToast]
+  );
+
+  const refreshState = useCallback(async () => {
+    if (!user || mustChangePassword) return;
+    try {
+      const state = await api.getState();
+      applyServerState(state);
+    } catch (err) {
+      handleApiError(err, 'Unable to refresh canteen data.');
+    }
+  }, [user, mustChangePassword, applyServerState, handleApiError]);
+
+  // Initial state load & lightweight live polling when authenticated with full scope
+  useEffect(() => {
+    if (!user || mustChangePassword) return;
+    let active = true;
+    setLoadingState(true);
+    api
+      .getState()
+      .then((state) => {
+        if (active) applyServerState(state);
+      })
+      .catch((err) => {
+        if (active) handleApiError(err, 'Unable to load canteen data.');
+      })
+      .finally(() => {
+        if (active) setLoadingState(false);
+      });
+
+    const interval = setInterval(() => {
+      api
+        .getState()
+        .then((state) => {
+          if (active) applyServerState(state);
+        })
+        .catch(() => {
+          // Ignore transient polling failures
+        });
+    }, 10000);
+
+    return () => {
+      active = false;
+      clearInterval(interval);
+    };
+  }, [user, mustChangePassword, applyServerState, handleApiError]);
+
+  // --- Auth Flows ---
+  const loginStudent = useCallback(async (collegeId: string, password: string) => {
+    const res = await api.loginStudent({ collegeId, password });
+    setAuthToken(res.token);
+    setUser(res.user);
+    setMustChangePassword(res.mustChangePassword);
+    setCart({});
+    setTab('home');
+    if (res.mustChangePassword) {
+      showToast('Verified! Please set your personal password to continue.');
+    } else {
+      showToast(`Welcome back, ${res.user.role === 'student' ? res.user.name : 'student'}.`);
+    }
+    return { mustChangePassword: res.mustChangePassword };
+  }, [showToast]);
+
+  const loginAdmin = useCallback(async (username: string, password: string) => {
+    const res = await api.loginAdmin({ username, password });
+    setAuthToken(res.token);
+    setUser(res.user);
+    setMustChangePassword(false);
+    setCart({});
+    setTab('admin');
+    showToast('Signed in to Canteen Operator Admin.');
+  }, [showToast]);
+
+  const setupAdmin = useCallback(
+    async (payload: {
+      username: string;
+      displayName: string;
+      adminPassword: string;
+      defaultStudentPassword: string;
+    }) => {
+      const res = await api.setupAdmin(payload);
+      setAuthToken(res.token);
+      setUser(res.user);
+      setMustChangePassword(false);
+      setCart({});
+      setTab('admin');
+      await refreshAuthStatus();
+      showToast('Canteen Admin & default student password configured securely.');
+    },
+    [refreshAuthStatus, showToast]
+  );
+
+  const setStudentPassword = useCallback(
+    async (newPassword: string, currentPassword?: string) => {
+      const res = await api.setStudentPassword({ newPassword, currentPassword });
+      setAuthToken(res.token);
+      setUser(res.user);
+      setMustChangePassword(false);
+      showToast('Personal password saved! Your TIU account is now protected.');
+    },
+    [showToast]
+  );
+
+  const logout = useCallback(async () => {
+    try {
+      await api.logout();
+    } catch {
+      // Clear local session regardless
+    }
+    clearSessionState();
+    await refreshAuthStatus();
+    showToast('Signed out safely.');
+  }, [clearSessionState, refreshAuthStatus, showToast]);
+
+  // --- Derived Values ---
   const cartItems = useMemo<CartItemDetail[]>(() => {
     return Object.entries(cart)
       .map(([idStr, qty]) => {
@@ -268,423 +397,379 @@ export function CanteenProvider({ children }: { children: React.ReactNode }) {
     [slots, selectedSlotId]
   );
 
-  const myOrderIndex = useMemo(() => orders.findIndex((o) => o.id === myToken), [orders, myToken]);
-  const myOrder = myOrderIndex >= 0 ? orders[myOrderIndex] : orders[0] || null;
-  const myOrderPosition = myOrderIndex >= 0 ? myOrderIndex + 1 : orders.length > 0 ? 1 : 0;
+  const myOrder = useMemo(() => {
+    if (orders.length === 0) return null;
+    return orders.find((o) => o.id === myToken) || orders[orders.length - 1] || null;
+  }, [orders, myToken]);
+
+  const myBoardEntry = useMemo(
+    () => (myOrder ? queueBoard.find((q) => q.id === myOrder.id) || null : null),
+    [queueBoard, myOrder]
+  );
+
+  const myOrderPosition = myBoardEntry ? myBoardEntry.position : 0;
   const estWaitMins = myOrder
     ? myOrder.status === 'Ready'
       ? 0
       : Math.max(2, myOrderPosition * 3 + Math.round(myOrder.prepMins / 2))
-    : 5;
+    : Math.max(4, queueBoard.length * 3);
 
   const unreadNotifCount = useMemo(
     () => notifications.filter((n) => !n.read).length,
     [notifications]
   );
 
-  function addNotification(n: Omit<CanteenNotification, 'id' | 'time' | 'read'>) {
-    const now = new Date().toLocaleTimeString('en-IN', {
-      hour: 'numeric',
-      minute: '2-digit',
-    });
-    setNotifications((prev) => [
-      {
-        ...n,
-        id: 'notif-' + Date.now(),
-        time: now,
-        read: false,
-      },
-      ...prev,
-    ]);
-  }
-
-  function markAllNotificationsRead() {
+  // --- Notifications & Campus Counter ---
+  const markAllNotificationsRead = useCallback(async () => {
     setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
-  }
-
-  function updateCart(menuId: number, delta: number) {
-    const item = menu.find((m) => m.id === menuId);
-    if (!item) return;
-    if (delta > 0 && !item.available) {
-      showToast(`${item.name} is currently out of stock.`);
-      return;
+    try {
+      await api.markNotificationsRead();
+    } catch {
+      // Non-critical
     }
-    setCart((prev) => {
-      const nextQty = (prev[menuId] || 0) + delta;
-      const copy = { ...prev };
-      if (nextQty <= 0) {
-        delete copy[menuId];
-      } else {
-        copy[menuId] = nextQty;
+  }, []);
+
+  const setCampusBlock = useCallback(
+    async (block: string) => {
+      setCampusBlockState(block);
+      if (user?.role === 'admin') {
+        try {
+          await api.updateCampusBlock(block);
+        } catch (err) {
+          handleApiError(err, 'Unable to update campus counter.');
+        }
       }
-      return copy;
-    });
-  }
+    },
+    [user, handleApiError]
+  );
 
-  function setCartQty(menuId: number, qty: number) {
-    const item = menu.find((m) => m.id === menuId);
-    if (!item) return;
-    setCart((prev) => {
-      const copy = { ...prev };
-      if (qty <= 0) delete copy[menuId];
-      else copy[menuId] = qty;
-      return copy;
-    });
-  }
+  // --- Student Cart Actions ---
+  const updateCart = useCallback(
+    (menuId: number, delta: number) => {
+      const item = menu.find((m) => m.id === menuId);
+      if (!item) return;
+      if (delta > 0 && !item.available) {
+        showToast(`${item.name} is currently out of stock.`);
+        return;
+      }
+      setCart((prev) => {
+        const nextQty = (prev[menuId] || 0) + delta;
+        if (delta > 0 && nextQty > item.stock) {
+          showToast(`Only ${item.stock} portion(s) of ${item.name} left.`);
+          return prev;
+        }
+        const copy = { ...prev };
+        if (nextQty <= 0) delete copy[menuId];
+        else copy[menuId] = nextQty;
+        return copy;
+      });
+    },
+    [menu, showToast]
+  );
 
-  function clearCart() {
+  const setCartQty = useCallback(
+    (menuId: number, qty: number) => {
+      const item = menu.find((m) => m.id === menuId);
+      if (!item) return;
+      setCart((prev) => {
+        const copy = { ...prev };
+        if (qty <= 0) delete copy[menuId];
+        else copy[menuId] = Math.min(qty, item.stock);
+        return copy;
+      });
+    },
+    [menu]
+  );
+
+  const clearCart = useCallback(() => {
     setCart({});
     showToast('Cleared all items from your bill.');
-  }
+  }, [showToast]);
 
-  function reserveSlot(slotId: string): boolean {
-    if (reservedSlotId && reservedSlotId !== slotId) {
-      const current = slots.find((s) => s.id === reservedSlotId);
-      setSlotNotice(
-        `Double booking prevented: Release your current slot (${current ? current.time : ''}) before choosing another.`
-      );
-      showToast('Release your current slot before picking a new one.');
-      return false;
-    }
-    if (reservedSlotId === slotId) {
-      setSlotNotice('This pickup slot is already reserved for your order.');
-      return true;
-    }
-    const target = slots.find((s) => s.id === slotId);
-    if (!target || !target.isOpen || target.booked >= target.max) {
-      setSlotNotice('This slot is full or closed. Overbooking is blocked.');
-      showToast('Selected slot is full. Please choose another break window.');
-      return false;
-    }
-    setSlots((prev) =>
-      prev.map((s) => (s.id === slotId ? { ...s, booked: s.booked + 1 } : s))
-    );
-    setReservedSlotId(slotId);
-    setSelectedSlotId(slotId);
-    setSlotNotice(`Reserved ${target.time} · Remaining capacity updated.`);
-    showToast(`Pickup slot ${target.time} reserved!`);
-    return true;
-  }
-
-  function releaseSlot() {
-    if (!reservedSlotId) return;
-    setSlots((prev) =>
-      prev.map((s) =>
-        s.id === reservedSlotId ? { ...s, booked: Math.max(0, s.booked - 1) } : s
-      )
-    );
-    setReservedSlotId(null);
-    setSlotNotice('Slot reservation released. You can now pick another break slot.');
-    showToast('Pickup slot released.');
-  }
-
-  function placeOrder(studentName: string, paymentMethod: 'UPI' | 'Counter'): boolean {
-    if (!kitchenOpen) {
-      showToast('Canteen kitchen is currently closed for orders.');
-      return false;
-    }
-    if (cartItems.length === 0) {
-      showToast('Add at least one item before placing an order.');
-      return false;
-    }
-    const cleanName = studentName.trim();
-    if (!cleanName) {
-      showToast('Please enter your name or TIU roll number.');
-      return false;
-    }
-
-    // Determine pickup slot
-    let slotToUse = reservedSlot || selectedSlot;
-    if (!slotToUse || slotToUse.booked >= slotToUse.max || !slotToUse.isOpen) {
-      const firstAvail = slots.find((s) => s.day === 'today' && s.isOpen && s.booked < s.max);
-      if (!firstAvail) {
-        showToast('All pickup slots are currently full.');
+  // --- Student Slot & Order Actions ---
+  const reserveSlot = useCallback(
+    async (slotId: string) => {
+      try {
+        const state = await api.reserveSlot(slotId);
+        applyServerState(state);
+        setSelectedSlotId(slotId);
+        const slot = state.slots.find((s) => s.id === slotId);
+        setSlotNotice(`Reserved ${slot?.time || ''} · Remaining capacity updated.`);
+        showToast(`Pickup slot ${slot?.time || ''} reserved!`);
+        return true;
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Unable to reserve slot.';
+        setSlotNotice(msg);
+        handleApiError(err, msg);
         return false;
       }
-      slotToUse = firstAvail;
+    },
+    [applyServerState, handleApiError, showToast]
+  );
+
+  const releaseSlot = useCallback(async () => {
+    try {
+      const state = await api.releaseSlot();
+      applyServerState(state);
+      setSlotNotice('Slot reservation released. You can now pick another break slot.');
+      showToast('Pickup slot released.');
+    } catch (err) {
+      handleApiError(err, 'Unable to release slot.');
     }
+  }, [applyServerState, handleApiError, showToast]);
 
-    if (!reservedSlotId && slotToUse) {
-      const targetId = slotToUse.id;
-      setSlots((prev) =>
-        prev.map((s) =>
-          s.id === targetId && s.booked < s.max ? { ...s, booked: s.booked + 1 } : s
-        )
-      );
-      setReservedSlotId(targetId);
+  const placeOrder = useCallback(
+    async (paymentMethod: 'UPI' | 'Counter') => {
+      if (cartItems.length === 0) {
+        showToast('Add at least one item before placing an order.');
+        return false;
+      }
+      try {
+        const res = await api.placeOrder({
+          items: cartItems.map((i) => ({ menuId: i.id, qty: i.qty })),
+          slotId: reservedSlotId || selectedSlotId,
+          paymentMethod,
+          taxEnabled,
+        });
+        applyServerState(res.state);
+        setMyToken(res.order.id);
+        setCart({});
+        showToast(`Order #${res.order.id} placed! Track your live queue token.`);
+        setTab('queue');
+        return true;
+      } catch (err) {
+        handleApiError(err, 'Unable to place order.');
+        return false;
+      }
+    },
+    [cartItems, reservedSlotId, selectedSlotId, taxEnabled, applyServerState, handleApiError, showToast]
+  );
+
+  // --- Admin Actions ---
+  const setKitchenOpen = useCallback(
+    async (open: boolean) => {
+      try {
+        const res = await api.setKitchenOpen(open);
+        applyServerState(res.state);
+        showToast(open ? 'Kitchen is now accepting student orders.' : 'Kitchen paused.');
+      } catch (err) {
+        handleApiError(err, 'Unable to toggle kitchen status.');
+      }
+    },
+    [applyServerState, handleApiError, showToast]
+  );
+
+  const advanceOrderStatus = useCallback(
+    async (orderId: string) => {
+      try {
+        const res = await api.advanceOrder(orderId);
+        applyServerState(res.state);
+        showToast(res.message);
+      } catch (err) {
+        handleApiError(err, 'Unable to update order status.');
+      }
+    },
+    [applyServerState, handleApiError, showToast]
+  );
+
+  const addMenuItem = useCallback(
+    async (payload: {
+      name: string;
+      price: number;
+      category: FoodCategory;
+      diet: DietType;
+      prepMins: number;
+    }) => {
+      try {
+        const res = await api.addMenuItem(payload);
+        applyServerState(res.state);
+        showToast(`Added "${payload.name.trim()}" (₹${payload.price}) to live menu.`);
+        return true;
+      } catch (err) {
+        handleApiError(err, 'Unable to add menu item.');
+        return false;
+      }
+    },
+    [applyServerState, handleApiError, showToast]
+  );
+
+  const updateMenuItemPrice = useCallback(
+    async (id: number, delta: number) => {
+      try {
+        const res = await api.patchMenuItem(id, { priceDelta: delta });
+        applyServerState(res.state);
+      } catch (err) {
+        handleApiError(err, 'Unable to update price.');
+      }
+    },
+    [applyServerState, handleApiError]
+  );
+
+  const toggleMenuItemAvailability = useCallback(
+    async (id: number) => {
+      try {
+        const res = await api.patchMenuItem(id, { toggleAvailable: true });
+        applyServerState(res.state);
+      } catch (err) {
+        handleApiError(err, 'Unable to update availability.');
+      }
+    },
+    [applyServerState, handleApiError]
+  );
+
+  const updateMenuItemStock = useCallback(
+    async (id: number, delta: number) => {
+      try {
+        const res = await api.patchMenuItem(id, { stockDelta: delta });
+        applyServerState(res.state);
+      } catch (err) {
+        handleApiError(err, 'Unable to update stock.');
+      }
+    },
+    [applyServerState, handleApiError]
+  );
+
+  const deleteMenuItem = useCallback(
+    async (id: number) => {
+      try {
+        const res = await api.deleteMenuItem(id);
+        applyServerState(res.state);
+        showToast('Removed food item from menu.');
+      } catch (err) {
+        handleApiError(err, 'Unable to delete item.');
+      }
+    },
+    [applyServerState, handleApiError, showToast]
+  );
+
+  const clearUnavailableItems = useCallback(async () => {
+    try {
+      const res = await api.clearUnavailableItems();
+      applyServerState(res.state);
+      showToast('Removed all out-of-stock items from menu.');
+    } catch (err) {
+      handleApiError(err, 'Unable to clear unavailable items.');
     }
+  }, [applyServerState, handleApiError, showToast]);
 
-    const existingNums = [
-      ...orders.map((o) => parseInt(o.id.replace(/\D/g, ''), 10) || 100),
-      ...history.map((h) => parseInt(h.id.replace(/\D/g, ''), 10) || 100),
-    ];
-    const nextNum = Math.max(107, ...existingNums) + 1;
-    const token = `TIU-${nextNum}`;
-    const itemsSummary = cartItems.map((i) => `${i.name} ×${i.qty}`).join(', ');
-    const lineItems: OrderItemLine[] = cartItems.map((i) => ({
-      menuId: i.id,
-      name: i.name,
-      qty: i.qty,
-      price: i.price,
-    }));
+  const updateSlotMax = useCallback(
+    async (slotId: string, delta: number) => {
+      try {
+        const res = await api.patchSlot(slotId, { maxDelta: delta });
+        applyServerState(res.state);
+      } catch (err) {
+        handleApiError(err, 'Unable to update slot capacity.');
+      }
+    },
+    [applyServerState, handleApiError]
+  );
 
-    const hasHotFood = cartItems.some(
-      (i) => i.category === 'Fast Food' || i.category === 'Meals' || i.category === 'Breakfast'
-    );
-    const counter = hasHotFood ? 'Counter 2' : 'Counter 1';
-    const prepMins = Math.max(3, estOrderPrepMins);
+  const toggleSlotOpen = useCallback(
+    async (slotId: string) => {
+      try {
+        const res = await api.patchSlot(slotId, { toggleOpen: true });
+        applyServerState(res.state);
+      } catch (err) {
+        handleApiError(err, 'Unable to toggle slot.');
+      }
+    },
+    [applyServerState, handleApiError]
+  );
 
-    const newOrder: CanteenOrder = {
-      id: token,
-      student: cleanName,
-      itemsSummary,
-      items: lineItems,
-      total: grandTotal,
-      slotId: slotToUse.id,
-      slotTime: slotToUse.time,
-      counter,
-      status: 'Placed',
-      prepMins,
-      paymentMethod,
-      createdAt: new Date().toLocaleTimeString('en-IN', {
-        hour: 'numeric',
-        minute: '2-digit',
-      }),
-    };
+  const addCustomSlot = useCallback(
+    async (time: string, label: string, max: number) => {
+      try {
+        const res = await api.addCustomSlot({ time, label, max });
+        applyServerState(res.state);
+        showToast(`Added break slot ${time}.`);
+        return true;
+      } catch (err) {
+        handleApiError(err, 'Unable to add slot.');
+        return false;
+      }
+    },
+    [applyServerState, handleApiError, showToast]
+  );
 
-    // Deduct menu stock safely
-    setMenu((prev) =>
-      prev.map((m) => {
-        const ordered = cart[m.id] || 0;
-        if (ordered <= 0) return m;
-        const nextStock = Math.max(0, m.stock - ordered);
-        return {
-          ...m,
-          stock: nextStock,
-          available: nextStock > 0 ? m.available : false,
-        };
-      })
-    );
+  const addStudent = useCallback(
+    async (payload: { collegeId: string; name: string; department: string; batch: string }) => {
+      try {
+        const res = await api.addStudent(payload);
+        applyServerState(res.state);
+        showToast(`Registered ${res.student.collegeId} · Ready for first login with default password.`);
+        return true;
+      } catch (err) {
+        handleApiError(err, 'Unable to register student ID.');
+        return false;
+      }
+    },
+    [applyServerState, handleApiError, showToast]
+  );
 
-    setOrders((prev) => [...prev, newOrder]);
-    setMyToken(token);
-    setCart({});
-    addNotification({
-      title: `Order #${token} Confirmed`,
-      message: `${itemsSummary} queued for ${slotToUse.time} at ${counter}.`,
-      tone: 'info',
-    });
-    showToast(`Order #${token} placed! Track your live queue token.`);
-    setTab('queue');
-    return true;
-  }
+  const resetStudentPassword = useCallback(
+    async (canonicalId: string, name: string) => {
+      try {
+        const res = await api.resetStudentPassword(canonicalId);
+        applyServerState(res.state);
+        showToast(`Reset ${name}'s password to the campus default password.`);
+      } catch (err) {
+        handleApiError(err, 'Unable to reset student password.');
+      }
+    },
+    [applyServerState, handleApiError, showToast]
+  );
 
-  function advanceOrderStatus(orderId: string) {
-    const target = orders.find((o) => o.id === orderId);
-    if (!target) return;
+  const removeStudent = useCallback(
+    async (canonicalId: string, name: string) => {
+      try {
+        const res = await api.removeStudent(canonicalId);
+        applyServerState(res.state);
+        showToast(`Removed ${name} from the authorized TIU roster.`);
+      } catch (err) {
+        handleApiError(err, 'Unable to remove student.');
+      }
+    },
+    [applyServerState, handleApiError, showToast]
+  );
 
-    if (target.status === 'Placed') {
-      setOrders((prev) =>
-        prev.map((o) => (o.id === orderId ? { ...o, status: 'Preparing' } : o))
-      );
-      showToast(`Order #${orderId} is now preparing.`);
-    } else if (target.status === 'Preparing') {
-      setOrders((prev) =>
-        prev.map((o) => (o.id === orderId ? { ...o, status: 'Ready', prepMins: 0 } : o))
-      );
-      addNotification({
-        title: `Order #${orderId} Ready for Pickup!`,
-        message: `Collect ${target.itemsSummary} at ${target.counter}.`,
-        tone: 'success',
-      });
-      showToast(`Order #${orderId} marked Ready for collection!`);
-    } else if (target.status === 'Ready') {
-      setDailySales((s) => s + target.total);
-      setOrdersServed((c) => c + 1);
-      const todayLabel = new Date().toLocaleDateString('en-IN', {
-        month: 'short',
-        day: 'numeric',
-      });
-      setHistory((prev) => [
-        {
-          id: target.id,
-          date: todayLabel,
-          itemsSummary: target.itemsSummary,
-          total: target.total,
-          slotTime: target.slotTime,
-        },
-        ...prev,
-      ]);
-      setOrders((prev) => prev.filter((o) => o.id !== orderId));
-      showToast(`Order #${orderId} completed · ₹${target.total} added to Daily Sales.`);
-    }
-  }
-
-  function addMenuItem(payload: {
-    name: string;
-    price: number;
-    category: FoodCategory;
-    diet: DietType;
-    prepMins: number;
-  }) {
-    const nextId = Math.max(0, ...menu.map((m) => m.id)) + 1;
-    const defaultImgMap: Record<FoodCategory, string> = {
-      Breakfast: '/src/assets/images/canteen_paneer_roll_1797452913365.jpg',
-      Snacks: '/src/assets/images/canteen_samosa_chai_1797452912758.jpg',
-      'Fast Food': '/src/assets/images/canteen_veg_burger_1797452913047.jpg',
-      Meals: '/src/assets/images/canteen_veg_thali_1797452914576.jpg',
-      Beverages: '/src/assets/images/canteen_cold_coffee_1797452914515.jpg',
-    };
-    const counter =
-      payload.category === 'Beverages' || payload.category === 'Snacks'
-        ? 'Counter 1 · Beverages & Snacks'
-        : 'Counter 2 · Hot Food';
-
-    const created: MenuItem = {
-      id: nextId,
-      name: payload.name.trim(),
-      category: payload.category,
-      price: payload.price,
-      diet: payload.diet,
-      available: true,
-      stock: 12,
-      prepMins: payload.prepMins,
-      bestSeller: false,
-      counter,
-      img: defaultImgMap[payload.category],
-    };
-    setMenu((prev) => [created, ...prev]);
-    showToast(`Added "${created.name}" (₹${created.price}) to live menu.`);
-  }
-
-  function updateMenuItemPrice(id: number, delta: number) {
-    setMenu((prev) =>
-      prev.map((m) => (m.id === id ? { ...m, price: Math.max(5, m.price + delta) } : m))
-    );
-  }
-
-  function toggleMenuItemAvailability(id: number) {
-    setMenu((prev) =>
-      prev.map((m) => {
-        if (m.id !== id) return m;
-        const nextAvail = !m.available;
-        return {
-          ...m,
-          available: nextAvail,
-          stock: nextAvail && m.stock === 0 ? 10 : m.stock,
-        };
-      })
-    );
-  }
-
-  function updateMenuItemStock(id: number, delta: number) {
-    setMenu((prev) =>
-      prev.map((m) => {
-        if (m.id !== id) return m;
-        const nextStock = Math.max(0, m.stock + delta);
-        return {
-          ...m,
-          stock: nextStock,
-          available: nextStock > 0,
-        };
-      })
-    );
-  }
-
-  function deleteMenuItem(id: number) {
-    setMenu((prev) => prev.filter((m) => m.id !== id));
-    setCart((prev) => {
-      const copy = { ...prev };
-      delete copy[id];
-      return copy;
-    });
-    showToast('Removed food item from menu.');
-  }
-
-  function clearUnavailableItems() {
-    setMenu((prev) => prev.filter((m) => m.available));
-    showToast('Removed all out-of-stock items from menu.');
-  }
-
-  function updateSlotMax(slotId: string, delta: number) {
-    setSlots((prev) =>
-      prev.map((s) => {
-        if (s.id !== slotId) return s;
-        const nextMax = Math.max(s.booked, Math.max(5, s.max + delta));
-        return { ...s, max: nextMax };
-      })
-    );
-  }
-
-  function toggleSlotOpen(slotId: string) {
-    setSlots((prev) =>
-      prev.map((s) => (s.id === slotId ? { ...s, isOpen: !s.isOpen } : s))
-    );
-  }
-
-  function addCustomSlot(time: string, label: string, max: number) {
-    const newSlot: PickupSlot = {
-      id: 'slot-' + Date.now(),
-      day: 'today',
-      time: time.trim(),
-      label: label.trim() || 'Break Pickup Window',
-      max: Math.max(5, max),
-      booked: 0,
-      isOpen: true,
-    };
-    setSlots((prev) => [...prev, newSlot]);
-    showToast(`Added break slot ${newSlot.time}.`);
-  }
-
-  function loginAdmin(pin: string): boolean {
-    if (pin.trim() === '1234') {
-      setAdminAuthed(true);
-      showToast('Signed in to Canteen Operator Admin.');
-      return true;
-    }
-    return false;
-  }
-
-  function quickDemoAdminLogin() {
-    setAdminAuthed(true);
-    showToast('Signed in with Operator Demo Access.');
-  }
-
-  function logoutAdmin() {
-    setAdminAuthed(false);
-    showToast('Signed out from Operator Admin.');
-  }
-
-  function resetDemo() {
-    localStorage.removeItem(STORAGE_KEY);
-    setMenu(INITIAL_MENU);
-    setSlots(INITIAL_SLOTS);
-    setOrders(INITIAL_ORDERS);
-    setHistory(INITIAL_HISTORY);
-    setCart(INITIAL_CART);
-    setReservedSlotId(null);
-    setSelectedSlotId('slot-5');
-    setSelectedDay('today');
-    setSlotNotice('');
-    setTaxEnabled(false);
-    setMyToken('TIU-104');
-    setDailySales(12480);
-    setOrdersServed(142);
-    setKitchenOpen(true);
-    setCampusBlock('Main Campus Canteen');
-    setNotifications(INITIAL_NOTIFICATIONS);
-    showToast('Demo data reset to defaults.');
-  }
+  const updateDefaultStudentPassword = useCallback(
+    async (password: string) => {
+      try {
+        await api.updateDefaultStudentPassword(password);
+        setDefaultPasswordConfigured(true);
+        showToast('Campus default student password updated.');
+        return true;
+      } catch (err) {
+        handleApiError(err, 'Unable to update default password.');
+        return false;
+      }
+    },
+    [handleApiError, showToast]
+  );
 
   return (
     <CanteenContext.Provider
       value={{
+        authStatus,
+        authReady,
+        user,
+        mustChangePassword,
+        refreshAuthStatus,
+        loginStudent,
+        loginAdmin,
+        setupAdmin,
+        setStudentPassword,
+        logout,
         tab,
         setTab,
+        loadingState,
         menu,
         slots,
         orders,
+        queueBoard,
         history,
+        students,
+        defaultPasswordConfigured,
         cart,
         cartItems,
         cartCount,
@@ -719,16 +804,13 @@ export function CanteenProvider({ children }: { children: React.ReactNode }) {
         toast,
         clearToast: () => setToast(''),
         showToast,
-        adminAuthed,
-        loginAdmin,
-        quickDemoAdminLogin,
-        logoutAdmin,
         updateCart,
         setCartQty,
         clearCart,
         reserveSlot,
         releaseSlot,
         placeOrder,
+        refreshState,
         advanceOrderStatus,
         addMenuItem,
         updateMenuItemPrice,
@@ -739,7 +821,10 @@ export function CanteenProvider({ children }: { children: React.ReactNode }) {
         updateSlotMax,
         toggleSlotOpen,
         addCustomSlot,
-        resetDemo,
+        addStudent,
+        resetStudentPassword,
+        removeStudent,
+        updateDefaultStudentPassword,
       }}
     >
       {children}

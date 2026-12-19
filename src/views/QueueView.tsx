@@ -3,13 +3,15 @@ import { useCanteen } from '../context/CanteenContext';
 
 export function QueueView() {
   const {
+    user,
     orders,
+    queueBoard,
     history,
     myOrder,
     myOrderPosition,
     estWaitMins,
     setMyToken,
-    advanceOrderStatus,
+    refreshState,
     setTab,
   } = useCanteen();
 
@@ -180,89 +182,92 @@ export function QueueView() {
         </section>
       )}
 
-      {/* Section 2: Active Queue List */}
+      {/* Section 2: Active Queue List (Anonymized for Student Privacy) */}
       <section aria-labelledby="active-queue-heading" className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <h2 id="active-queue-heading" className="text-lg sm:text-xl font-bold text-ink">
-              Active Queue
+              Live Queue Board
             </h2>
-            <span className="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-primary-soft text-on-primary-soft text-xs font-semibold tabular-nums">
-              {orders.length}
+            <span className="text-xs font-semibold text-ink-2 tabular-nums">
+              · {queueBoard.length} waiting
             </span>
           </div>
 
-          {myOrder && (
-            <button
-              type="button"
-              onClick={() => advanceOrderStatus(myOrder.id)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-primary text-on-primary text-xs font-semibold hover:opacity-95 whitespace-nowrap min-h-[38px]"
-            >
-              <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Advance Token</span>
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={refreshState}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-2 border border-line text-ink text-xs font-semibold hover:bg-line/70 whitespace-nowrap min-h-[38px]"
+          >
+            <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Refresh Queue</span>
+          </button>
         </div>
 
         <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-surface-2 border border-line">
           <BellRing className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
           <p className="text-xs text-ink-2">
-            Updates automatically as canteen operators mark orders Preparing, Ready, or Collected.
+            Queue updates automatically as canteen operators mark orders Preparing, Ready, or Collected.
           </p>
         </div>
 
-        {orders.length > 0 && (
+        {queueBoard.length > 0 && (
           <ul className="divide-y divide-line bg-surface border border-line rounded-2xl overflow-hidden">
-            {orders.map((order, idx) => {
-              const isMine = myOrder?.id === order.id;
+            {queueBoard.map((entry) => {
               const barWidth =
-                order.status === 'Ready' ? '100%' : order.status === 'Preparing' ? '70%' : '25%';
+                entry.status === 'Ready' ? '100%' : entry.status === 'Preparing' ? '70%' : '25%';
               return (
                 <li
-                  key={order.id}
+                  key={entry.id}
                   className={`p-4 flex items-start gap-3 ${
-                    isMine ? 'bg-primary-soft/35' : ''
+                    entry.isMine ? 'bg-primary-soft/35' : ''
                   }`}
                 >
                   <button
                     type="button"
-                    onClick={() => setMyToken(order.id)}
-                    aria-label={`Inspect token #${order.id}`}
+                    disabled={!entry.isMine && user?.role !== 'admin'}
+                    onClick={() => {
+                      if (entry.isMine || user?.role === 'admin') setMyToken(entry.id);
+                    }}
+                    aria-label={`Queue position ${entry.position}`}
                     className={`w-8 h-8 rounded-full text-xs font-bold flex items-center justify-center shrink-0 tabular-nums ${
-                      isMine
+                      entry.isMine
                         ? 'bg-primary text-on-primary'
                         : 'bg-surface-2 border border-line text-ink'
                     }`}
                   >
-                    {idx + 1}
+                    {entry.position}
                   </button>
 
                   <div className="flex-1 min-w-0 flex flex-col gap-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-sm sm:text-base font-semibold text-ink tabular-nums">
-                        Order #{order.id} · {order.student}
+                      <span className="text-sm sm:text-base font-semibold text-ink font-mono tabular-nums">
+                        Token #{entry.id}
                       </span>
+                      {entry.isMine && (
+                        <span className="text-xs font-semibold text-primary">Your Token</span>
+                      )}
                       <span
                         className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
-                          order.status === 'Ready'
+                          entry.status === 'Ready'
                             ? 'bg-success text-on-success'
-                            : order.status === 'Preparing'
+                            : entry.status === 'Preparing'
                             ? 'bg-warning text-on-warning'
                             : 'bg-surface-2 text-ink-2 border border-line'
                         }`}
                       >
-                        {order.status}
+                        {entry.status}
                       </span>
                     </div>
                     <p className="text-xs text-ink-2 tabular-nums">
-                      {order.itemsSummary} · ₹{order.total} · {order.slotTime}
+                      {entry.slotTime} · {entry.status === 'Ready' ? 'Ready for pickup' : `~${entry.prepMins} min est.`}
                     </p>
                     <div className="w-full h-1.5 bg-surface-2 rounded-full overflow-hidden mt-1">
                       <div
                         className={`h-full rounded-full ${
-                          order.status === 'Ready'
+                          entry.status === 'Ready'
                             ? 'bg-success'
-                            : order.status === 'Preparing'
+                            : entry.status === 'Preparing'
                             ? 'bg-primary'
                             : 'bg-secondary'
                         }`}
@@ -272,7 +277,7 @@ export function QueueView() {
                   </div>
 
                   <span className="text-xs font-semibold text-ink-2 shrink-0">
-                    {order.counter}
+                    {entry.counter}
                   </span>
                 </li>
               );
